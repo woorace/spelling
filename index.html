@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="맞춤법과 높임법을 익히며 글빛 공주를 구하는 중학생용 국어 게임">
+<meta name="theme-color" content="#2457f5">
+<meta property="og:title" content="맞춤법·문법 대모험 : 글빛 공주를 구출하라!">
+<meta property="og:description" content="맞춤법과 높임법을 익히며 글빛 공주를 구하는 중학생용 국어 게임">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232457f5'/%3E%3Cpath fill='%23ffd21f' d='M3 4h2v2h2V3h2v3h2V4h2v8H3z'/%3E%3Cpath fill='%23e5322d' d='M7 8h2v2H7z'/%3E%3C/svg%3E">
+<title>맞춤법·문법 대모험 : 글빛 공주를 구출하라!</title>
+<style>
+:root{--bg:#f5f7fc;--card:#fff;--ink:#1c2433;--mut:#6b7a90;--line:#e1e8f2;--blue:#2457f5;--blue2:#e8eefe;--ok:#18a775;--ok2:#e3f6ee;--bad:#e5484d;--bad2:#fdecec;--gold:#f2a900;--gold2:#fff4d6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;background:#161c2b;color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%;user-select:none}
+button{touch-action:manipulation;font:inherit;color:inherit;cursor:pointer}
+canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+/* HUD */
+#hud{position:fixed;left:8px;right:8px;top:8px;display:none;gap:8px;align-items:center;z-index:5;pointer-events:none;flex-wrap:wrap}
+#hud>*{pointer-events:auto}
+.hp{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);border-radius:999px;padding:6px 13px;font-weight:900;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
+.hp.tm{font-size:22px;font-variant-numeric:tabular-nums;min-width:112px;justify-content:center}
+.hp.tm.warn{background:#ffe7e7;color:#c8252b}
+.hp.tm.crit{background:#e5484d;color:#fff;animation:pulse .6s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.hb{background:rgba(255,255,255,.94);border:0;border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#hud .sp{margin-left:auto;display:flex;gap:8px}
+#loc{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:rgba(20,28,48,.78);color:#fff;border-radius:999px;padding:4px 16px;font-weight:800;font-size:14px;z-index:4;display:none;pointer-events:none;white-space:nowrap}
+#alert{position:fixed;left:50%;top:96px;transform:translateX(-50%);background:#e5484d;color:#fff;border-radius:14px;padding:8px 18px;font-weight:900;font-size:17px;z-index:6;display:none;animation:pulse .5s infinite;box-shadow:0 6px 18px rgba(229,72,77,.55);pointer-events:none;white-space:nowrap}
+#prompt{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(255,255,255,.96);border-radius:16px;padding:10px 18px;font-weight:800;font-size:16px;z-index:5;display:none;box-shadow:0 8px 22px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#prompt kbd{background:var(--blue);color:#fff;border-radius:7px;padding:2px 8px;margin-right:6px;font:inherit;font-size:13px}
+#toast{white-space:pre-line;width:max-content;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,28,48,.92);color:#fff;border-radius:18px;padding:14px 24px;font-weight:900;font-size:19px;z-index:25;display:none;text-align:center;max-width:90vw;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#flash{position:fixed;inset:0;background:rgba(229,72,77,.45);z-index:24;pointer-events:none;opacity:0;transition:opacity .5s}
+#joy{position:fixed;left:22px;bottom:26px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);z-index:6;display:none;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#act{position:fixed;right:24px;bottom:34px;width:84px;height:84px;border-radius:50%;background:var(--blue);color:#fff;border:0;font-size:34px;z-index:6;display:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+body.touch #joy,body.touch #act{display:block}
+body.touch #prompt{bottom:170px}
+/* 오버레이 */
+#ov{position:fixed;inset:0;background:rgba(14,20,36,.62);z-index:20;display:none;align-items:center;justify-content:center;padding:12px}
+#ovc{width:100%;max-width:780px;max-height:94vh;overflow:auto;background:var(--card);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);user-select:text}
+#intro{position:fixed;inset:0;z-index:30;overflow:auto;background:linear-gradient(160deg,#eef2ff 0%,#f7f9fd 45%,#fdf6f1 100%);padding:14px;display:none}
+#intro .wrap{max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 26px rgba(28,36,51,.05)}
+h1{font-size:28px;margin:6px 0 4px;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 6px}
+.sub{color:var(--mut);font-size:15px}
+.hero{text-align:center}
+.hero .big{font-size:56px;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:13px 22px;font-weight:900;font-size:16px;background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(36,87,245,.25);transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.sec{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.btn.ghost{background:var(--bg);color:var(--mut);box-shadow:none}
+.ibtn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;color:var(--mut)}
+input.t{width:100%;max-width:300px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:17px;text-align:center;user-select:text}
+#tErr{display:none;margin:8px 0 0;color:#c8252b;font-weight:800;font-size:15px}input.t.need{border-color:#e5484d;background:#fff5f5}
+input.t:focus{outline:none;border-color:var(--blue)}
+.rules{display:grid;gap:8px;max-width:560px;margin:14px auto;text-align:left}
+.rules div{background:var(--bg);border-radius:12px;padding:9px 14px;font-size:15px}
+.story{background:var(--gold2);border-radius:14px;padding:12px 16px;font-size:15px;margin:10px 0;text-align:left}
+.sw{display:flex;gap:10px;justify-content:center;margin:8px 0 4px}
+.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.sw button.on{box-shadow:0 0 0 3px var(--ink)}
+.dif{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.dif button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 14px;font-weight:800;font-size:14px;text-align:center}
+.dif button small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.dif button.on{border-color:var(--blue);background:var(--blue2)}
+details{margin-top:12px;text-align:left;font-size:14px;color:var(--mut)}
+details summary{cursor:pointer;font-weight:800}
+details ul{margin:8px 0 0;padding-left:20px}
+/* 퍼즐 */
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;margin-left:auto;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--blue)}.dot.ok{background:var(--ok)}
+.q{font-size:20px;font-weight:800;margin:14px 0 10px;line-height:1.7;white-space:pre-line}
+.blank{display:inline-block;min-width:64px;border-bottom:3px solid var(--blue);margin:0 3px;text-align:center;color:var(--blue)}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:17px;font-weight:700;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue2)}
+.opt i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--mut);flex:none}
+.opt.bad{background:var(--bad2);border-color:#f3b4b6;color:#a3201a;text-decoration:line-through;opacity:.8}
+.opt.good{background:var(--ok2);border-color:var(--ok)}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-radius:14px;padding:11px 16px;font-size:15px}
+.fb.bad{background:var(--bad2);color:#8d1d21}
+.fb.ok{background:var(--ok2);color:#0e6a4a}
+.fb.hint{background:var(--gold2);color:#7a5600}
+.fb.note{background:#eaf1ff;color:#1b3fb8}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.row .sp{margin-left:auto}
+.chat{display:grid;gap:8px;margin-top:12px}
+.bub{max-width:88%;padding:10px 14px;border-radius:18px;font-size:16px;white-space:pre-line}
+.bub.n{background:#fff;border:1px solid var(--line);border-top-left-radius:5px}
+.bub.m{background:var(--blue);color:#fff;margin-left:auto;border-top-right-radius:5px}
+.who{font-size:12px;color:var(--mut);font-weight:800;margin:0 4px -4px}
+.who.m{text-align:right}
+.ctx{background:var(--bg);border-radius:12px;padding:9px 14px;font-size:15px;color:#3b475c}
+.letter{background:#fffdf6;border:1px solid #efe6c8;border-radius:16px;padding:18px 20px;font-size:19px;line-height:2.1;margin-top:12px;box-shadow:inset 0 0 0 4px #fffdf6,inset 0 0 0 5px #f0e8cf}
+.w{white-space:nowrap;border-radius:6px;padding:1px 2px;cursor:pointer;transition:.1s}
+.w:hover{background:var(--blue2)}
+.w.p{cursor:default;padding:0}.w.p:hover{background:none}
+.w.fix{background:var(--ok2);color:#0e6a4a;font-weight:800;cursor:default}
+.w.sel{background:var(--blue2);outline:2px solid var(--blue)}
+.w.hl{animation:hl 1s infinite}
+@keyframes hl{50%{background:var(--gold2);outline:2px solid var(--gold)}}
+.small{font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.chip{width:50px;height:62px;border-radius:12px;border:2px dashed #b8c6dc;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#b8c6dc;background:#fff;position:relative;padding-top:12px}
+.chip small{position:absolute;top:3px;left:6px;font-size:11px;color:var(--mut);font-weight:800}
+.chip.on{border:2px solid var(--gold);color:#9a6a00;background:var(--gold2);animation:pop .4s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.dform{display:flex;gap:8px;justify-content:center}
+.dform input{width:180px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:19px;font-weight:800;text-align:center;letter-spacing:.2em;user-select:text}
+.dform input:focus{outline:none;border-color:var(--blue)}
+.clue{text-align:center;padding:6px 0}
+.clue .syl{display:inline-flex;width:92px;height:108px;border-radius:20px;background:var(--gold2);border:3px solid var(--gold);font-size:56px;font-weight:900;color:#9a6a00;align-items:center;justify-content:center;animation:pop .5s;position:relative}
+.clue .syl small{position:absolute;top:6px;left:10px;font-size:14px}
+.cardn{background:#fffdf6;border:2px solid #efe6c8;border-radius:16px;padding:16px 18px;margin:10px 0;font-size:17px;line-height:1.8}
+.cardn b.tt{display:block;font-size:18px;margin-bottom:4px}
+.stars{font-size:38px;letter-spacing:6px;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--mut)}
+.note{border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-top:8px;font-size:15px}
+.note b.q2{display:block;margin-bottom:4px}
+.note .a{color:var(--ok);font-weight:800}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:14px;opacity:.9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.gx{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(14,106,74,.35);color:#1b3fb8}.gx b{display:inline;margin-right:4px}
+/* 엔딩 */
+#stc{display:block;width:100%;border-radius:14px;image-rendering:pixelated;background:#2a1030}.stx{margin:12px 4px 0;font-size:19px;line-height:1.65;word-break:keep-all}.stx.say{background:var(--blue2);border-radius:14px;padding:10px 16px;font-weight:700}.stx.say b{display:block;font-size:13px;color:var(--blue)}
+@media (max-width:640px){.stx{font-size:17px}}
+/* 힌트 카드 */
+.cardn,.nr,.nt{word-break:keep-all;overflow-wrap:break-word}.cardn b.tt{font-size:21px;margin-bottom:8px}
+.nr{margin:0}.nr>div{display:flex;gap:14px;align-items:baseline;padding:9px 2px;border-bottom:1px solid #e9e4d2}.nr dt{flex:0 0 118px;font-weight:900;font-size:18px;color:var(--blue)}.nr dd{margin:0;flex:1;font-size:17px;line-height:1.5;color:var(--ink)}
+.nr em{display:block;font-style:normal;font-size:16px;color:#5a677c}.nt{margin:12px 0 0;background:var(--ok2);color:#0e5a40;border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.5}.nt b,.fb .nt b{display:block;font-size:13px;margin:0}
+.fb.note summary{cursor:pointer;font-weight:800;padding:4px 0}.fb.note .fml{margin-bottom:4px}
+@media (max-width:640px){.nr>div{gap:10px}.nr dt{flex-basis:92px;font-size:16px}.nr dd{font-size:16px}}
+/* 점프 게임 */
+#hI svg{width:20px;height:20px;display:block}.hp.wd{background:var(--blue);color:#fff}#pv{image-rendering:pixelated}
+@media (max-width:900px){.hp{padding:5px 9px;font-size:13px}.hp.tm{min-width:84px;font-size:18px}.hb .lb{display:none}#hud{gap:5px}#hud .sp{gap:5px}}
+#pad,#jump{position:fixed;z-index:6;display:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad{left:16px;bottom:26px;width:168px;height:84px;border-radius:24px;background:rgba(255,255,255,.75);box-shadow:0 6px 18px rgba(0,0,0,.25);overflow:hidden}
+#pad b{flex:1;display:flex;align-items:center;justify-content:center;font-size:30px;color:#2457f5}#pad.l b:first-child,#pad.r b:last-child{background:#2457f5;color:#fff}
+#jump{right:18px;bottom:22px;width:92px;height:92px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+body.touch #pad{display:flex}body.touch #jump{display:block}
+body.touch #act{right:118px;bottom:26px;width:62px;height:62px;font-size:24px;background:#f2a900}
+body.touch #prompt{bottom:130px}
+#tip{position:fixed;left:50%;top:100px;transform:translateX(-50%);z-index:6;display:none;pointer-events:none;background:#fdecec;color:#8d1d21;border-radius:16px;padding:8px 18px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25);width:max-content;max-width:92vw;word-break:keep-all}
+#tip.g{background:#e3f6ee;color:#0e6a4a}#tip b{display:block;font-size:17px}#tip span{font-size:14px}
+@media (max-width:640px){#tip{top:132px}#loc{top:96px}}@media (max-height:480px){#loc{display:none!important}#tip{top:54px}#pad{height:70px;bottom:14px}#jump{width:78px;height:78px;bottom:12px}body.touch #act{bottom:16px}body.touch #prompt{bottom:12px}}
+/* v4 */
+#hI{gap:8px}#hI svg{width:20px;height:20px;display:block}
+#anc{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:26;display:none;pointer-events:none;background:rgba(140,20,26,.95);color:#fff;border-radius:16px;padding:12px 22px;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);width:max-content;max-width:92vw;text-align:center;word-break:keep-all}
+#anc b{display:block;font-size:12px;opacity:.8;letter-spacing:.08em}
+.q.radio{background:#1c2a4a;color:#eaf1ff;border-radius:16px;padding:16px 20px;border-left:6px solid var(--blue)}
+.q.radio .blank{color:#9db8ff;border-color:#9db8ff}
+.q.radio .w:hover{background:rgba(255,255,255,.15)}.q.radio .w.fix{background:var(--ok2)}.q.radio .w.sel{background:#33508f}
+.rtag{display:block;font-size:12px;font-weight:800;color:#9db8ff;letter-spacing:.06em}
+.phone{border:2px solid var(--line);border-radius:22px;background:var(--bg);padding:12px 14px;margin-top:12px;display:grid;gap:8px}
+.phone .pt{text-align:center;font-size:12px;font-weight:800;color:var(--mut)}
+.phone .bub{width:fit-content}
+.tw{opacity:0}
+.bub.tw{transform:translateY(12px)}.bub{transition:opacity .25s,transform .25s}
+.skip{font-size:12px;color:var(--mut);margin:6px 2px 0}
+[inert] .opt,.opts[inert]{opacity:.35}
+.gate{font-size:20px;font-weight:800;line-height:2;text-align:left;background:var(--bg);border-radius:16px;padding:16px 18px;margin:12px 0;word-break:keep-all}
+.gate .gb{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:4px;line-height:1.3}
+.gate .gb small{font-size:11px;color:var(--blue)}
+.gate input{width:128px;padding:7px 8px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:18px;text-align:center;user-select:text}
+.gate input:focus{outline:none;border-color:var(--blue)}
+.gate input.ok{background:var(--ok2);border-color:var(--ok);color:#0e6a4a}.gate input.no{background:var(--bad2);border-color:#f3b4b6}
+.rvT{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--blue)}.rvT.crit{color:var(--bad)}
+.rvB{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0}.rvB i{display:block;height:100%;background:var(--blue)}
+@media (max-width:640px){.gate{font-size:17px;padding:12px}.gate input{width:112px}#anc{font-size:14px;padding:10px 14px}}
+/* v3 */
+.fml{display:block;background:linear-gradient(90deg,#fff1c2,#fff8e1);border-left:5px solid var(--gold);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:19px;font-weight:900;color:#6b4a00;line-height:1.45;word-break:keep-all}
+.fml small{display:block;font-size:11px;font-weight:800;color:#a57600}
+.fb .fml{font-size:16px;margin:0 0 6px}
+.thermo{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 14px;margin-top:10px;font-weight:800;font-size:13px}
+.thermo .tl{white-space:nowrap}
+.thermo .tb{flex:1;min-width:60px;height:14px;border-radius:999px;background:#e1e8f2;overflow:hidden}
+.thermo .tb i{display:block;height:100%;border-radius:999px;transition:width .7s cubic-bezier(.3,1.4,.5,1),background .7s}
+.thermo .tv{font-size:16px;font-weight:900;min-width:46px;text-align:right;font-variant-numeric:tabular-nums;transition:color .7s}
+.thermo .td{border-radius:999px;padding:1px 8px;font-size:12px;animation:pop .4s;white-space:nowrap}
+.td.up{background:#ffe9dc;color:#b8480f}.td.dn{background:#e0edff;color:#1d5fc4}
+.iform{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.iform input{flex:1;min-width:160px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:19px;font-weight:800;user-select:text}
+.iform input:focus{outline:none;border-color:var(--blue)}
+.root{display:inline-block;background:var(--blue2);color:var(--blue);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800}
+.cho{display:inline-block;letter-spacing:.25em;font-size:20px;font-weight:900;margin-left:4px}
+.tile{width:56px;height:62px;border-radius:12px;border:2px solid var(--gold);background:var(--gold2);color:#9a6a00;font-weight:900;font-size:26px}
+.tile:not(:disabled):hover{transform:translateY(-2px)}
+.tile:disabled{cursor:default}
+.tile.q{border:2px dashed #b8c6dc;background:#fff;color:#b8c6dc}
+.tile.used{opacity:.25}
+.slot{width:56px;height:62px;border-radius:12px;border:2px dashed var(--blue);background:var(--blue2);color:var(--blue);font-weight:900;font-size:26px}
+.slot.on{border-style:solid;background:#fff}
+#pause{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;background:rgba(20,28,48,.6);padding:16px}
+body.paused #pause{display:flex}
+body.paused #hud{z-index:36}
+#pause .pc{background:rgba(255,255,255,.95);border-radius:22px;padding:28px 36px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#pause .pc div{font-size:48px;line-height:1.2}
+.hb:disabled{opacity:.5;cursor:default}
+.cap{border:2px solid var(--blue2);border-radius:20px;padding:18px;background:linear-gradient(180deg,#f8faff,#fff);text-align:center}
+.badge{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:8px 22px;font-size:20px;font-weight:900;margin:4px 0;animation:pop .5s}
+.tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.tag{background:var(--blue2);color:var(--blue);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.pledge{background:var(--gold2);border-radius:14px;padding:12px 16px;text-align:left}
+.pledge label{display:block;font-weight:900;font-size:14px;color:#7a5600}
+.pledge textarea{display:block;width:100%;border:0;border-bottom:2px solid #e6cf8c;background:transparent;font:inherit;font-size:18px;font-weight:800;padding:6px 2px;resize:none;overflow:hidden;user-select:text}
+.pledge textarea:focus{outline:none;border-color:var(--gold)}
+#copyBox{width:100%;height:160px;margin-top:10px;font:inherit;font-size:14px;user-select:text}
+@media (max-width:640px){.hb .lb{display:none}#loc{top:92px}#alert{top:126px;font-size:14px;padding:7px 12px}.fml{font-size:17px}.badge{font-size:18px}.cap{padding:14px 10px}.thermo{gap:7px;padding:8px 10px}.tile,.slot{width:50px;height:56px}}
+@media (max-width:640px){#ovc{padding:16px;border-radius:18px}h1{font-size:23px}.q{font-size:18px}.letter{font-size:17px;padding:14px}.stats{grid-template-columns:1fr 1fr}.hp{font-size:13px;padding:5px 10px}.hp.tm{font-size:18px;min-width:90px}.chip{width:44px;height:56px}.dform input{width:140px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud">
+ <span class="hp tm" id="hT">90:00</span>
+ <span class="hp" id="hL" title="하트" style="letter-spacing:1px"></span>
+ <span class="hp wd" id="hW"></span>
+ <span class="hp" id="hK" title="암호 조각"></span>
+ <span class="hp" id="hC" title="단서"></span>
+ <span class="hp" id="hI" title="도구"></span>
+ <span class="hp" id="hE" title="예의 온도계"></span>
+ <span class="hp" id="hS" title="글자 구슬"></span>
+ <span class="sp"><button class="hb" id="hQ" title="분필 던지기 (Q)"></button><button class="hb" id="hN" title="단서 노트 (N)">📒<span class="lb"> 단서 노트</span></button><button class="hb" id="hP" title="일시정지 (P)" aria-label="일시정지">⏸</button><button class="hb" id="hM" aria-label="소리">🔊</button></span>
+</div>
+<div id="loc"></div>
+<div id="tip" role="status"></div>
+<div id="prompt"></div>
+<div id="toast"></div>
+<div id="anc" role="status"></div>
+<div id="flash"></div>
+<div id="pad"><b>◀</b><b>▶</b></div>
+<button id="jump" aria-label="점프">점프</button>
+<button id="act" aria-label="미션 열기">🔍</button>
+<div id="ov"><div id="ovc"></div></div>
+<div id="pause"><div class="pc"><div>⏸</div><h2>일시정지</h2><p class="sub" style="margin:4px 0 16px">시간과 몬스터가 모두 멈췄어요.</p><p id="pWho" style="margin:0 0 10px;font-weight:800"></p><button class="btn" id="resBtn">이어서 하기 ▶</button><br><button class="btn ghost" id="newBtn" style="margin-top:10px;font-size:14px">처음부터 새로 하기</button></div></div>
+<div id="intro"><div class="wrap">
+ <div class="card hero"><h1>맞춤법·문법 대모험<br><span style="color:var(--blue)">글빛 공주를 구출하라!</span></h1><p class="sub" id="iSub"></p>
+ <div class="story" id="iStory"></div>
+ <div class="rules">
+  <div>🏃 <b>← →</b>로 달리고 <b>스페이스(↑)</b>로 점프해요. 길게 누르면 더 높이 뛰어요. <b>E</b>는 살펴보기예요. (모바일은 화면 버튼)</div>
+  <div>🟨 <b>? 블록</b>을 머리로 쳐서 미션을 풀면 암호 조각을 얻어요. 잠긴 블록은 <b>도구</b>를 먼저 찾아야 해요. 파란 <b>힌트 블록</b>을 치면 그 미션의 힌트가 공짜!</div>
+  <div>👾 몬스터의 말을 잘 읽으세요! <b>틀린 표기는 밟고</b>, <b>바른 표기는 옆에서 만나</b> 친구가 되세요. 반대로 하면 하트가 줄어요.</div>
+  <div>❤️ 부딪히거나 떨어지면 <b>하트</b>가 하나 줄어요. 모두 잃으면 <b>마지막 저장 깃발</b>에서 다시 시작해요. 새 깃발에 닿으면 하트가 가득 차요. 푼 문제는 사라지지 않아요!</div>
+  <div>🖍️ <b>Q</b>로 분필을 던지면 몬스터가 5초 동안 기절해요. 구슬 10개마다 분필이 하나 생겨요.</div>
+  <div>👑 성 꼭대기에서 <b>황금 붓</b>을 잡고 오타 대왕의 문제를 풀어 공주를 구하세요!</div>
+ </div>
+ <p style="margin:14px 0 6px;font-weight:800">이름</p>
+ <input class="t" id="team" maxlength="10" placeholder="예: 길동이" autocomplete="off" aria-describedby="tErr">
+ <p id="tErr" role="alert"></p>
+ <p id="noSave" hidden style="margin:10px 0 0;color:#8a5a00;font-weight:700;font-size:14px">⚠️ 이 브라우저에서는 기록이 저장되지 않아요. 창을 닫으면 처음부터 해야 해요. (시크릿 모드인지 확인해 보세요)</p>
+ <p style="margin:14px 0 4px;font-weight:800">캐릭터 색</p>
+ <div class="sw" id="sw"></div><canvas id="pv" width="96" height="104" style="width:72px;height:78px"></canvas>
+ <p style="margin:6px 0 2px;font-weight:800">난이도</p>
+ <div class="dif" id="dif"></div>
+ <div style="margin-top:14px"><button class="btn" id="goBtn">모험 시작! ▶</button></div>
+ <details><summary>👩‍🏫 선생님 안내</summary><ul>
+  <li>중학생 수준에 맞춘 문제예요. 정답을 맞히면 ‘🎓 고등 문법 미리보기’에서 불규칙 활용, 부정문, 주체·객체·상대 높임, 인용 표현 같은 용어를 만나요. 용어를 몰라도 문제는 풀 수 있어요.</li>
+  <li>한 사람이 한 기기로 하는 개인 학습용 게임이에요. 속도 경쟁보다 해설을 읽고 넘어가도록 안내해 주세요.</li>
+  <li>기기를 여럿이 돌려 쓰면 앞사람의 게임이 이어서 열려요. ⏸ 화면의 ‘처음부터 새로 하기’를 누르고 시작하게 해 주세요.</li>
+  <li>제한 시간은 난이도와 상관없이 90분으로 넉넉하고, 문제를 틀리거나 부딪혀도 시간은 깎이지 않아요. 난이도에 따라 몬스터의 수와 빠르기, 대왕의 공격 속도가 달라져요. </li>
+  <li><b>두 차시로 나누어 쓰기를 권해요.</b> 1차시에는 마을 1~2(맞춤법·글말), 2차시에는 마을 3과 오타 대왕(높임법)을 하고 오답 노트를 함께 읽어 보세요. 창을 닫으면 시간이 저절로 멈춰요. 다음에 같은 기기, 같은 브라우저로 열어 ‘이어서 하기’를 누르면 돼요.</li>
+  <li>하트는 3개예요. 모두 잃으면 마지막 저장 깃발에서 하트를 가득 채우고 다시 시작해요. 푼 문제와 모은 구슬은 그대로라서 점프가 서툴러도 끝까지 갈 수 있어요. 처음에는 ‘쉬움’을 권해요.</li>
+  <li>도구가 필요한 미션이 두 곳 있어요. 마을 1의 ‘철제 사물함’은 다음 구간의 ‘시든 화분’을 풀어 드라이버를 얻은 뒤 돌아가서 열고, 마을 2의 ‘방송 스피커’는 바로 앞 금 간 책 블록에서 건전지를 찾아야 해요.</li>
+  <li>오타 대왕전은 원리 확인 문제와 교무실 상황극으로 이루어져요. 틀린 문제가 하나라도 있으면 공주를 구하기 직전에 변형 문제(최대 10개)로 ‘마지막 저주 해제’를 해요. 이때 모험 시간은 멈춰요.</li>
+  <li>설명이 필요하면 ⏸ 버튼(또는 P 키)을 누르세요. 문제를 푸는 중에도 시간이 멈춰요.</li>
+  <li>결과 화면의 ‘오답 요약 복사’로 패들렛·클래스룸에 바로 붙여 넣을 수 있어요. 새로고침해도 결과는 남아 있어요.</li>
+  <li>끝나면 ‘오답 노트’에 내가 틀린 문제와 이유가 모여요. 수업 마무리에 같이 읽어 보세요.</li>
+  <li>기록은 기기 안에만 저장되고, 이름이나 점수는 서버로 보내지지 않아요.</li></ul></details>
+ </div></div></div>
+<script>
+(function(){'use strict';
+const SET={
+ title:'방학식 날, 교무실에 갇혔다!',
+ intro:'방학식이 끝난 오후, 눈 깜짝할 사이에 학교 문이 모두 잠겼어요. 교무실 안 비밀 열쇠를 찾아야만 나갈 수 있대요! 세 개의 방을 지나며 퍼즐을 풀고, 얻은 암호 조각으로 문을 열어 탈출하세요.',
+ rooms:[
+ {id:'r1',name:'1번 방 · 사물함실',icon:'🚪',code:'바른표기',ch:'낱말을 맞춤법에 맞게 적는 일이에요.',
+  puzzles:[
+  {id:'p1',em:'🗄️',label:'잠긴 사물함',title:'낫다 · 낳다',intro:'사물함 안쪽에 쪽지가 붙어 있어요. “받침 ‘ㅅ’이 언제 사라지는지 아는 사람만 가져갈 것.”',type:'quiz',items:[
+   {q:'푹 쉬었더니 감기가 씻은 듯이 ___.',o:['나았다','낳았다','낫았다'],a:0,h:'먼저 뜻으로 ‘낫다/낳다’를 고르고, 그다음 ‘-았다’를 붙인 모양을 생각해 보세요.',why:'병이 좋아지는 것은 ‘낫다’예요. ‘낫-’에 ‘-았-’이 붙으면 ‘ㅅ’이 사라져 ‘나았다’가 돼요.',g:'‘ㅅ’ 불규칙 활용: 어간의 끝소리 ‘ㅅ’이 모음으로 시작하는 어미 앞에서 사라져요. (낫다 → 나아, 짓다 → 지어)'},
+   {q:'‘낫다’와 ‘낳다’를 바르게 쓴 문장은?',o:['이 방법이 저 방법보다 훨씬 낫다.','이 방법이 저 방법보다 훨씬 낳다.','꾸준한 노력은 좋은 결과를 낫는다.'],a:0,h:'‘낫다’에는 ‘더 좋다’는 뜻이, ‘낳다’에는 ‘결과를 이루다’라는 뜻도 있어요.',why:'‘더 좋다’는 ‘낫다’예요. ‘결과를 이루다’는 ‘낳다’이므로 “좋은 결과를 낳는다”라고 써야 해요.',g:'‘병이 낫다’의 ‘낫다’는 동사, ‘이것이 더 낫다’의 ‘낫다’는 형용사예요. 소리와 표기가 같은 별개의 낱말, 곧 동음이의어예요.'},
+   {q:'‘-어’를 붙였을 때 받침 ‘ㅅ’이 그대로 남는 낱말은?',o:['(옷을) 벗다','(집을) 짓다','(얼굴이) 붓다'],a:0,h:'세 낱말에 ‘-어’를 붙여 소리 내어 읽어 보세요.',why:'벗다 → 벗어, 짓다 → 지어, 붓다 → 부어. ‘벗다’만 ‘ㅅ’이 그대로 남아요.',g:'‘벗다, 웃다, 씻다’는 규칙 활용, ‘짓다, 붓다, 낫다, 잇다’는 ‘ㅅ’ 불규칙 활용을 해요.'}]},
+  {id:'p2',em:'📋',label:'게시판 쪽지',title:'되 · 돼',intro:'게시판에 찢어진 쪽지가 붙어 있어요. 알맞은 표기를 골라야 뒷부분이 보여요.',type:'quiz',items:[
+   {q:'바르게 쓴 문장은?',o:['그 일은 내가 해도 돼.','그 일은 내가 해도 되.','그 일은 벌써 해결됬어.'],a:0,h:'‘되어’로 풀어서 말이 되는지 확인해 보세요.',why:'“해도 되어”가 줄어 “해도 돼”가 돼요. ‘되었어’가 줄면 ‘됐어’이고, ‘됬’은 어디에도 쓰지 않는 글자예요.',g:'용언의 어간은 어미 없이 홀로 쓰일 수 없어요. 그래서 어간 ‘되-’만으로 문장을 끝낸 “해도 되.”는 틀려요.'},
+   {q:'방학이 ___ 사물함을 비웠다.',o:['돼서','되서','됐서'],a:0,h:'줄이기 전의 말은 ‘되어서’예요.',why:'‘되어서’가 줄어 ‘돼서’가 돼요. ‘되서’는 ‘-어-’가 빠져 버린 잘못된 표기예요.',g:'‘되- + -어서 → 돼서’처럼 어간과 어미의 모음이 줄어드는 것을 한글 맞춤법에서는 ‘준말’로 다뤄요.'},
+   {q:'선생님께서 복도에서 뛰면 안 ___ 하셨다.',o:['된다고','됀다고','돼다고'],a:0,h:'‘돼’를 ‘되어’로 풀었을 때 자연스러운지 보세요.',why:'어간 ‘되-’에 ‘-ㄴ다고’가 바로 붙어 ‘된다고’예요. ‘돼(되어)’를 넣으면 ‘되언다고’가 되어 말이 안 돼요.',g:'‘-ㄴ다고’는 남의 말을 옮길 때(간접 인용) 써요. ‘-어’로 시작하는 어미가 아니므로 ‘돼’가 될 수 없어요.'}]},
+  {id:'p3',em:'🔔',label:'낡은 종',title:'안 · 않',intro:'종에 새겨진 글귀: “부정하는 두 가지 방법을 가려내면 종소리가 멈춘다.”',type:'quiz',items:[
+   {q:'숙제를 ___ 한 날도 있지만, 거짓말을 하지는 ___았다.',o:['안 / 않','않 / 안','안 / 안'],a:0,h:'‘아니’로 바꿔 말이 되면 ‘안’, ‘아니하-’로 바꿔 말이 되면 ‘않-’이에요.',why:'‘아니 한 날’이므로 ‘안’, ‘하지는 아니하였다’이므로 ‘않았다’예요.',g:'‘안 하다’처럼 부사를 쓰면 짧은 부정문, ‘하지 않다’처럼 보조 용언을 쓰면 긴 부정문이라고 해요.'},
+   {q:'띄어쓰기까지 바른 문장은?',o:['시험이 얼마 안 남았다.','시험이 얼마 안남았다.','시험이 얼마 않 남았다.'],a:0,h:'‘안’은 혼자서 하나의 낱말이에요.',why:'‘안’은 ‘아니’의 준말인 부사예요. 독립된 낱말이므로 뒷말과 띄어 써요.',g:'문장의 각 단어는 띄어 쓰는 것이 원칙이에요. ‘안’은 뒤의 용언을 꾸미는 부사라서 띄어요.'},
+   {q:'“나는 그 말을 믿지 않았다.”에서 ‘않았다’를 줄이기 전 말로 바꾸면?',o:['아니하였다','아니었다','아니였다'],a:0,h:'‘않다’는 어떤 말이 줄어든 것일까요?',why:'‘않다’는 ‘아니하다’의 준말이에요. ‘아니었다’는 “학생이 아니었다”처럼 ‘아니다’를 활용한 말이고, ‘아니였다’는 틀린 표기예요.',g:'‘-지 않다’의 ‘않다’는 앞말을 도와 부정의 뜻을 더하는 보조 용언이에요.'}]},
+  {id:'p4',em:'🪴',label:'시든 화분',title:'헷갈리는 짝꿍 낱말',intro:'화분 흙 속에 빛바랜 카드 다섯 장이 꽂혀 있어요.',type:'quiz',items:[
+   {q:'시험 범위를 착각했어. 이제 나 ___?',o:['어떡해','어떻게','어떻해'],a:0,h:'빈칸이 서술어로서 문장을 끝내고 있어요.',why:'‘어떡해’는 ‘어떻게 해’가 줄어든 말이라 문장을 끝낼 수 있어요. ‘어떻해’는 없는 표기예요.',g:'‘어떻게’는 ‘어떻다’의 활용형으로 뒤의 용언을 꾸며요(부사어). ‘어떡해’는 그 안에 ‘해’가 들어 있어 서술어가 돼요.'},
+   {q:'이게 ___ 떡이야? 오늘은 ___ 좋은 일만 생길 것 같아.',o:['웬 / 왠지','왠 / 웬지','왠 / 왠지'],a:0,h:'‘왜인지’로 바꿀 수 있는 쪽은 어디일까요?',why:'‘왜인지’가 줄어든 ‘왠지’에만 ‘왠’을 써요. ‘어찌 된’이라는 뜻일 때는 ‘웬’이에요. (웬 떡, 웬 소란)',g:'‘웬’은 뒤의 명사를 꾸미는 관형사, ‘왠지’는 부사예요.'},
+   {q:'맞춤법이 모두 바른 문장은?',o:['소문은 금세 퍼졌고, 며칠 뒤 잠잠해졌다.','소문은 금새 퍼졌고, 며칠 뒤 잠잠해졌다.','소문은 금세 퍼졌고, 몇일 뒤 잠잠해졌다.'],a:0,h:'‘금시에’가 줄어든 말과, 날수를 묻거나 나타내는 말을 함께 살펴보세요.',why:'‘금시에’가 줄어 ‘금세’가 돼요. ‘몇일’은 쓰지 않고 언제나 ‘며칠’로 적어요.',g:'낱말의 원래 형태가 분명하지 않으면 소리 나는 대로 적어요. ‘며칠’이 대표적인 예예요.'},
+   {q:'맞춤법이 모두 바른 문장은?',o:['맡은 역할을 떠넘기다니 어이없다.','맡은 역활을 떠넘기다니 어이없다.','맡은 역할을 떠넘기다니 어의없다.'],a:0,h:'두 군데를 모두 확인해야 해요.',why:'‘역할’과 ‘어이없다’가 바른 표기예요. ‘역활’과 ‘어의없다’는 틀린 표기예요.',g:'‘어이없다’는 ‘어이’와 ‘없다’가 합쳐진 한 낱말(합성어)이라 붙여 써요.'},
+   {q:'회장___ 책임을 지고, 대화___ 갈등을 풀겠습니다.',o:['으로서 / 로써','으로써 / 로서','으로서 / 로서'],a:0,h:'하나는 자격이나 지위, 하나는 수단이나 도구를 나타내요.',why:'자격·지위에는 ‘(으)로서’, 수단·도구에는 ‘(으)로써’를 써요. “대화를 써서”로 바꾸면 ‘로써’를 찾기 쉬워요.',g:'‘로서’와 ‘로써’는 앞말을 부사어로 만드는 부사격 조사예요.'}]}
+  ]},
+ {id:'r2',name:'2번 방 · 텅 빈 교실',icon:'🏫',code:'때와장소',ch:'말하거나 글을 쓰기 전에 살펴야 할 두 가지예요.',
+  puzzles:[
+  {id:'p5',em:'💬',label:'칠판 낙서',title:'-려고 · -ㄹ게',intro:'칠판에 누군가 급하게 쓴 글씨가 있어요. 소리 나는 대로 쓰면 함정에 빠져요.',type:'quiz',items:[
+   {q:'바르게 쓴 문장은?',o:['막차를 타려고 뛰어갔다.','막차를 탈려고 뛰어갔다.','막차를 탈라고 뛰어갔다.'],a:0,h:'어간은 ‘타-’, 의도를 나타내는 어미는 ‘-려고’예요.',why:'어간 ‘타-’에 ‘-려고’가 바로 붙어 ‘타려고’예요. ‘탈려고’, ‘탈라고’는 말할 때 흔하지만 표준어가 아니에요.',g:'‘-려고’는 앞뒤 문장을 이어 주는 연결 어미예요. 받침이 있으면 ‘-으려고’가 붙어요. (먹으려고)'},
+   {q:'“나 지금 ___. 우리 어디서 ___?”',o:['갈게 / 만날까','갈께 / 만날까','갈게 / 만날가'],a:0,h:'둘 다 된소리로 나지만, 묻는 말만 된소리로 적어요.',why:'약속하는 ‘-ㄹ게’는 예사소리로, 묻는 ‘-ㄹ까’는 된소리로 적어요.',g:'한글 맞춤법 제53항: ‘-ㄹ게, -ㄹ걸’은 예사소리로 적되, 의문을 나타내는 ‘-ㄹ까, -ㄹ꼬’는 된소리로 적어요.'},
+   {type:'input',q:'친구에게 ___ 산 책인데 아직 전하지 못했다.',root:'주다 + -려고',ans:['주려고'],no:{'줄려고':'‘ㄹ’이 하나 더 들어갔어요.','줄라고':'입말 그대로 적었네요.'},h:'어간 ‘주-’에 어미를 바로 붙여 보세요.',why:'어간 ‘주-’에 ‘-려고’가 바로 붙어 ‘주려고’예요.',g:'‘주다’처럼 기본형에서 ‘-다’를 뺀 부분이 어간이에요. 어미를 붙이기 전에 어간부터 찾는 습관을 들여 보세요.'},
+   {type:'input',q:'선생님께 편지를 ___ 교무실에 들렀다.',root:'드리다 + -려고',ans:['드리려고'],no:{'드릴려고':'‘ㄹ’이 하나 더 들어갔어요.','주려고':'선생님께는 ‘드리다’를 써요.'},h:'어간은 ‘드리-’예요.',why:'어간 ‘드리-’에 ‘-려고’가 바로 붙어 ‘드리려고’예요.',g:'‘드리다’는 받는 사람을 높이는 낱말이에요. 문장의 목적어나 부사어가 가리키는 대상을 높이는 것을 ‘객체 높임’이라고 해요.'},
+   {type:'input',q:'뒷정리는 제가 ___.',root:'맡다 + -ㄹ게요',ans:['맡을게요'],no:{'맡을께요':'소리 나는 대로 적었네요.','맏을게요':'받침을 다시 보세요. 기본형은 ‘맡다’예요.'},h:'약속할 때 쓰는 어미예요. 받침과 ‘ㄱ/ㄲ’을 모두 확인하세요.',why:'어간 ‘맡-’의 받침을 살리고, ‘-을게요’는 예사소리 ‘ㄱ’으로 적어 ‘맡을게요’예요.',g:'어간의 원래 모양을 밝혀 적는 것이 한글 맞춤법의 큰 원칙이에요. 소리는 [마틀께요]지만 ‘맡-’을 밝혀 적어요.'}]},
+  {id:'p6',em:'📻',label:'방송 스피커',title:'-대/-데 · -든지/-던지',fx:'radio',intro:'스피커에서 지직거리는 방송이 나와요. “말의 뜻을 가려내면 소리가 선명해집니다.”',type:'quiz',items:[
+   {q:'반장 말로는 새로 나온 라면이 맛있___. 그런데 어제 내가 먹어 보니 꽤 맵___.',o:['대 / 데','데 / 대','대 / 대'],a:0,h:'하나는 들은 말, 하나는 직접 겪은 일이에요.',why:'들은 말을 전할 때는 ‘-대(=-다고 해)’, 직접 겪은 일을 말할 때는 ‘-데(=-더라)’를 써요.',g:'‘맛있대’는 ‘맛있다고 해’가 줄어든 말이에요. 남의 말을 옮기는 간접 인용이 줄어든 형태예요.'},
+   {q:'바람이 얼마나 세게 ___ 창문이 흔들렸다. 이제 바람이 ___ 말든지 잠이나 자자.',o:['불던지 / 불든지','불든지 / 불던지','불던지 / 불던지'],a:0,h:'하나는 지난 일을 떠올리고, 하나는 어느 쪽이든 상관없다는 뜻이에요.',why:'지난 일을 떠올릴 때는 ‘-던지’, 선택하거나 상관없음을 나타낼 때는 ‘-든지’를 써요.',g:'‘-던지’의 ‘더’에는 과거를 돌이켜 보는 ‘회상’의 뜻이 있어요. ‘-더라, -던’도 같은 뜻을 담고 있어요.'},
+   {q:'“제주도는 벌써 따뜻하대.”와 “제주도는 벌써 따뜻하데.”는 어떻게 다를까?',o:['앞은 남에게 들은 말이고, 뒤는 직접 겪은 일이다.','앞은 직접 겪은 일이고, 뒤는 남에게 들은 말이다.','뜻은 같고, 뒤는 앞을 줄여 쓴 말이다.'],a:0,h:'각각 “따뜻하다고 해”, “따뜻하더라”로 바꿔 보세요. 제주도에 직접 가 본 사람이 할 말은 어느 쪽일까요?',why:'‘따뜻하대’는 “따뜻하다고 해”가 줄어든 말로, 누군가에게 들은 내용이에요. ‘따뜻하데’는 “따뜻하더라”라는 뜻으로, 직접 가서 느낀 내용이에요.',g:'들은 말을 전할 때 동사에는 ‘-ㄴ대/-는대’가 붙어요. (간다고 해 → 간대, 먹는다고 해 → 먹는대) 형용사에는 ‘-대’가 붙어요. (춥다고 해 → 춥대)'},
+   {type:'fix',q:'어디에 있던지 방송이 들리면 바로 대답하세요.',bi:1,ans:['있든지','있든','있든가'],no:{'있던':'과거를 떠올리는 말이 아니에요.'},h:'지난 일을 떠올리는 말일까요, 어느 곳이든 상관없다는 말일까요?',why:'어느 곳이든 상관없다는 뜻이므로 ‘있든지’가 맞아요.',g:'‘-든지’는 ‘-든’으로 줄여 쓸 수 있어요. (어디에 있든)'}]},
+  {id:'p7',em:'📱',label:'두고 간 휴대폰',title:'입말 → 격식 있는 글',fx:'phone',intro:'휴대폰에 메시지가 가득해요. 격식 있는 글로 알맞게 바꿔야 잠금이 풀려요.',type:'quiz',items:[
+   {chat:['n:오늘은 학교에 왔구나. 어제 무슨 일 있었니?','m:선생님ㅠㅠ','m:저 어제 아파서 학교 못 갔어요ㅠㅠ'],q:'카톡: “저 어제 아파서 학교 못 갔어요ㅠㅠ”\n선생님께 보내는 편지에 쓸 문장으로 알맞은 것은?',o:['저는 어제 몸이 아파서 학교에 가지 못했습니다.','저는 어제 몸이 편찮아서 학교에 가지 못했습니다.','저는 어제 몸이 아프셔서 학교에 가지 못했습니다.'],a:0,h:'아픈 사람은 누구인가요? 정중하다고 다 맞는 말은 아니에요.',why:'‘편찮다’와 ‘-시-’는 높일 분에게 써요. 아픈 사람은 ‘나’이므로 ‘아파서’가 맞아요.',g:'문장의 주어를 높이는 것을 ‘주체 높임’이라고 해요. 주어가 ‘저’이므로 주체 높임을 쓰지 않아요.'},
+   {chat:['n:숙제가 아직 안 보이네?','m:앗…','m:근데 제가 숙제를 깜빡했어요'],q:'카톡: “근데 제가 숙제를 깜빡했어요”\n격식 있는 글로 가장 알맞게 고친 것은?',o:['그런데 제가 숙제를 깜빡 잊었습니다.','근데 제가 숙제를 깜빡 잊었습니다.','그런데 내가 숙제를 깜빡 잊었습니다.'],a:0,h:'이어 주는 말과 나를 가리키는 말을 모두 살펴보세요.',why:'‘근데’는 ‘그런데’의 준말로 주로 입말에 써요. 또 ‘-습니다’로 끝맺는 글에는 ‘나’ 대신 ‘저’가 어울려요.',g:'듣는 사람을 높이는 ‘상대 높임’은 끝맺는 말로 나타내요. ‘-어요’는 비격식체(해요체), ‘-습니다’는 격식체(하십시오체)예요.'},
+   {chat:['m:샘!!','m:질문 있어요','m:샘, 낼 시험 범위 알려 주세요'],q:'카톡: “샘, 낼 시험 범위 알려 주세요”\n격식 있는 글로 가장 알맞게 고친 것은?',o:['선생님, 내일 볼 시험 범위를 알려 주시겠습니까?','선생님, 낼 볼 시험 범위를 알려 주시겠습니까?','선생님, 내일 볼 시험 범위를 알려 드리시겠습니까?'],a:0,h:'줄임말이 남아 있지 않은지, 알려 주는 사람이 누구인지 확인하세요.',why:'‘낼’은 ‘내일’로 풀어 써요. 알려 주는 사람이 선생님이고 받는 사람은 나이므로 ‘드리다’가 아니라 ‘주시다’를 써요.',g:'‘주시다’는 주는 사람(주체)을, ‘드리다’는 받는 사람(객체)을 높여요.'},
+   {type:'fix',chat:['n:숙제는 언제 낼 수 있겠니?'],q:'죄송합니다. 내일 아침까지 꼭 낼께요.',bi:4,ans:['낼게요'],h:'약속하는 말은 소리 나는 대로 적지 않아요.',why:'약속하는 ‘-ㄹ게요’는 [께요]로 소리 나도 ‘ㄱ’으로 적어요.',g:'관형사형 어미 ‘-(으)ㄹ’ 뒤의 예사소리는 된소리로 발음돼요. ‘-ㄹ게’도 비슷하게 소리만 된소리이고 표기는 ‘게’예요.'}]},
+  {id:'p8',em:'✉️',label:'책상 위 편지',title:'편지 고쳐쓰기',intro:'학생이 선생님께 쓴 편지예요. 틀린 부분이 4군데 숨어 있어요. 틀렸다고 생각하는 곳을 눌러 고쳐 주세요.',type:'letter',
+   parts:['선생님, 안녕하세요? 지난주에 감기로 결석했는데 이제 다 ',
+    {e:'낳았습니다',o:['나았습니다','낫았습니다','나앗습니다'],a:0,why:'병이 좋아지는 것은 ‘낫다’이고, 모음 어미 앞에서 ‘ㅅ’이 사라져 ‘나았습니다’가 돼요.',g:'‘ㅅ’ 불규칙 활용이에요.'},
+    '. 걱정해 주신 덕분에 금세 건강을 되찾게 ',
+    {e:'됬습니다',o:['됐습니다','돼었습니다','됏습니다'],a:0,why:'‘되었습니다’가 줄어 ‘됐습니다’가 돼요. ‘돼었습니다’는 ‘되어었습니다’와 같아서 틀려요.',g:'‘되- + -었-’이 줄면 ‘됐-’이에요.'},
+    '. 다음 모둠 활동에서는 ',
+    {e:'모둠장으로써',o:['모둠장으로서','모둠장로서','모둠장으로써의'],a:0,why:'‘모둠장’은 자격이나 지위이므로 ‘으로서’를 써요.',g:'‘(으)로서’는 자격, ‘(으)로써’는 수단·도구를 나타내는 부사격 조사예요.'},
+    ' 맡은 일을 다하겠습니다. 이 편지를 직접 ',
+    {e:'드릴려고',o:['드리려고','주려고','드리실려고'],a:0,why:'어간 ‘드리-’에 ‘-려고’가 바로 붙어요. ‘주려고’는 선생님을 높이지 못하고, ‘드리실려고’는 내 행동에 ‘-시-’를 붙인 데다 ‘ㄹ’까지 더 들어갔어요.',g:'‘드리다’는 받는 사람을 높이는 객체 높임이에요.'},
+    ' 했는데 자리에 안 계셔서 책상에 두고 갑니다. 안녕히 계세요.']}
+  ]},
+ {id:'r3',name:'3번 방 · 교무실',icon:'🏢',code:'예의존중',ch:'높임말에 담긴 마음 두 가지예요.',
+  puzzles:[
+  {id:'p9',em:'🪑',label:'선생님 책상',title:'높임의 세 방향',intro:'책상 위 메모: “높임말은 ‘누구를’ 높이는지부터 따져야 한다.”',type:'quiz',items:[
+   {q:'높임 표현을 바르게 쓴 문장은?',o:['선생님, 잠깐 시간 있으세요?','선생님, 잠깐 시간 계세요?','선생님, 질문이 계시면 말씀해 주세요.'],a:0,h:'‘시간’과 ‘질문’은 사람이 아니에요.',why:'선생님의 시간이나 질문을 높일 때는 ‘있으시다’를 써요. ‘계시다’는 사람을 직접 높일 때 써요. (교실에 계시다, 전화를 받고 계시다)',g:'높일 사람과 관련된 것(시간, 말씀, 신체 부분)을 높여 그 사람을 높이는 것을 ‘간접 높임’이라고 해요.'},
+   {q:'‘간접 높임’이 쓰인 문장은?',o:['할아버지께서는 아직도 귀가 밝으시다.','할아버지께서 거실에서 신문을 읽으신다.','나는 할아버지를 모시고 병원에 갔다.'],a:0,h:'‘-시-’가 붙은 말의 주어가 사람인지, 사람과 관련된 것인지 보세요.',why:'‘밝으시다’는 할아버지의 ‘귀’를 높여 할아버지를 높인 간접 높임이에요. ‘읽으신다’는 할아버지를 직접 높여요.',g:'‘읽으신다’는 직접 높임(주체 높임), ‘모시고’는 목적어인 할아버지를 높인 객체 높임이에요.'},
+   {q:'“나는 할머니께 선물을 드렸다.”에서 ‘드렸다’가 높이는 사람은?',o:['할머니','나','이 말을 듣는 사람'],a:0,h:'‘드리다’는 주는 사람과 받는 사람 중 누구를 높일까요?',why:'‘드리다’는 받는 사람인 할머니를 높여요. 주는 사람인 ‘나’는 높이지 않아요.',g:'할머니는 이 문장에서 부사어(할머니께)예요. 목적어나 부사어가 가리키는 대상을 높이는 것이 객체 높임이에요.'},
+   {type:'input',q:'교무실에 들어가 다른 선생님께 여쭤본다.\n“안녕하세요? 혹시 과학 선생님 ___?”',root:'있다 → 높임말',ans:['계세요','계셔요','계신가요','계실까요','계시는가요','계시나요','계십니까','계시는지요','계신지요'],no:{'있어요':'자주 들리는 말이지만, 선생님을 높이는 말이 빠졌어요.','있나요':'선생님을 높이는 말이 빠졌어요.','있으세요':'‘있으세요’는 “시간 있으세요?”처럼 간접 높임에 써요.','계새요':'소리는 비슷하지만 ‘ㅔ’예요.'},h:'사람이 어디에 있는지를 높이는 특별한 낱말이 있어요.',why:'교무실에 있는 사람이 선생님이므로 ‘계시다’로 직접 높여요. “과학 선생님 있어요?”는 ‘-어요’로 듣는 분만 높이고, 정작 찾는 선생님은 높이지 않은 말이에요.',g:'‘계시다, 드시다, 주무시다’처럼 낱말 자체에 높임의 뜻이 있는 말을 특수 어휘라고 해요.'},
+   {type:'fix',q:'제가 여쭤본 문제를 선생님께서 친절히 설명해 드렸어요.',bi:6,ans:['주셨어요','주셨습니다'],no:{'줬어요':'설명한 분은 선생님이에요. 그분을 높여 보세요.','주었어요':'설명한 분은 선생님이에요. 그분을 높여 보세요.','드리셨어요':'‘드리다’는 받는 사람을 높여요. 설명을 들은 사람은 나예요.'},h:'설명한 사람과 설명을 들은 사람이 각각 누구인가요?',why:'설명을 들은 사람은 나이므로 ‘드리다’를 쓰면 나를 높이게 돼요. 설명하신 선생님을 높여 ‘주셨어요’라고 해요.',g:'‘주셨어요’의 ‘-시-’는 주체 높임, ‘여쭤보다’는 객체 높임이에요. 한 문장에 두 가지 높임이 함께 쓰일 수 있어요.'}]},
+  {id:'p10',em:'☎️',label:'울리는 전화기',title:'모자란 높임 · 지나친 높임',intro:'전화기가 울려요. 정중해 보이지만 틀린 말에 속으면 끊어져요.',type:'quiz',items:[
+   {q:'교무실에서 국어 선생님이 말씀하신다.\n“수학 선생님은 식사하러 가셨어.”\n같이 간 친구에게 바르게 전한 말은?',o:['수학 선생님 안 계신대. 식사하러 가셨대.','수학 선생님 없대. 밥 먹으러 갔대.','수학 선생님 안 계신대. 식사하러 갔대.'],a:0,h:'듣는 사람은 친구예요. 그런데 자리에 없는 사람, 식사하러 간 사람은 누구인가요?',why:'친구에게 반말을 하더라도 이야기 속 주인공은 선생님이에요. 그래서 ‘없다’는 ‘안 계시다’로, ‘가다’는 ‘가시다’로 두 곳 모두 높여요.',g:'듣는 사람을 높이는 것은 ‘상대 높임’, 문장의 주어를 높이는 것은 ‘주체 높임’이에요. 둘은 따로 움직여서, 반말을 하면서도 주어는 높일 수 있어요.'},
+   {q:'카페 점원이 손님에게 하는 말로 바른 것은?',o:['주문하신 음료 나왔습니다.','주문하신 음료 나오셨습니다.','주문하신 음료가 나오시겠습니다.'],a:0,h:'‘주문하신’의 주어와 ‘나오다’의 주어가 각각 무엇인가요?',why:'주문한 사람은 손님이라 ‘주문하신’은 맞아요. 그러나 나온 것은 음료이므로 ‘-시-’를 붙이지 않아요.',g:'상품이나 물건에 ‘-시-’를 붙이는 것은 흔한 ‘사물 높임’ 오류예요.'},
+   {q:'‘-시-’를 잘못 쓴 문장은?',o:['고객님, 결제하실 금액은 만 원이십니다.','고객님, 어디가 불편하십니까?','할머니께서는 손이 참 고우시다.'],a:0,h:'높일 분의 몸이나 마음인지, 단순한 사물이나 돈인지 가려 보세요.',why:'‘만 원’은 고객의 몸이나 마음이 아니라 상품 가격이에요. 가격은 높이지 않으므로 “만 원입니다”라고 해야 해요.',g:'높일 분의 신체, 마음, 소유물 등 밀접한 것은 간접 높임이 되지만, 상품이나 가격은 높이지 않아요.'},
+   {q:'행사 사회자가 할 말로 가장 알맞은 것은?',o:['이어서 교장 선생님 말씀이 있으시겠습니다.','이어서 교장 선생님 말씀이 계시겠습니다.','이어서 교장 선생님께서 말씀이 계시겠습니다.'],a:0,h:'서술어의 주어는 ‘교장 선생님’인가요, ‘말씀’인가요?',why:'주어가 ‘말씀’이므로 ‘계시다’가 아니라 ‘있으시다’를 써요. “교장 선생님께서 말씀하시겠습니다”도 좋은 표현이에요.',g:'직접 높임에는 ‘계시다’, 간접 높임에는 ‘있으시다’. 고등학교 문법 문제에 자주 나오는 구분이에요.'},
+   {type:'input',q:'할머니께서 편찮으셔서 내가 할머니를 ___ 병원에 갔다.',root:'데리다 → 높임말 + -고',ans:['모시고'],no:{'데리고':'할머니를 높이는 말로 바꿔 보세요.','뫼시고':'옛말 느낌이에요. 오늘날의 표준어로 써 보세요.'},h:'‘데리다’에 짝이 되는 높임말이 따로 있어요.',why:'‘데리다’의 높임말은 ‘모시다’예요. 문장의 목적어인 할머니를 높여요.',g:'‘모시다, 드리다, 뵙다, 여쭈다’는 객체 높임에 쓰는 특수 어휘예요.'},
+   {type:'fix',q:'손님, 이 운동화는 요즘 가장 잘 나가시는 상품입니다.',bi:6,ans:['나가는'],no:{'나가신':'아직 ‘-시-’가 남아 있어요.'},h:'‘잘 나가는’ 것은 손님인가요, 운동화인가요?',why:'잘 나가는 것은 운동화예요. 사물에는 ‘-시-’를 붙이지 않으므로 ‘나가는’이 맞아요.',g:'‘-시-’는 어간과 어말 어미 사이에 들어가는 ‘선어말 어미’예요. (나가- + -시- + -는)'}]},
+  {id:'p11',em:'📝',label:'포스트잇 메모',title:'말을 전하는 기술',intro:'메모에 이렇게 적혀 있어요. “말을 전할 때는 행동하는 사람이 바뀌는 순간을 조심할 것.”',type:'quiz',items:[
+   {q:'나: “선생님, 이거 해야 돼요?”\n선생님: “안 해도 돼.”\n이 말을 친구에게 바르게 전한 것은?',o:['선생님께서 이거 안 해도 된다고 하셨어.','선생님께서 이거 안 하셔도 된다고 하셨어.','선생님께서 이거 안 해도 된다고 했어.'],a:0,h:'이걸 안 해도 되는 사람은 누구이고, 그렇게 말한 사람은 누구인가요?',why:'안 해도 되는 사람은 나와 친구이므로 ‘안 해도’, 말씀하신 분은 선생님이므로 ‘하셨어’가 맞아요. “이거 안 하셔도 된대.”라고 하면 선생님이 아니라 친구를 높이게 돼요.',g:'큰따옴표로 그대로 옮기면 직접 인용, ‘-고’를 붙여 내 말로 바꾸면 간접 인용이에요. ‘된다고 해’가 줄면 ‘된대’예요.'},
+   {q:'교감 선생님: “김 선생님께 교무실로 오시라고 전해 줄래?”\n김 선생님께 가장 알맞게 전한 말은?',o:['교감 선생님께서 교무실로 오시라고 하셨어요.','교감 선생님께서 교무실로 오라고 하셨어요.','교감 선생님께서 교무실로 오시라고 했어요.'],a:0,h:'이번에는 오는 사람도, 말한 사람도 높일 분이에요.',why:'오는 분(김 선생님)과 말씀하신 분(교감 선생님)이 모두 높일 분이므로 ‘오시라고’와 ‘하셨어요’를 함께 써요.',g:'서술어가 둘이면 주어도 따로 찾아야 해요. ‘-시-’는 각 서술어의 주어에 맞춰 붙여요.'},
+   {q:'선생님께서 “점심은 먹었니?”라고 물으셨다. 아직 안 먹었을 때 바르게 쓴 대답은?',o:['아니요, 아직 안 먹었습니다.','아니요, 아직 안 드셨습니다.','아니오, 아직 안 먹었습니다.'],a:0,h:'먹는 사람이 누구인지, 그리고 ‘아니요/아니오’도 살펴보세요.',why:'먹는 사람은 나이므로 ‘드시다’를 쓰지 않아요. 또 묻는 말에 대답할 때는 ‘아니요’라고 적어요.',g:'‘아니요’는 대답하는 말(감탄사)이고, ‘아니오’는 “그것은 사실이 아니오.”처럼 문장을 끝맺는 서술어예요.'},
+   {q:'영수가 나에게 “네 책을 빌려줘.”라고 말했다.\n이 말을 간접 인용으로 바르게 바꾼 것은?',o:['영수가 나에게 내 책을 빌려 달라고 말했다.','영수가 나에게 네 책을 빌려 달라고 말했다.','영수가 나에게 내 책을 빌려주라고 말했다.'],a:0,h:'‘네’가 가리키는 사람은 누구이고, 책을 빌리는 사람은 누구인가요?',why:'말을 옮기는 사람이 나이므로 ‘네 책’은 ‘내 책’이 돼요. 또 영수 자신에게 빌려 달라는 부탁이므로 ‘주라고’가 아니라 ‘달라고’를 써요.',g:'간접 인용으로 바꿀 때는 가리키는 말, 높임, 문장의 끝맺음이 함께 달라져요. 고등학교에서 배우는 ‘인용 표현’이에요.'},
+   {type:'input',q:'국어 선생님께 서류를 건네며 말한다.\n“담임 선생님께서 저한테 이걸 선생님께 ___ 하셨어요.”',root:'주다 → 높임말 + -라고',ans:['드리라고'],no:{'주라고':'받는 분이 선생님이에요. ‘주다’의 높임말은?','주시라고':'건네는 사람은 나예요. ‘-시-’는 빼야 해요.','드리시라고':'건네는 사람은 나예요. ‘-시-’는 빼야 해요.','드릴라고':'어간 ‘드리-’에 ‘-라고’를 바로 붙여 보세요.'},h:'받는 분은 높이고, 건네는 나는 높이지 않아요.',why:'받는 분을 높여 ‘드리다’를 쓰고, 건네는 사람은 나이므로 ‘-시-’ 없이 ‘드리라고’라고 해요.',g:'이 문장에는 주체 높임(께서, 하셨-), 객체 높임(께, 드리-), 상대 높임(-어요)이 모두 들어 있어요!'}]},
+  {id:'p12',em:'👩‍🏫',label:'선생님과 대화',title:'교무실 상황극',intro:'담임 선생님 심부름으로 서류를 들고 왔어요. 모두 정중해 보이지만 꼭 맞는 말은 하나뿐이에요. 누가 하는 행동인지 따져 보세요.',type:'talk',turns:[
+   {npc:'(국어 선생님이 고개를 든다)\n“어서 오렴. 무슨 일이니?”',
+    o:['담임 선생님께서 이 서류를 선생님께 전해 드리라고 하셨어요.','담임 선생님께서 이 서류를 선생님께 전해 드리시라고 하셨어요.','담임 선생님께서 이 서류를 선생님께 전해 주라고 하셨어요.','담임 선생님께서 이 서류를 선생님께 전해 드리라고 말씀드렸어요.'],a:0,
+    rx:['','“서류를 전하는 사람은 너잖니? 너를 높인 말이 있는 것 같은데.”','“담임 선생님은 잘 높였는데, 서류를 받는 나는?”','“담임 선생님이 너에게 말씀을 ‘드렸다’고? 누가 누구를 높인 걸까?”'],
+    h:'‘전하다’의 주어는 나, 받는 분은 국어 선생님, ‘하다’의 주어는 담임 선생님이에요.',why:'서류를 전하는 나에게는 ‘-시-’를 붙이지 않고, 받는 분은 ‘드리다’로, 말씀하신 담임 선생님은 ‘하셨어요’로 높여요. ‘말씀드리다’는 말을 듣는 쪽을 높이는 말이라 여기서는 나를 높이게 돼요.',g:'서술어마다 주어(주체)와 받는 사람(객체)을 따로 찾는 것이 높임법 문제의 핵심이에요.'},
+   {npc:'“고맙구나. 담임 선생님은 지금 뭐 하고 계시니?”',
+    o:['상담실에서 전화를 받고 계세요.','상담실에서 전화를 받고 있어요.','상담실에서 전화를 받고 있으세요.','상담실에서 전화를 받으시고 있어요.'],a:0,
+    rx:['','“나에게는 공손한데, 담임 선생님을 높이는 말은 어디 갔을까?”','“‘있으세요’는 ‘시간 있으세요?’처럼 쓰는 말 아니었나?”','“높이려는 마음은 알겠는데, 끝에 있는 말이 그대로구나.”'],
+    h:'‘-고 있다’를 높이면 어떤 말이 될까요?',why:'담임 선생님의 동작이 이어지고 있으므로 ‘-고 있다’를 높여 ‘-고 계시다’라고 해요. 듣는 분에게 공손한 것(-어요)과 담임 선생님을 높이는 것은 별개예요.',g:'‘-고 있다’는 동작이 진행됨을 나타내요. 동작을 하는 분을 높일 때는 뒤의 ‘있다’를 ‘계시다’로 바꾸는 것이 자연스러워요.'},
+   {npc:'“그렇구나. 지난 시간에 어려워하던 문제는 해결했니?”',
+    o:['아직요. 선생님께 다시 여쭤봐도 될까요?','아직요. 선생님께 다시 물어봐도 될까요?','아직요. 선생님께서 다시 여쭤봐도 될까요?','아직요. 선생님께 다시 여쭤보셔도 될까요?'],a:0,
+    rx:['','“괜찮긴 한데, 나를 높이는 낱말이 따로 있지 않니?”','“응? 내가 누구한테 여쭤본다는 거니?”','“질문하는 사람은 너인데, 너를 높였구나.”'],
+    h:'묻는 사람은 나, 질문을 받는 분은 선생님이에요. 조사와 서술어를 모두 보세요.',why:'윗사람에게 물을 때는 ‘여쭤보다’를 쓰고, 묻는 대상에는 ‘께’를 붙여요. ‘께서’는 주어에 붙는 조사이고, 묻는 사람은 나이므로 ‘-시-’도 쓰지 않아요.',g:'‘께서’는 주격 조사 ‘이/가’의 높임, ‘께’는 부사격 조사 ‘에게’의 높임이에요.'},
+   {npc:'“그럼, 언제든 오렴. 가는 김에 이 유인물을 반 친구들에게 나눠 줄래?”',
+    o:['네, 제가 친구들에게 나눠 주겠습니다.','네, 제가 친구들에게 나눠 드리겠습니다.','네, 제가 친구들께 나눠 주겠습니다.','네, 제가 친구들에게 나눠 주시겠습니다.'],a:0,
+    rx:['','“친구들에게 ‘드린다’고? 친구들이 갑자기 어른이 됐구나.”','“친구들을 ‘께’로 높일 필요가 있을까?”','“유인물을 나눠 주는 사람은 너 아니니?”'],
+    h:'유인물을 받는 사람은 친구들이에요. 선생님 앞이라고 모든 말을 높여야 할까요?',why:'선생님은 끝맺음 ‘-겠습니다’로 이미 높였어요. 친구들은 높일 대상이 아니므로 ‘에게’와 ‘주다’를 쓰고, 내 행동에는 ‘-시-’를 붙이지 않아요.',g:'듣는 선생님을 높이는 것은 상대 높임(-겠습니다), 받는 사람을 높이는 것은 객체 높임(께, 드리다)이에요.'},
+   {npc:'“든든하네. 그럼 조심히 가렴.”',
+    o:['네, 선생님. 안녕히 계세요.','네, 선생님. 안녕히 가세요.','네, 선생님. 내일 뵈요.','네, 선생님. 내일 뵐께요.'],a:0,
+    rx:['','“나는 여기 남아 있을 건데?”','“국어 선생님 눈은 못 속이지. ‘뵈어요’를 줄이면 어떻게 적을까?”','“소리 나는 대로 적었구나. 약속하는 ‘-ㄹ게’는 어떻게 적더라?”'],
+    h:'떠나는 사람이 누구인지 보고, 글로 적힌 맞춤법까지 확인하세요.',why:'남는 분께는 “안녕히 계세요”라고 해요. ‘뵈어요’가 줄면 ‘봬요’이므로 “내일 봬요”라고 적어야 해요. 또 ‘-ㄹ게요’는 [께요]로 소리 나도 ‘ㄱ’으로 적으므로 “내일 뵐게요”가 맞아요.',g:'‘뵈- + -어요 → 봬요’는 ‘되- + -어요 → 돼요’와 똑같은 원리예요.'}]}
+  ]}
+ ]};
+
+/* 보스 퍼즐(p12) 직전 원리 확인 */
+const WHY={id:'w1',clue:'p9',em:'🧠',label:'원리 확인',title:'왜 그럴까? · 원리 확인',intro:'국어 선생님이 말을 걸기 전에 물으세요. “규칙만 외운 건 아니지?”',type:'quiz',items:[
+ {q:'“선생님, 지금 교무실에 ___?”\n‘있으세요’가 아니라 ‘계세요’를 쓰는 까닭은?',o:['주어인 선생님을 직접 높이는 말이기 때문에','선생님과 관련된 사물을 높여 간접적으로 높이기 때문에','행동의 영향을 받는 선생님을 높이는 객체 높임이기 때문에'],a:0,h:'‘교무실에 있는’ 것은 누구인가요? 그 사람은 문장에서 어떤 역할을 하나요?',why:'교무실에 있는 주체가 선생님이므로, 선생님을 직접 높이는 ‘계시다’를 써요. “시간 있으세요?”는 시간을 높인 간접 높임이라 ‘있으시다’를 써요.',g:'주체 높임은 직접 높임(계시다)과 간접 높임(있으시다)으로 나뉘어요.'}]};
+/* 자물쇠 최종 확인 문장: 글자와 빈칸이 번갈아 나옴 */
+const GATE=[
+ ['푹 쉬었더니 감기가 다 ',{root:'낫다 + -았다',ans:['나았다'],why:'‘낫-’의 ‘ㅅ’이 모음 어미 앞에서 사라져 ‘나았다’가 돼요.'},'. 이제 운동을 해도 ',{root:'되다 + -어 (줄여서)',ans:['돼'],why:'‘되어’가 줄어 ‘돼’가 돼요. 어간 ‘되-’만으로는 문장을 끝낼 수 없어요.'},'.'],
+ ['선생님께 편지를 ',{root:'드리다 + -려고',ans:['드리려고'],why:'어간 ‘드리-’에 ‘-려고’가 바로 붙어 ‘드리려고’예요.'},' 교무실에 갔습니다. ',{root:'근데 → 글말로',ans:['그런데'],why:'‘근데’는 주로 입말에 쓰는 준말이라 격식 있는 글에서는 ‘그런데’로 써요.'},' 선생님께서 안 계셨습니다.'],
+ ['할아버지께서는 지금 댁에 ',{root:'있다 → 높임말 + -ㅂ니다',ans:['계십니다'],why:'주어인 할아버지를 직접 높이므로 ‘계시다’를 써요.'},'. 저는 어제 할아버지께 편지를 ',{root:'주다 → 높임말 + -었습니다',ans:['드렸습니다'],why:'받는 할아버지를 높여 ‘드리다’를 써요. 내 행동에는 ‘-시-’를 붙이지 않아요.'},'.']];
+/* 복습전 변형 문제: 키 → [문장, 정답, 오답…] */
+const RV={
+ 'p1:0':['연고를 발랐더니 상처가 말끔히 ___.','나았다','낳았다','낫았다'],
+ 'p1:1':['바르게 쓴 문장은?','사소한 말이 큰 오해를 낳았다.','사소한 말이 큰 오해를 나았다.','걷는 것보다 뛰는 게 더 낳다.'],
+ 'p1:2':['‘-어’를 붙이면 받침 ‘ㅅ’이 사라지는 낱말은?','(선을) 잇다','(활짝) 웃다','(손을) 씻다'],
+ 'p2:0':['바르게 쓴 문장은?','이제 집에 가도 돼.','이제 집에 가도 되.','숙제가 다 됬어.'],
+ 'p2:1':['친구가 회장이 ___ 기쁘다.','돼서','되서','됐서'],
+ 'p2:2':['어머니께서 늦으면 안 ___ 하셨다.','된다고','됀다고','돼다고'],
+ 'p3:0':['비가 ___ 오면 좋겠는데, 구름이 걷히지 ___는다.','안 / 않','않 / 안','안 / 안'],
+ 'p3:1':['띄어쓰기까지 바른 문장은?','아직 숙제를 안 냈다.','아직 숙제를 안냈다.','아직 숙제를 않 냈다.'],
+ 'p3:2':['“춥지 않다.”에서 ‘않다’를 줄이기 전 말로 바꾸면?','아니하다','아니다','안이하다'],
+ 'p4:0':['버스를 놓쳤어. 나 ___?','어떡해','어떻게','어떻해'],
+ 'p4:1':['한밤중에 ___ 소란이지? ___ 불안하다.','웬 / 왠지','왠 / 웬지','웬 / 웬지'],
+ 'p4:2':['맞춤법이 모두 바른 문장은?','며칠 지나자 상처가 금세 아물었다.','몇일 지나자 상처가 금세 아물었다.','며칠 지나자 상처가 금새 아물었다.'],
+ 'p4:3':['맞춤법이 모두 바른 문장은?','어이없는 실수로 내 역할을 망쳤다.','어의없는 실수로 내 역할을 망쳤다.','어이없는 실수로 내 역활을 망쳤다.'],
+ 'p4:4':['반장___ 친구들을 돕고, 대화___ 오해를 풀었다.','으로서 / 로써','으로써 / 로서','으로써 / 로써'],
+ 'p5:0':['바르게 쓴 문장은?','사진을 찍으려고 멈췄다.','사진을 찍을려고 멈췄다.','사진을 찍을라고 멈췄다.'],
+ 'p5:1':['“칠판은 내가 ___. 창문도 ___?”','닦을게 / 닦을까','닦을께 / 닦을까','닦을게 / 닦을가'],
+ 'p5:2':['동생에게 ___ 과자를 남겨 두었다.','주려고','줄려고','줄라고'],
+ 'p5:3':['할머니께 꽃을 ___ 꽃집에 들렀다.','드리려고','드릴려고','주려고'],
+ 'p5:4':['창문은 제가 ___.','닫을게요','닫을께요','닷을게요'],
+ 'p6:0':['뉴스를 보니 내일 춥___. 그런데 아까 나가 보니 벌써 춥___.','대 / 데','데 / 대','데 / 데'],
+ 'p6:1':['얼마나 많이 ___ 배가 아팠다. 앞으로는 네가 ___ 말든지 말리지 않겠다.','먹었던지 / 먹든지','먹었든지 / 먹던지','먹었던지 / 먹던지'],
+ 'p6:2':['직접 겪은 일을 전하는 문장은?','어제 가 보니 그 집 떡볶이가 맛있데.','누나가 그러는데 그 집 떡볶이가 맛있대.','소문에 그 집 떡볶이가 맛있대.'],
+ 'p6:3':['무엇을 ___ 끝까지 해 보자.','하든지','하던지','했던지'],
+ 'p7:0':['선생님께 보내는 편지에 쓸 문장으로 알맞은 것은?','저는 오늘 배가 아파서 조퇴했습니다.','저는 오늘 배가 아프셔서 조퇴했습니다.','저는 오늘 배가 편찮아서 조퇴했습니다.'],
+ 'p7:1':['격식 있는 글로 가장 알맞은 것은?','그런데 제가 준비물을 두고 왔습니다.','근데 제가 준비물을 두고 왔습니다.','그런데 내가 준비물을 두고 왔습니다.'],
+ 'p7:2':['격식 있는 글로 가장 알맞은 것은?','선생님, 내일 가져올 준비물을 알려 주시겠습니까?','선생님, 낼 가져올 준비물을 알려 주시겠습니까?','선생님, 내일 가져올 준비물을 알려 드리시겠습니까?'],
+ 'p7:3':['발표는 제가 먼저 ___.','할게요','할께요','할깨요'],
+ 'p8:0':['할머니 감기가 다 ___.','나았습니다','낳았습니다','낫았습니다'],
+ 'p8:1':['드디어 숙제를 끝내게 ___.','됐습니다','됬습니다','돼었습니다'],
+ 'p8:2':['저는 ___ 학급 회의를 진행했습니다.','반장으로서','반장으로써','반장로서'],
+ 'p8:3':['부모님께 카네이션을 ___ 용돈을 모았습니다.','드리려고','드릴려고','주려고'],
+ 'p9:0':['높임 표현을 바르게 쓴 문장은?','할머니, 걱정거리가 있으세요?','할머니, 걱정거리가 계세요?','할머니, 약속이 계시면 말씀해 주세요.'],
+ 'p9:1':['‘간접 높임’이 쓰인 문장은?','선생님께서는 목소리가 크시다.','선생님께서 교실로 들어오신다.','나는 선생님께 질문을 드렸다.'],
+ 'p9:2':['“동생이 할아버지께 물을 갖다 드렸다.”에서 ‘드렸다’가 높이는 사람은?','할아버지','동생','이 말을 듣는 사람'],
+ 'p9:3':['(친구 집에 전화해서) “아버님 지금 댁에 ___?”','계세요','있으세요','있어요'],
+ 'p9:4':['제가 모르는 문제를 선생님께서 가르쳐 ___.','주셨어요','드렸어요','드리셨어요'],
+ 'p10:0':['담임 선생님: “체육 선생님은 출장 가셨어.”\n친구에게 바르게 전한 말은?','체육 선생님 출장 가셨대.','체육 선생님 출장 갔대.','체육 선생님 출장 가시래.'],
+ 'p10:1':['식당 직원이 손님에게 하는 말로 바른 것은?','주문하신 국수 나왔습니다.','주문하신 국수 나오셨습니다.','주문하신 국수가 나오시겠습니다.'],
+ 'p10:2':['‘-시-’를 잘못 쓴 문장은?','손님, 이 색상은 품절이십니다.','손님, 발이 편하십니까?','할아버지께서는 키가 크시다.'],
+ 'p10:3':['졸업식 사회자가 할 말로 가장 알맞은 것은?','다음은 교장 선생님 축사가 있으시겠습니다.','다음은 교장 선생님 축사가 계시겠습니다.','다음은 교장 선생님께서 축사가 계시겠습니다.'],
+ 'p10:4':['주말에 할아버지를 ___ 공원에 갔다.','모시고','데리고','드리고'],
+ 'p10:5':['“손님, 이 가방은 가볍고 ___ 상품입니다.”','튼튼한','튼튼하신','튼튼하시는'],
+ 'p11:0':['선생님께서 “숙제는 내일까지 내면 돼.”라고 하셨다. 친구에게 바르게 전한 말은?','선생님께서 숙제는 내일까지 내면 된다고 하셨어.','선생님께서 숙제는 내일까지 내시면 된다고 하셨어.','선생님께서 숙제는 내일까지 내면 된다고 했어.'],
+ 'p11:1':['교장 선생님이 박 선생님을 교장실로 부르셨다. 박 선생님께 가장 알맞게 전한 말은?','교장 선생님께서 교장실로 오시라고 하셨어요.','교장 선생님께서 교장실로 오라고 하셨어요.','교장 선생님께서 교장실로 오시라고 했어요.'],
+ 'p11:2':['할머니께서 “간식 먹었니?”라고 물으셨다. 안 먹었을 때 바르게 쓴 대답은?','아니요, 아직 안 먹었어요.','아니요, 아직 안 드셨어요.','아니오, 아직 안 먹었어요.'],
+ 'p11:3':['민지가 나에게 “네 우산을 빌려줘.”라고 말했다. 간접 인용으로 바꾸면?','민지가 나에게 내 우산을 빌려 달라고 말했다.','민지가 나에게 네 우산을 빌려 달라고 말했다.','민지가 나에게 내 우산을 빌려주라고 말했다.'],
+ 'p11:4':['“어머니께서 저한테 이 과일을 할머니께 ___ 하셨어요.”','드리라고','주라고','드리시라고'],
+ 'p12:0':['심부름을 온 학생이 할 말로 알맞은 것은?','교감 선생님께서 이 책을 선생님께 갖다 드리라고 하셨어요.','교감 선생님께서 이 책을 선생님께 갖다 드리시라고 하셨어요.','교감 선생님께서 이 책을 선생님께 갖다주라고 하셨어요.','교감 선생님께서 이 책을 선생님께 갖다 드리라고 말씀드렸어요.'],
+ 'p12:1':['“교장 선생님은 뭐 하고 계시니?”에 알맞은 대답은?','운동장에서 체조를 하고 계세요.','운동장에서 체조를 하고 있어요.','운동장에서 체조를 하고 있으세요.'],
+ 'p12:2':['선생님께 질문해도 되는지 여쭙는 말로 알맞은 것은?','선생님께 하나만 여쭤봐도 될까요?','선생님께서 하나만 여쭤봐도 될까요?','선생님께 하나만 여쭤보셔도 될까요?'],
+ 'p12:3':['선생님: “이 책을 동생에게 전해 줄래?”\n알맞은 대답은?','네, 제가 동생에게 전해 주겠습니다.','네, 제가 동생에게 전해 드리겠습니다.','네, 제가 동생께 전해 주겠습니다.'],
+ 'p12:4':['선생님께 보내는 메시지로 바르게 쓴 것은?','선생님, 월요일에 봬요.','선생님, 월요일에 뵈요.','선생님, 월요일에 봐요.'],
+ 'w1:0':['“선생님, 시간 있으세요?”에서 ‘계세요’를 쓰지 않는 까닭은?','선생님의 ‘시간’을 높이는 간접 높임이기 때문에','선생님을 직접 높이는 직접 높임이기 때문에','듣는 사람을 높일 필요가 없기 때문에'],
+ 'g1:0':['약을 먹었더니 두통이 ___.','나았다','낳았다','낫았다'],'g1:1':['다 끝났으면 먼저 가도 ___.','돼','되','됬'],
+ 'g2:0':['어머니께 선물을 ___ 편지도 썼습니다.','드리려고','드릴려고','주려고'],'g2:1':['(격식 있는 글) 도서관에 갔습니다. ___ 문이 닫혀 있었습니다.','그런데','근데','근대'],
+ 'g3:0':['교장 선생님께서는 지금 운동장에 ___.','계십니다','있습니다','있으십니다'],'g3:1':['제가 선생님께 안내문을 ___.','드렸습니다','주었습니다','드리셨습니다']
+};
+/* 3초 암기 공식(퍼즐별) */
+const FML={
+ p1:'병은 낫고(ㅅ), 아이는 낳고(ㅎ)',
+ p2:'하 → 되, 해 → 돼',
+ p3:'‘아니’는 안, ‘아니하-’는 않',
+ p4:'자격은 ‘로서’, 수단은 ‘로써’!',
+ p5:'‘-려고’는 바로 붙이고, ‘-ㄹ게’는 ㄱ!',
+ p6:'들은 말 ‘-대’, 겪은 일 ‘-데’ / 고를 땐 ‘든’, 지난 일 ‘던’',
+ p7:'격식 있는 글엔 준말을 풀고, ‘저’와 ‘-습니다’!',
+ p8:'고쳐쓰기는 기본형으로 되돌려 확인!',
+ p9:'주어를 높이면 ‘-시-’, 받는 분을 높이면 ‘드리다’!',
+ p10:'사람은 ‘계시다’, 사람의 것은 ‘있으시다’, 상품은 높이지 않기!',
+ p11:'나와 친구가 하는 일엔 ‘-시-’ 금지!',
+ p12:'서술어마다 “누가?” “누구에게?” 묻기!'
+};
+/* 오답 리액션(퍼즐별 · 문항 순서대로) */
+const REACT={
+ p1:['사물함에서 병아리가 태어나려 해요! 🐣','“결과를 낫는다”니, 결과가 아팠나 봐요. 🤒','사라진 ‘ㅅ’들이 사물함 안에서 웅성거려요. 🔤'],
+ p2:['게시판이 빙글 돌아 버렸어요! 📋','‘어’ 한 글자가 게시판에서 떨어졌어요. 📌','쪽지가 “되언다고…?” 하며 고개를 갸웃해요. 📜'],
+ p3:['종이 “땡!” 하고 울려요. 🔔','‘안’이 “나 혼자 설 수 있는데!” 하고 외쳐요. 🧍','종소리가 “아니, 아니” 하고 메아리쳐요. 🔁'],
+ p4:['화분이 “어떡해!” 하며 잎을 떨궈요. 🍂','화분이 “웬 오답이야?” 하고 놀라요. 😮','시간이 금세 흘러가요. 똑딱! ⏳','임금님 의사 ‘어의’가 왕진을 왔다가 돌아갔어요. 🏥','화분이 화분으로서 실망했대요. 🪴'],
+ p5:['막차 문이 스르르 닫혔어요. 🚌','칠판이 “소리에 속았구나!” 하고 씩 웃어요. 😏','친구가 “줄려고? 줄넘기야?” 하고 물어요. 🎁','편지 봉투가 스르르 닫혔어요. ✉️','칠판이 재채기를 했어요. 에취! 🤧'],
+ p6:['스피커가 “누가 그랬대?” 하고 지직거려요. 📻','바람이 휙! 대본이 날아갔어요. 🍃','아나운서가 “취재원이 누구죠?” 하고 물어요. 🎙️','방송실 마이크가 삐익 소리를 내요. 📢'],
+ p7:['체온계가 나에게 존댓말을 해요. 🌡️','메시지 옆의 ‘1’이 사라지지 않아요… 💬','휴대폰이 “받는 사람을 확인하세요”래요. 📱','숙제가 “께요께요” 하며 메아리쳐요. 📣'],
+ p8:['편지에서 응애 소리가 들려요! 👶','국어사전이 “그런 글자는 없어요!” 하고 펄럭여요. 📖','모둠장이 갑자기 도구 취급을 받았어요. 🔧','편지지가 부르르 떨려요. ✉️'],
+ p9:['벽시계가 의자에 앉아 쉬려고 해요. 🕰️','높임 화살표가 빙글빙글 돌아요. 🧭','선물이 누구에게 갈지 몰라 두리번거려요. 🎁','교무실이 갑자기 조용해졌어요… 🤫','선생님이 “내가 너에게 드렸다고?” 하세요. 🤔'],
+ p10:['지나가던 수학 선생님이 걸음을 멈추셨어요. 😳','음료가 “제가 그렇게 높은 분인가요?” 하고 놀라요. 🥤','만 원짜리 지폐가 어깨를 으쓱해요. 💵','마이크가 삐익 울려요. 🎤','병원 가는 길을 잘못 들었어요. 🏥','운동화가 레드 카펫을 깔아 달래요. 👟'],
+ p11:['친구가 “응? 누가 누구한테 한 말이야?” 하고 물어요. 🤔','포스트잇이 툭 떨어졌어요. 📝','내 숟가락이 갑자기 황금으로 변했어요. 🥄','책 주인이 누구인지 책도 헷갈린대요. 📚','서류가 누구에게 갈지 몰라 빙빙 돌아요. 📄'],
+ w1:['오타 대왕이 “정말?” 하며 코웃음을 쳐요. 😈']
+};
+/* 단서 노트(퍼즐별) */
+const NOTES={ // [제목, [[핵심 말, 뜻·규칙, 예], …], 확인 방법]
+ p1:['낫다 · 낳다',[['낫다','병이 좋아지다, 더 좋다','상처가 나아요'],['낳다','아이나 새끼를 몸 밖으로 내놓다, 결과를 이루다','강아지가 새끼를 낳아요']],'‘낫다, 짓다, 붓다’는 모음으로 시작하는 어미를 만나면 ‘ㅅ’이 사라져요. (‘ㅅ’ 불규칙 활용)'],
+ p2:['되 · 돼',[['되-','어간이라 뒤에 어미가 꼭 필요해요','되고, 되면'],['돼','‘되어’의 준말','돼요 = 되어요']],'‘하’를 넣어 자연스러우면 ‘되’, ‘해’를 넣어 자연스러우면 ‘돼’!'],
+ p3:['안 · 않',[['안','‘아니’의 준말, 뒷말과 띄어 써요','안 먹다'],['않-','‘아니하-’의 준말, ‘-지’ 뒤에 와요','먹지 않다']],'바로 앞에 ‘-지’나 ‘-지는’이 있으면 ‘않-’이에요.'],
+ p4:['헷갈리는 짝꿍 낱말',[['어떡해','‘어떻게 해’가 줄어든 말'],['왠지','‘왜인지’가 줄어든 말'],['금세','‘금시에’가 줄어든 말'],['(으)로서','자격이나 지위'],['(으)로써','수단이나 도구'],['며칠','날수는 언제나 ‘며칠’']],'줄어든 말은 원래 말로 풀어 보세요.'],
+ p5:['-려고 · -ㄹ게',[['-려고','어간에 바로 붙어요','가- + -려고 → 가려고'],['-ㄹ게','소리는 [께]여도 ‘ㄱ’으로 적어요','내가 할게'],['-ㄹ까','묻는 말만 ‘ㄲ’으로 적어요','같이 할까?']],'기본형에서 ‘-다’를 떼어 어간부터 찾아보세요.'],
+ p6:['-대/-데 · -든지/-던지',[['-대','남에게 들은 말 (= -다고 해)','밖이 춥대'],['-데','내가 겪은 일 (= -더라)','나가 보니 춥데'],['-든지','선택하거나 상관없을 때','뭘 먹든지 좋아'],['-던지','지난 일을 떠올릴 때','얼마나 웃었던지']],'‘-다고 해’와 ‘-더라’로 바꿔 넣어 보세요.'],
+ p7:['입말 · 글말',[['준말','풀어서 써요','근데 → 그런데, 샘 → 선생님'],['끝맺음','‘-습니다’로 써요'],['주시다','주는 분을 높여요'],['드리다','받는 분을 높여요']],'정중하게 쓰더라도 나를 높이면 안 돼요.'],
+ p8:['고쳐쓰기 점검표',[['①','뜻에 맞는 낱말인가?'],['②','준말을 원래 말로 풀어 보았나?'],['③','자격인가, 수단인가?'],['④','어간에 어미가 바로 붙었나?']],'의심스러운 낱말은 기본형으로 되돌려 보세요.'],
+ p9:['높임의 세 방향',[['주체 높임','주어를 높여요','-시-, 께서, 계시다'],['객체 높임','목적어나 부사어가 가리키는 분을 높여요','드리다, 모시다, 께'],['상대 높임','듣는 사람을 높여요','-어요, -습니다']],'‘누구를 높이는 말인가?’부터 물어보세요.'],
+ p10:['직접 높임 · 간접 높임',[['계시다','사람을 직접 높일 때','선생님께서 교실에 계시다'],['있으시다','그 사람의 말씀·시간·몸을 높일 때','시간이 있으시다'],['상품·가격','‘-시-’를 붙이지 않아요'],['선생님 이야기','친구에게 전할 때도 높여요','선생님 가셨대']],'높이는 것이 사람인지, 사람의 것인지, 물건인지 가려 보세요.'],
+ p11:['말을 전할 때',[['나·친구','하는 일에 ‘-시-’를 붙이지 않아요','우리는 안 해도 된대'],['선생님','하시는 일에 ‘-시-’를 붙여요','선생님께서 말씀하셨어'],['간접 인용','‘네/내’처럼 가리키는 말도 바뀌어요']],'서술어마다 ‘누가 한 일이지?’ 하고 주어를 찾으세요.'],
+ p12:['대화 속 높임',[['께서','주어에 붙여요'],['께','받는 분에게 붙여요'],['여쭤보다·드리다','말이나 행동을 받는 분을 높여요'],['나·친구','선생님 앞에서도 높이지 않아요']],'서술어마다 ‘누가? 누구에게?’를 물어보세요.']
+};
+const LIM=5400,HPMAX=3; // 제한 시간 90분(벌칙으로 줄지 않음), 하트 3개(난이도와 상관없이 같음)
+const DIFF={'쉬움':{lim:LIM,sp:34,mon:1,d:'몬스터 11마리 · 느림'},'보통':{lim:LIM,sp:46,mon:2,d:'몬스터 22마리 · 보통'},'어려움':{lim:LIM,sp:62,mon:3,d:'몬스터 33마리 · 빠름'}};
+const COLS=['#2457f5','#e5484d','#18a775','#f2a900','#8b5cf6','#ec4899'];
+
+/* ===================== 무대 설정(문항은 그대로, 장소만 모험에 맞춤) ===================== */
+const SCENE={
+ p1:['🗄️','철제 사물함','풀밭에 웬 사물함일까요? 안쪽에 쪽지가 붙어 있어요. “받침 ‘ㅅ’이 언제 사라지는지 아는 사람만 가져갈 것.”'],
+ p2:['📋','초원 게시판','오타 대왕이 게시판 쪽지를 찢어 놓았어요. 알맞은 표기를 골라야 뒷부분이 보여요.'],
+ p3:['🔔','낡은 종','종에 새겨진 글귀: “부정하는 두 가지 방법을 가려내면 성문 앞길이 열린다.”'],
+ p4:['🪴','시든 화분','화분 흙 속에 빛바랜 카드 다섯 장이 꽂혀 있어요. 그 밑에 쇠붙이도 하나 보여요!'],
+ p5:['💬','칠판 낙서','칠판에 누군가 급하게 쓴 글씨가 있어요. 소리 나는 대로 쓰면 함정에 빠져요.'],
+ p6:['📻','방송 스피커','스피커에서 지직거리는 방송이 나와요. “말의 뜻을 가려내면 소리가 선명해집니다.”'],
+ p7:['📱','두고 간 휴대폰','휴대폰에 메시지가 가득해요. 격식 있는 글로 알맞게 바꿔야 잠금이 풀려요.'],
+ p8:['✉️','책 사이 편지','학생이 선생님께 쓴 편지예요. 틀린 부분이 4군데 숨어 있어요. 틀렸다고 생각하는 곳을 눌러 고쳐 주세요.'],
+ p9:['🗿','성문 앞 석상','석상이 말해요. “높임말은 ‘누구를’ 높이는지부터 따져야 한다.”'],
+ p10:['☎️','울리는 전화기','먹물 성의 전화기가 울려요. 높임이 모자라도, 지나쳐도 뚝 끊어져요.'],
+ p11:['📝','포스트잇 메모','메모에 이렇게 적혀 있어요. “말을 전할 때는 행동하는 사람이 바뀌는 순간을 조심할 것.”'],
+ p12:['👑','오타 대왕의 환상','오타 대왕이 교무실 환상을 만들었어요! 담임 선생님 심부름으로 서류를 들고 온 상황이에요. 모두 정중해 보이지만 꼭 맞는 말로 답해야 환상이 깨져요.']};
+SET.title='맞춤법·문법 대모험 : 글빛 공주를 구출하라!';
+SET.intro='온 세상의 글자를 엉망으로 만들려는 ‘오타 대왕’이 글빛 공주를 먹물 성 꼭대기 유리 감옥에 가두었어요! 빨간 펜을 든 학생 용사가 되어 세 개의 마을을 지나 공주를 구해 주세요.';
+/* 월드 이름에 암호가 드러나지 않게 함 */
+['마을 1 · 맞춤법 초원','마을 2 · 말글 도서관','마을 3 · 높임말 먹물 성'].forEach((n,i)=>SET.rooms[i].name=n);
+SET.rooms.forEach(r=>r.puzzles.forEach(p=>{const s=SCENE[p.id];p.em=s[0];p.label=s[1];p.intro=s[2]}));
+WHY.em='👑';WHY.intro='오타 대왕이 비웃어요. “규칙만 외웠지, 까닭은 모르지?” 까닭을 밝혀 대왕의 방패를 깨뜨리세요!';
+/* 글자 몬스터: 틀린 표기는 밟고, 바른 표기는 밟지 않기 */
+const BADW=[
+ [['됬다','됐다','‘되었다’의 준말이에요.'],['몇일','며칠','언제나 ‘며칠’로 적어요.'],['역활','역할','‘역할’만 바른 표기예요.'],['어의없다','어이없다','‘어의’는 임금님의 의사예요.'],['웬지','왠지','‘왜인지’의 준말이에요.'],['설겆이','설거지','소리 나는 대로 적어요.'],['희안하다','희한하다','‘드물 희, 드물 한’이에요.'],['오랫만에','오랜만에','‘오래간만에’의 준말이에요.'],['낫았다','나았다','‘ㅅ’ 불규칙 활용이에요.'],['일일히','일일이','[이]로 소리 나면 ‘이’로 적어요.']],
+ [['할께요','할게요','약속하는 ‘-ㄹ게’는 ㄱ!'],['먹을려고','먹으려고','‘ㄹ’이 더 들어갔어요.'],['탈려고','타려고','‘-려고’는 바로 붙여요.'],['어떻해','어떡해','‘어떻게 해’의 준말이에요.'],['깨끗히','깨끗이','‘ㅅ’ 받침 뒤에는 ‘이’!'],['않 먹어','안 먹어','‘아니 먹어’의 준말이에요.'],['안 되요','안 돼요','‘되어요’의 준말이에요.'],['가던지 말던지','가든지 말든지','선택은 ‘-든지’!'],['곰곰히','곰곰이','부사 ‘곰곰’에 ‘이’가 붙었어요.'],['통채로','통째로','‘그대로 전부’는 ‘-째’예요.']],
+ [['음료 나오셨습니다','음료 나왔습니다','사물은 높이지 않아요.'],['선생님 있어요?','선생님 계세요?','선생님은 ‘계시다’로 높여요.'],['말씀이 계시겠습니다','말씀이 있으시겠습니다','‘말씀’은 간접 높임이에요.'],['내일 뵈요','내일 봬요','‘뵈어요’의 준말이에요.'],['제가 가셨어요','제가 갔어요','나에게는 ‘-시-’ 금지!'],['할머니를 데리고','할머니를 모시고','객체 높임 ‘모시다’!'],['선생님한테 줬다','선생님께 드렸다','객체 높임 ‘께, 드리다’!'],['저희 나라','우리나라','나라는 낮추지 않아요.'],['품절이십니다','품절입니다','상품은 높이지 않아요.'],['선생님 갔대','선생님 가셨대','친구에게 전할 때도 선생님은 높여요.']]];
+const GOODW=[
+ [['됐다','‘되었다’의 준말이에요.'],['며칠','언제나 ‘며칠’로 적어요.'],['역할','‘역할’이 바른 표기예요.'],['왠지','‘왜인지’의 준말이에요.'],['웬일','‘웬’은 ‘어찌 된’이라는 뜻이에요.'],['설거지','소리 나는 대로 적어요.'],['금세','‘금시에’의 준말이에요.'],['오랜만에','‘오래간만에’의 준말이에요.'],['나았다','‘ㅅ’ 불규칙 활용이에요.'],['어이없다','‘어이없다’가 바른 표기예요.']],
+ [['할게요','약속하는 ‘-ㄹ게’는 ㄱ!'],['먹으려고','‘먹-’에 ‘-으려고’가 붙었어요.'],['할까요?','묻는 ‘-ㄹ까’는 ㄲ!'],['어떡해','‘어떻게 해’의 준말이에요.'],['깨끗이','‘ㅅ’ 받침 뒤에는 ‘이’!'],['안 돼요','‘안 되어요’의 준말이에요.'],['가든지 말든지','선택은 ‘-든지’!'],['곰곰이','부사 ‘곰곰’에 ‘이’가 붙었어요.'],['통째로','‘그대로 전부’는 ‘-째’예요.'],['솔직히','[히]로 소리 나므로 ‘히’로 적어요.']],
+ [['음료 나왔습니다','사물은 높이지 않아요.'],['귀가 밝으시다','신체 부분은 간접 높임이 돼요.'],['내일 봬요','‘뵈어요’의 준말이에요.'],['시간 있으세요?','‘시간’은 간접 높임이에요.'],['할머니를 모시고','객체 높임이에요.'],['우리나라','한 낱말이라 붙여 써요.'],['선생님 계세요?','사람은 ‘계시다’로 높여요.'],['선생님께 드렸다','객체 높임이에요.'],['선생님 가셨대','친구에게 전할 때도 선생님은 높여요.'],['제가 갔어요','나에게는 ‘-시-’를 안 써요.']]];
+const DRV='<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="9" y="1" width="6" height="11" rx="2.5" fill="#e5484d"/><rect x="11" y="12" width="2" height="9" fill="#9a6a4a"/><path d="M10 20h4l-1 3h-2z" fill="#7a5238"/></g></svg>';
+const MONN=['잉크 슬라임','낙서 유령','먹물 경비병'];
+
+/* ===================== 지도 ===================== */
+const TS=40,ROWS=13,GY=11,SW=28; // 타일 크기, 줄 수, 땅 높이(줄), 구간 너비(칸)
+/* 타일: 1 땅, 2 기둥·벽, 3 발판, 4 글자 벽, 5 ? 미션 블록, 6 힌트 블록, 7 숨은 도구 블록, 8 사용한 블록 */
+/* 구간 설계도: pits 구덩이, plat 발판[칸,줄,너비], brick 기둥, move 움직이는 발판[시작,끝,줄], jet 먹물 분수, mon 순찰 범위[시작,끝,줄](난이도만큼 앞에서부터 나옴), hint 힌트 블록, coin 글자 구슬 */
+const SEC=[
+ {plat:[[8,9,3],[13,7,4]],mon:[[15,21],[7,13],[13,17,7]],coin:[[4,10],[5,10],[8,8],[9,8],[10,8],[13,6],[16,6]],hint:[15,4]},
+ {pits:[[8,9],[15,17]],plat:[[11,9,2],[15,8,3],[19,6,2]],mon:[[18.5,22],[10.5,14],[3.5,7.5]],coin:[[8,8],[9,8],[11,8],[12,8],[15,7],[17,7]],hint:[16,5]},
+ {brick:[[8,10],[9,10],[9,9],[10,10],[10,9],[10,8],[16,10],[16,9],[17,10]],plat:[[12,6,3]],mon:[[18.5,22],[11.5,15.5],[3.5,7.5]],coin:[[8,8],[9,7],[10,6],[12,5],[14,5],[12,10],[14,10]],hint:[13,3]},
+ {pits:[[8,14]],move:[[8,12,10]],plat:[[17,9,3]],mon:[[16,22],[3.5,7],[17,20,9]],coin:[[9,8],[11,7],[13,8],[19,8]],hint:[18,6]},
+ {pits:[[7,18]],plat:[[8,10,2],[11,9,2],[14,8,2],[17,10,2]],mon:[[19.5,22],[2.5,6],[22.5,25.5]],coin:[[8,9],[11,8],[12,8],[14,7],[17,9]],hint:[15,5]},
+ {jet:[9,17],plat:[[12,9,3],[15,7,2]],mon:[[18.5,22],[10.5,16],[3.5,7.5]],coin:[[9,7],[12,8],[14,8],[4,10],[5,10]],hint:[15,4]}
+];
+/* 월드마다 [미션, 구간 설계도]. 사물함(p1)은 다음 구간의 화분(p4)에서 드라이버를 얻어야 열림 */
+const STG=[[['p1',0],['p4',1],['p2',2],['p3',4]],[['p5',1],['p6',3],['p7',2],['p8',4]],[['p9',5],['p10',4],['p11',3]]];
+const BOSSW=26,CAGEX=23.4*TS;
+let L=null; // 현재 월드
+const curSt=()=>S.opened.length<2?S.opened.length:S.castle?3:2;
+function loadStage(){
+ const st=curSt(),boss=st===3,n=boss?0:STG[st].length,w=boss?BOSSW:SW*n+14,g=Array.from({length:ROWS},()=>new Uint8Array(w));
+ L={st,boss,n,w,W:w*TS,g,T:0,coins:[],mons:[],moves:[],jets:[],blocks:[],door:n*SW+8};shots=[];chalks=[];PRT=[];
+ for(let c=0;c<w;c++)g[11][c]=g[12][c]=1;
+ const plat=(c,r,n)=>{for(let i=0;i<n;i++)g[r][c+i]=3};
+ const hint=(id,c,r)=>{g[r][c]=S.clues[id]?8:6;L.blocks.push({k:'hint',id,c,r,bump:0})};
+ if(boss){[[4,9,3],[9,7,5],[16,9,3]].forEach(a=>plat(...a));hint('p12',13,4);setupBoss();return}
+ const bad=shuf(10).map(i=>BADW[st][i]),good=shuf(10).map(i=>GOODW[st][i]);
+ STG[st].forEach(([id,k],i)=>{const s=SEC[k],x=i*SW;
+  (s.pits||[]).forEach(a=>{for(let c=a[0];c<=a[1];c++)g[11][x+c]=g[12][x+c]=0});
+  (s.plat||[]).forEach(a=>plat(x+a[0],a[1],a[2]));(s.brick||[]).forEach(a=>g[a[1]][x+a[0]]=2);
+  (s.move||[]).forEach(a=>L.moves.push({c0:x+a[0],c1:x+a[1],y:a[2]*TS,x:(x+a[0])*TS,w:TS*3}));
+  (s.jet||[]).forEach((c,j)=>L.jets.push({x:(x+c+.5)*TS,o:j*1.3+i*.7}));
+  s.coin.forEach(a=>{const id=st+':'+(x+a[0])+':'+a[1];if(!S.got[id])L.coins.push({id,x:(x+a[0]+.5)*TS,y:(a[1]+.5)*TS})});
+  hint(id,x+s.hint[0],s.hint[1]);
+  if(id==='p6'){g[8][x+4]=S.bat?8:7;L.blocks.push({k:'bat',c:x+4,r:8,bump:0})}
+  const need=id==='p4'?['p1','p4']:id==='p1'?null:[id],b={k:'q',id,c:x+23,r:8,bump:0,need,bar:x+26,got:!!S.solved[id]};
+  b.open=!need||need.every(q=>S.solved[q]);g[8][b.c]=S.solved[id]?8:5;L.blocks.push(b);
+  if(!b.open)for(let r=0;r<11;r++)g[r][b.bar]=4;
+  s.mon.slice(0,DIFF[S.diff].mon).forEach((a,j)=>{const wrong=Math.random()<.62?bad.length>0:!good.length,d=wrong?bad.pop():good.pop();if(!d)return;
+   L.mons.push({x:(x+(a[0]+a[1])/2)*TS,y:(a[2]||GY)*TS,a:(x+a[0])*TS+18,b:(x+a[1])*TS-18,dir:j%2?1:-1,wrong,word:d[0],fix:wrong?d[1]:d[0],why:wrong?d[2]:d[1],st:0,t:0,stun:0})});
+ });
+ for(let r=0;r<11;r++)for(let c=L.door+3;c<w;c++)g[r][c]=2;
+}
+const tile=(c,r)=>c<0||c>=L.w?2:r<0?(L.g[0][c]===4||L.g[0][c]===2?2:0):r>=ROWS?0:L.g[r][c];
+const solid=(c,r)=>{const t=tile(c,r);return t!==0&&t!==3};
+
+/* ===================== 상태 ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='geulbit1';
+const fresh=()=>({v:1,prin:0,coded:{},lf:0,stage:0,castle:0,freed:0,rv:null,story:0,bat:0,chalk:3,cp:0,coin:0,bank:0,got:{},words:[],stomp:0,slip:0,ext:0,prog:{},temp:50,paused:0,mix:{},pledge:'',scr:'intro',team:'',col:0,diff:'보통',t0:0,pen:0,solved:{},clues:{},opened:[],wrong:0,hints:0,caught:0,hp:3,missed:[],end:0,win:0});
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));return j&&j.v===1?Object.assign(fresh(),j):null}catch(e){return null}}
+let stale=false;
+function save(){if(stale)return;S.seen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load()||fresh();
+let U={},ovMode=null;
+let muted=false;try{muted=localStorage.getItem(KEY+'m')==='1'}catch(e){}
+const findP=id=>{if(id==='w1')return WHY;for(const r of SET.rooms){const p=r.puzzles.find(x=>x.id===id);if(p)return p}};
+const locate=id=>{if(id==='w1')return{ri:2,i:0,r:SET.rooms[2]};for(let ri=0;ri<SET.rooms.length;ri++){const i=SET.rooms[ri].puzzles.findIndex(x=>x.id===id);if(i>=0)return{ri,i,r:SET.rooms[ri]}}};
+const cid=p=>p.clue||p.id; // 단서를 함께 쓰는 퍼즐
+const roomOf=k=>k[0]==='g'?+k[1]-1:locate(k.split(':')[0]).ri;
+const TOTAL=SET.rooms.reduce((a,r)=>a+r.puzzles.length,0);
+const remain=()=>Math.ceil(DIFF[S.diff].lim-(((S.rv&&S.rv.at)||S.end||S.paused||Date.now())-S.t0)/1000-S.pen);
+const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ===================== 소리 ===================== */
+let AC=null;
+function tone(f,d,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+(o&&o.at||0),os=AC.createOscillator(),g=AC.createGain();os.type=(o&&o.type)||'sine';os.frequency.setValueAtTime(f,t);if(o&&o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime((o&&o.v)||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);os.connect(g);g.connect(AC.destination);os.start(t);os.stop(t+d)}catch(e){}}
+['pointerdown','pointerup','touchend','keydown'].forEach(n=>document.addEventListener(n,()=>{if(AC&&AC.state!=='running'&&AC.state!=='closed')try{AC.resume().catch(()=>{})}catch(e){}},true));
+let NB=null;
+function noise(d,o){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+ const t=AC.currentTime+(o.at||0),s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;s.loop=true;f.type=o.ft||'lowpass';f.frequency.value=o.f;g.gain.setValueAtTime(o.v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t,Math.random()*.5);s.stop(t+d)}catch(e){}}
+const SND={stun(){[880,1175,880].forEach((f,i)=>tone(f,.09,{type:'square',v:.04,at:i*.07}))},fan(){[523,523,523,659,784,659,784,1047].forEach((f,i)=>{const at=[0,.1,.2,.32,.46,.6,.7,.84][i];tone(f,i===7?.5:.12,{type:'square',v:.05,at});tone(f/2,i===7?.5:.12,{type:'triangle',v:.08,at})})},jump(){tone(330,.13,{type:'triangle',v:.09,to:640})},coin(){tone(988,.07,{v:.07});tone(1319,.13,{v:.07,at:.06})},bump(){tone(180,.09,{type:'square',v:.05,to:120})},stomp(){tone(420,.12,{type:'square',v:.06,to:130});tone(880,.1,{v:.07,at:.08})},shot(){tone(260,.2,{type:'sawtooth',v:.04,to:120})},boom(){noise(.35,{f:900,v:.4});[523,659,880].forEach((f,i)=>tone(f,.14,{at:.08+i*.07,v:.1}))},foot(v){noise(.07,{f:420,v:.5*v});tone(95,.07,{v:.22*v,to:55})},heart(v){tone(82,.12,{type:'triangle',v:.35*v,to:48});tone(74,.14,{type:'triangle',v:.26*v,to:44,at:.16})},door(){noise(.12,{f:700,v:.35});tone(140,.14,{type:'square',v:.06,to:70});tone(1300,.04,{type:'square',v:.04,at:.16})},knock(){[0,.18,.36].forEach(a=>{noise(.09,{f:300,v:.6,at:a});tone(110,.1,{v:.25,to:60,at:a})})},rattle(){[0,.08,.16].forEach(a=>noise(.05,{f:1800,ft:'bandpass',v:.3,at:a}))},static(){noise(.7,{f:2400,ft:'bandpass',v:.14})},type(){noise(.025,{f:2800,ft:'bandpass',v:.06})},ding(){tone(1175,.12,{v:.09});tone(1568,.2,{v:.09,at:.09})},chime(){[659,523,587,392].forEach((f,i)=>tone(f,.4,{at:i*.22,v:.1}))},alarm(){for(let i=0;i<6;i++){tone(980,.18,{type:'square',v:.05,at:i*.4});tone(700,.18,{type:'square',v:.05,at:i*.4+.2})}},ok(){tone(660,.12);tone(880,.18,{at:.1})},bad(){tone(220,.22,{type:'sawtooth',v:.07,to:150})},key(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,{at:i*.09}))},open(){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,{at:i*.1,v:.1}))},hint(){tone(600,.1);tone(500,.12,{at:.1})},hide(){tone(300,.12,{v:.06,to:180})},roll(){for(let i=0;i<7;i++)tone(900-i*50,.05,{type:'triangle',v:.06,at:i*.11})},find(){tone(784,.1);tone(1175,.2,{at:.08})},siren(){tone(880,.13,{type:'square',v:.05});tone(660,.13,{type:'square',v:.05,at:.15})},caught(){[300,240,180].forEach((f,i)=>tone(f,.25,{type:'sawtooth',v:.09,at:i*.12}))},tick(){tone(1000,.05,{type:'square',v:.04})},lose(){[392,330,262,196].forEach((f,i)=>tone(f,.4,{at:i*.18,v:.1}))}};
+let tmr=0;
+function toast(t,ms){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tmr);tmr=setTimeout(()=>e.style.display='none',ms||1800)}
+function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#2457f5','#f2a900','#18a775','#e5484d','#8b5cf6'];for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cols[i%5];e.style.animationDuration=(2+Math.random()*2.2)+'s';e.style.animationDelay=Math.random()*.6+'s';c.appendChild(e)}document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}
+
+/* ===================== 캔버스·아바타 ===================== */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+let vw=0,vh=0,dpr=1,sc=1;
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=window.innerWidth;vh=window.innerHeight;cv.width=vw*dpr;cv.height=vh*dpr;sc=Math.min(vh/(ROWS*TS),vw/600)}
+window.addEventListener('resize',resize);resize();
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+
+/* ===================== 게임 상태 ===================== */
+const P={x:80,y:440,vx:0,vy:0,on:true,dir:'r',mv:false,t:0,inv:0,coy:0,jb:0,ride:null,atk:0};
+const PW=11,PH=40,GRAV=1900,JUMP=710,RUN=210,CHMAX=5;
+let B=null,FLO=[],PRT=[],shots=[],chalks=[],quake=0,started=false,cam={x:0,y:0},promptObj='x',lastSec=-1,lastHud='';
+const keys=new Set(),hud=$('#hud');
+const LEFT=()=>keys.has('ArrowLeft')||keys.has('KeyA'),RIGHT=()=>keys.has('ArrowRight')||keys.has('KeyD'),JUMPK=()=>keys.has('Space')||keys.has('ArrowUp')||keys.has('KeyW')||keys.has('Jump');
+function float(x,y,t,col){FLO.push({x,y,t:0,s:t,c:col||'#1c2433'})}
+function burst(x,y,cols,n){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=70+Math.random()*190;PRT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,t:0,c:cols[i%cols.length]})}}
+function spawn(){P.x=S.opened.length>2?CAGEX-75:S.cp||80;P.y=GY*TS;P.vx=P.vy=0;P.on=true;P.ride=null;P.inv=1.5;P.coy=P.jb=0;keys.clear();shots=[]}
+
+/* ===================== 업데이트 ===================== */
+/* 플레이어 물리(입력만 받아 움직임을 계산) */
+function movePlayer(p,dt,inp){
+ const tx=(inp.r?1:0)-(inp.l?1:0);
+ p.vx+=(tx*RUN-p.vx)*Math.min(1,dt*(p.on?14:9));if(Math.abs(p.vx)<4&&!tx)p.vx=0;
+ p.jb=inp.jp?.13:p.jb-dt;p.coy=p.on?.1:p.coy-dt;
+ if(p.jb>0&&p.coy>0){p.vy=-JUMP;p.on=false;p.coy=0;p.jb=0;p.ride=null;p.jumped=true}
+ if(!inp.jh&&p.vy<-260)p.vy=-260; // 짧게 누르면 낮게 점프
+ if(p.ride)p.x+=p.ride.dx||0;
+ let nx=p.x+p.vx*dt;const r0=Math.floor((p.y-PH)/TS),r1=Math.floor((p.y-1)/TS);
+ const c=Math.floor((nx+(nx>p.x?PW:-PW))/TS);
+ for(let r=r0;r<=r1;r++)if(solid(c,r)){nx=nx>p.x?c*TS-PW-.01:(c+1)*TS+PW+.01;p.vx=0;break}
+ p.x=nx;
+ p.vy=Math.min(820,p.vy+GRAV*dt);const oy=p.y,ny=p.y+p.vy*dt,cl=Math.floor((p.x-PW+1)/TS),cr=Math.floor((p.x+PW-1)/TS);
+ p.on=false;p.ride=null;p.head=null;
+ if(p.vy>=0){let top=null;const r=Math.floor(ny/TS);
+  for(let q=Math.floor((oy-1)/TS)+1;q<=r&&top===null;q++)for(let k=cl;k<=cr;k++){const t=tile(k,q);if(t&&oy<=q*TS+.6)top=q*TS}
+  for(const m of L.moves)if(p.x+PW>m.x&&p.x-PW<m.x+m.w&&oy<=m.y+3&&ny>=m.y-1&&(top===null||m.y<top)){top=m.y;p.ride=m}
+  if(top!==null&&ny>=top-1){p.y=top;p.vy=0;p.on=true}else{p.y=ny;p.ride=null}
+ }else{const r=Math.floor((ny-PH)/TS);let hit=false;
+  for(let k=cl;k<=cr;k++)if(solid(k,r)){hit=true;const t=tile(k,r);if(!p.head||(t>=5&&t<=7))p.head=[k,r]}
+  if(hit){p.y=(r+1)*TS+PH;p.vy=60}else p.y=ny}
+}
+function moveWorld(dt){L.T+=dt;for(const m of L.moves){const k=.5-.5*Math.cos(L.T*1.25),x=(m.c0+(m.c1-m.c0)*k)*TS;m.dx=x-m.x;m.x=x}}
+const jetH=j=>{const t=(L.T+j.o)%3;return t<1.3?0:t<1.6?(t-1.3)/.3*14:t<2.8?104:(3-t)/.2*104}; // 솟기 전에 작게 부글거림
+
+function step(dt){
+ if(!started)return;
+ if(ovMode==='rev'){revTick();return}
+ const rem=remain();
+ if(rem<=0&&!S.end){endGame(false);return}
+ if(rem!==lastSec){lastSec=rem;const t=$('#hT');t.textContent=fmt(rem);t.className='hp tm'+(rem<=60?' crit':rem<=300?' warn':'');if(rem<=10&&rem>0)SND.tick()}
+ checkStage(rem);hudText();
+ if(!ovMode&&!S.end){const n=Math.ceil(dt/.0167);for(let i=0;i<n&&!ovMode&&!S.end;i++)tickWorld(dt/n)}
+ const o=ovMode||S.end?null:near(),pr=$('#prompt'),html=o?(isTouch()?'':'<kbd>E</kbd>')+promptText(o):'';
+ if(html!==promptObj){promptObj=html;pr.style.display=o?'block':'none';pr.innerHTML=html}
+}
+function hudText(){
+ const st=L.st,tools=(S.solved.p4?DRV:'')+(S.bat?'<span>🔋</span>':'');
+ const h=['마을 '+Math.min(3,st+1),'🔑 '+Object.keys(S.solved).length+'/'+TOTAL,'📒 '+Object.keys(S.clues).length+'/'+TOTAL,tools,st>=1?'🌡️ '+S.temp+'℃':'','🔵 '+S.coin,'🖍️ ×'+S.chalk+(isTouch()?'':' (Q)'),'❤️'.repeat(S.hp)+'🤍'.repeat(HPMAX-S.hp)],k=h.join('|')+st;
+ if(k===lastHud)return;lastHud=k;['#hW','#hK','#hC','#hI','#hE','#hS','#hQ','#hL'].forEach((q,i)=>{const e=$(q);if(i===3)e.innerHTML=h[i];else e.textContent=h[i];e.style.display=h[i]?'':'none'});
+ $('#hQ').disabled=!S.chalk;$('#loc').style.display='block';$('#loc').textContent=st<3?SET.rooms[st].name:'마을 3 · 오타 대왕의 옥상';
+}
+function tickWorld(dt){
+ moveWorld(dt);
+ const j=JUMPK(),jp=j&&!P.jh;P.jh=j;
+ movePlayer(P,dt,{l:LEFT(),r:RIGHT(),jp,jh:j});
+ if(P.jumped){P.jumped=false;SND.jump()}
+ P.mv=Math.abs(P.vx)>25;if(P.mv)P.t+=dt;if(LEFT()!==RIGHT())P.dir=LEFT()?'l':'r';
+ if(P.inv>0)P.inv-=dt;if(P.atk>0)P.atk-=dt;if(quake>0)quake-=dt;
+ FLO.forEach(f=>f.t+=dt);FLO=FLO.filter(f=>f.t<1.7);
+ PRT.forEach(p=>{p.t+=dt;p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt});PRT=PRT.filter(p=>p.t<.8);
+ if(P.y>ROWS*TS+90){hurt(L.st===2?'앗, 붉은 잉크 용암!':'앗, 떨어졌어요!',true);return}
+ if(tickBlocks(dt))return;
+ tickChalk(dt);
+ if(L.boss){tickBoss(dt);return}
+ // 체크포인트
+ if(P.on)for(let i=L.n;i>=0;i--){const x=(i*SW+2)*TS;if(P.x>=x){if(x>(S.cp||0)){S.cp=x;S.hp=HPMAX;save();if(i)float(P.x,P.y-60,'🚩 저장! ❤️ 가득','#0e6a4a')}break}}
+ for(let i=L.coins.length-1;i>=0;i--){const c=L.coins[i];if(Math.hypot(P.x-c.x,P.y-20-c.y)<28){L.coins.splice(i,1);S.got[c.id]=1;gain(1);SND.coin()}}
+ // 순찰 몬스터
+ const spd=DIFF[S.diff].sp*STAGE[S.stage].m;
+ for(const m of L.mons){m.t+=dt;if(m.st===2)continue;
+  if(m.stun>0)m.stun-=dt;else{m.x+=m.dir*spd*dt;if(m.x<m.a){m.x=m.a;m.dir=1}if(m.x>m.b){m.x=m.b;m.dir=-1}}
+  if(Math.abs(P.x-m.x)>28||P.y<m.y-34||P.y-PH>m.y||m.st===1&&P.vy<=0)continue;
+  if(P.vy>40&&P.y<m.y-8){ // 밟기
+   P.vy=-460;P.y=m.y-35;
+   if(m.wrong){m.st=2;m.t=0;S.stomp++;gain(3);SND.stomp();burst(m.x,m.y-14,['#6b52a0','#3a2a55','#cfc6ea'],14);float(m.x,m.y-62,'🔵 +3','#2457f5');tip('⭕ '+m.word+' → '+m.fix,m.why,1)}
+   else if(m.st!==1){m.st=1;S.slip++;logWord(m);const hit=P.inv<=0;if(hit)hurt('');else SND.bad();tip('❌ ‘'+m.word+'’ 바른 말을 밟았어요!'+(hit?' (하트 −1)':''),m.why,0);if(hit)return}
+  }else if(m.stun>0)continue;
+  else if(m.wrong){if(P.inv<=0){logWord(m);hurt('');tip('💥 '+m.word+' → '+m.fix+' (하트 −1)',m.why,0);return}}
+  else if(m.st===0){m.st=1;gain(2);SND.find();tip('💚 ‘'+m.word+'’ 바른 말과 친구가 됐어요!',m.why,1)}
+ }
+ for(const q of L.jets){const h=jetH(q);if(h>30&&Math.abs(P.x-q.x)<24&&P.y>GY*TS-h&&P.inv<=0){hurt('먹물 분수를 조심해요!');return}}
+}
+/* 블록 머리로 받기 · 글자 벽 */
+function tickBlocks(dt){
+ for(const b of L.blocks){if(b.bump>0)b.bump-=dt;const cx=(b.c+.5)*TS,cy=b.r*TS;
+  if(b.k==='q'&&S.solved[b.id]&&!b.got){b.got=true;L.g[b.r][b.c]=8;gain(5);SND.key();burst(cx,cy,['#ffd35c','#f2a900','#fff'],16);float(cx,cy-16,'🔑 +1  🔵 +5','#9a6a00')}
+  if(b.need&&!b.open&&b.need.every(q=>S.solved[q])){b.open=true;for(let r=0;r<11;r++)L.g[r][b.bar]=0;SND.open();for(let r=1;r<11;r+=2)burst(b.bar*TS+20,r*TS,['#b496ff','#2b2140'],5);float(cx,cy-52,'글자 벽이 사라졌어요!','#0e6a4a')}
+  if(!P.head||P.head[0]!==b.c||P.head[1]!==b.r)continue;
+  P.head=null;b.bump=.2;SND.bump();burst(cx,cy+40,['#ffd35c','#fff'],5);
+  if(b.k==='q'&&!S.solved[b.id])return tryOpen(b.id);
+  if(b.k==='hint'&&!S.clues[b.id]){L.g[b.r][b.c]=8;gain(1);showClue({id:b.id,em:'📒'});return true}
+  if(b.k==='bat'&&!S.bat){S.bat=1;L.g[b.r][b.c]=8;save();SND.find();float(cx,cy-14,'🔋','#1c2433');toast('🔋 건전지를 찾았어요!\n방송 스피커에 끼울 수 있겠어요',2000)}
+ }
+ return false;
+}
+const lockMsg=id=>id==='p1'&&!S.solved.p4?'🔩 나사로 꽉 잠겨 있어요. 드라이버가 필요해요!\n오른쪽 어딘가의 ‘시든 화분’을 살펴보세요':id==='p6'&&!S.bat?'🔇 스피커가 조용해요. 건전지가 필요해요!\n움직이는 발판 왼쪽의 금 간 책 블록을 머리로 쳐 보세요':'';
+function tryOpen(id){const m=lockMsg(id);if(m){toast(m,2600);SND.knock();return false}openPuzzle(id);return true}
+/* 분필 던지기: 맞은 몬스터는 5초 동안 기절 */
+function throwChalk(){
+ if(!started||ovMode||S.paused||S.end)return;
+ if(!S.chalk){toast('분필이 없어요. 구슬 10개를 모으면 1개가 생겨요',1500);return}
+ S.chalk--;const d=P.dir==='l'?-1:1;chalks.push({x:P.x+d*18,y:P.y-22,d,t:0});P.atk=.2;SND.shot();
+}
+function tickChalk(dt){
+ for(const c of chalks){c.t+=dt;c.x+=c.d*520*dt;let hit=solid(Math.floor(c.x/TS),Math.floor(c.y/TS));
+  for(const m of L.mons)if(!hit&&m.st!==2&&Math.abs(c.x-m.x)<26&&Math.abs(c.y-(m.y-18))<32){m.stun=5;hit=true;SND.stun();float(m.x,m.y-68,'💫 5초 기절','#1d5fc4')}
+  for(const s of shots)if(!hit&&Math.hypot(c.x-s.x,c.y-s.y)<30){s.t=9;hit=true;SND.stomp()}
+  if(!hit&&L.boss&&!B.dead&&B.hit<=0&&B.stun<=0&&Math.abs(c.x-B.x)<48&&c.y>GY*TS-118){B.stun=2.5;hit=true;SND.stun();float(B.x,300,'💫 기절!','#1d5fc4')}
+  if(hit){c.t=9;burst(c.x,c.y,['#fff','#dfe6f3'],8)}}
+ chalks=chalks.filter(c=>c.t<1.1);
+}
+function logWord(m){if(!S.words.some(x=>x[0]===m.word))S.words.push([m.word,m.wrong?m.fix:'바른 말',m.why])}
+function gain(n){S.coin+=n;S.bank+=n;while(S.bank>=10){S.bank-=10;if(S.chalk<CHMAX){S.chalk++;float(P.x,P.y-78,'🖍️ 분필 +1','#1c2433')}}}
+let tipT=0;
+function tip(a,b,good){const e=$('#tip');e.innerHTML='<b>'+esc(a)+'</b><span>'+esc(b)+'</span>';e.className=good?'g':'';e.style.display='block';clearTimeout(tipT);tipT=setTimeout(()=>e.style.display='none',2800)}
+function hurt(msg,fall){
+ S.hp--;S.caught++;SND.caught();const f=$('#flash');f.style.opacity=.7;setTimeout(()=>f.style.opacity=0,160);
+ if(S.hp<=0){S.hp=HPMAX;spawn();toast('💔 하트를 모두 잃었어요!\n'+(L.boss?'옥상 입구에서':'마지막 저장 깃발에서')+' 다시 시작해요.',2600)}
+ else{if(fall)spawn();else{P.inv=1.8;P.vy=-380;P.vx=(P.dir==='l'?1:-1)*280;P.on=false;P.ride=null}
+  float(P.x,P.y-66,'💔 −1','#e5484d');if(msg)toast(msg+' 하트 −1',1400)}
+ save();
+}
+function near(){
+ if(L.boss)return B.dead&&B.fall>1.5&&!S.freed&&Math.abs(P.x-CAGEX)<90?{k:'cage'}:null;
+ for(const b of L.blocks)if(b.k==='q'&&!S.solved[b.id]&&Math.abs(P.x-(b.c+.5)*TS)<74&&P.y>7*TS)return{k:'puz',id:b.id};
+ return Math.abs(P.x-(L.door+.5)*TS)<62?{k:L.st===2?'castle':'lock',ri:L.st}:null;
+}
+function promptText(o){
+ if(o.k==='lock')return '🔐 성문 자물쇠 열기';if(o.k==='castle')return '👑 성 꼭대기로 올라가기';if(o.k==='cage')return '🔐 유리 감옥 열기';
+ const p=findP(o.id);return lockMsg(o.id)?(o.id==='p1'?'🔩 '+p.label+' · 드라이버가 필요해요':'🔇 '+p.label+' · 건전지가 필요해요'):p.em+' '+p.label+' · 미션 도전!'}
+/* 월드 통과 */
+function nextStage(){S.cp=0;S.hp=HPMAX;loadStage();spawn();save();SND.fan();
+ announce(L.boss?'으하하! 여기까지 오다니! 황금 붓 따위로 내 환상을 깰 수 있을 것 같으냐!':L.st===1?'흥, 표기 좀 안다고? 말과 글을 가려 쓰는 도서관에서는 어림없지!':'높임말 먹물 성은 절대 못 넘는다! 정중해 보인다고 다 바른 말은 아니거든!')}
+/* 자물쇠 3회 연속 실패 */
+function alarm(){closeOv();SND.alarm();hurt('⚡ 오타 대왕의 먹물 번개!')}
+
+/* 오타 대왕의 방송: 10분 · 5분 · 1분 */
+const STAGE=[{m:1},{m:1.12,t:'시간이 얼마 없구나! 내 부하들아, 더 빨리 움직여라!'},{m:1.25,t:'5분 뒤면 모든 바른 말이 사라진다! 으하하!'},{m:1.4,t:'마지막 1분이다! 공주는 영원히 이 성에 있을 것이다!'}];
+let ancT=0;
+function announce(t){const a=$('#anc');a.innerHTML='<b>👿 오타 대왕</b>'+esc(t);a.style.display='block';clearTimeout(ancT);ancT=setTimeout(()=>a.style.display='none',4500);SND.chime()}
+function checkStage(rem){const s=rem<=60?3:rem<=300?2:rem<=600?1:0;if(s>S.stage){S.stage=s;save();announce(STAGE[s].t)}}
+/* 일시정지 */
+let armed=false;
+function newArm(v){armed=v;const b=$('#newBtn');b.textContent=v?'정말요? 지금까지 한 기록이 지워져요. 한 번 더 누르면 새로 시작':'처음부터 새로 하기';b.style.color=v?'#c8252b':''}
+function newGame(){S=fresh();save();closeOv();$('#prompt').style.display='none';$('#tip').style.display='none';$('#anc').style.display='none';showPause();loadStage();spawn();startIntro()}
+function setPause(on){
+ if(!started||S.end||!!S.paused===on)return;
+ if(on){S.paused=Date.now();keys.clear();if(document.activeElement)document.activeElement.blur()}
+ else{const d=Date.now()-S.paused;S.t0+=d;if(S.rv){S.rv.at+=d;if(S.rv.end)S.rv.end+=d;if(S.rv.hold)S.rv.hold+=d}S.paused=0}
+ save();showPause();
+}
+function showPause(){
+ const on=!!S.paused;document.body.classList.toggle('paused',on);ov.inert=on;
+ $('#pWho').textContent=(S.team||'용사')+'의 모험 · 암호 조각 '+Object.keys(S.solved).length+'/'+TOTAL;newArm(false);
+ $('#hP').textContent=on?'▶':'⏸';$('#hP').setAttribute('aria-label',on?'이어서 하기':'일시정지');
+}
+
+/* ===================== 오타 대왕 ===================== */
+const INK=[[5.5,8.3],[10.5,6.3],[17.5,8.3],[2.2,10.3]],SHOTW=['됬','몇일','웬지','할께','역활','뵈요'];
+const isBossP=id=>id==='w1'||id==='p12';
+/* 대왕의 힘 = 남은 문제 수(원리 확인 + 상황극) */
+function bossHp(){if(S.solved.p12)return 0;const at=k=>S.prog[k]?S.prog[k].i:0;return (S.prin?0:WHY.items.length-at('w1'))+findP('p12').turns.length-at('p12')}
+const BMAX=()=>WHY.items.length+findP('p12').turns.length;
+function setupBoss(){const hp=bossHp();B={x:760,dir:-1,t:0,hp,shot:2.5,hit:0,stun:0,ink:Math.floor(Math.random()*4),inkT:1.2,dead:hp<=0,fall:hp<=0?9:0,free:0}}
+function tickBoss(dt){
+ B.t+=dt;if(B.hit>0)B.hit-=dt;if(B.stun>0)B.stun-=dt;
+ if(B.dead){B.fall+=dt;if(S.freed){B.free+=dt;if(B.free>3)endGame(true)}return}
+ const k0=DIFF[S.diff].sp/46,rage=1-B.hp/BMAX();
+ if(B.hit<=0&&B.stun<=0){B.x+=B.dir*70*k0*STAGE[S.stage].m*(1+rage*.5)*dt;if(B.x<8*TS){B.x=8*TS;B.dir=1}if(B.x>22*TS){B.x=22*TS;B.dir=-1}
+  B.shot-=dt;if(B.shot<=0){B.shot=(2.9-rage)/k0;const d=Math.hypot(P.x-B.x,P.y-20-380)||1,v=165+rage*50;shots.push({x:B.x,y:380,vx:(P.x-B.x)/d*v,vy:(P.y-20-380)/d*v,w:SHOTW[Math.floor(Math.random()*SHOTW.length)],t:0});SND.shot()}}
+ shots.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;s.t+=dt});shots=shots.filter(s=>s.t<7&&s.y<GY*TS-4&&s.x>0&&s.x<L.W);
+ if(P.inv<=0){for(const s of shots)if(Math.hypot(P.x-s.x,P.y-20-s.y)<27){s.t=9;hurt('먹물 글자에 맞았어요!');return}
+  if(B.hit<=0&&B.stun<=0&&Math.abs(P.x-B.x)<48&&P.y>GY*TS-80){hurt('대왕과 부딪혔어요!');return}}
+ if(B.inkT>0){B.inkT-=dt;if(B.inkT<=0)SND.find()}
+ else{const k=INK[B.ink];if(Math.hypot(P.x-(k[0]+.5)*TS,P.y-20-(k[1]+.3)*TS)<34){bossInk();openPuzzle('p12')}}
+}
+function bossInk(){B.inkT=2;B.ink=(B.ink+1+Math.floor(Math.random()*3))%4}
+/* 문제를 맞히고 나면 붓으로 타격 */
+function bossHit(){
+ closeOv();shots=[];B.hp=bossHp();B.hit=1.8;B.stun=0;P.inv=2;P.atk=.4;quake=.45;SND.boom();burst(B.x,370,['#f2a900','#ffd35c','#e5484d','#fff'],30);float(B.x,300,'💥 바른 말 공격!','#b8480f');
+ if(B.hp<=0){B.dead=true;B.fall=0;SND.fan();announce('으악! 바른 말의 힘이… 이렇게 강하다니…!');toast('🔑 마지막 암호 조각을 얻었어요!\n유리 감옥으로 가세요',2600)}
+ save();
+}
+/* 공주 구출 */
+function freeP(){S.freed=1;closeOv();B.free=0;save();SND.fan();confetti();burst(CAGEX,390,['#bfe3ff','#fff','#ffd35c'],40);quake=.3}
+
+/* ===================== 도트 그림 ===================== */
+const LEG={stand:["...NNNNNNNN.....","...NNN..NNN.....","...NNN..NNN.....","...BBBB.BBBB...."],a:["...NNNNNNNN.....","..NNN...NNNN....",".BBN......NNB...",".BB........BB..."],b:["...NNNNNNNN.....","....NNNNNN......","....NNBNN.......","....BB.BBB......"],jump:["..NNNNNNNNN.....",".BNNN...NNNB....",".BB......NBB....","................"]};
+const HBODY=[".....HHHHHH.....","...HHHHHHHHHH...","...HHHHHHHHHHH..","...HHFFFFFFFH...","...HFFFFKFFKF...","...HFFFFKFFKF...","...FFFPFFFFFP...","....FFFFFMFF....","...SSSSSSSSS....",".YYSSSWSSWSS..w.","YYYSSSWSSWSSS.R.","YYySSSSSSSSsFFR.","YYySSSSSSSS...R.",".YYSSssssSS...R.","...SSSSSSSS...R."];
+const SPR={
+ slime:["......kkkk......","....kkSSSSkk....","...kSSLLSSSSk...","..kSSLLSSSSSSk..","..kSSSSSSSSSSk..",".kSSWWSSSSWWSSk.",".kSSWKSSSSWKSSk.",".kSSSSSSSSSSSSk.",".kSSSSkkkkSSSSk.","kSSSSSSSSSSSSSSk","kSSsSSSSsSSSsSSk",".kkkkkkkkkkkkkk."],
+ ghost:[".kkkkkkkkkk.....",".kSSSSSSSSkk....",".kSSSSSSSSkSk...",".kSSSSSSSSkkkk..",".kSssssssSSSSk..",".kSSSSSSSSSSSk..",".kSSKKSSSKKSSk..",".kSSKKSSSKKSSk..",".kSsSSSSSSSSsk..",".kSSSSKKKSSSSk..",".kSSSKKKKKSSSk..",".kSssssssssSSk..",".kSSSSSSSSSSSk..",".kSkSSkSSkSSkk..","..k.kk.kk.kk...."],
+ guard:[".......R........","......RRR.......","....kkGGGkk.....","...kGGGGGGGk....","..kGGGGGGGGGk..T","..kGkkkkkkkGk..T","..kGkWKkWKkGk..T","..kGGkkkkkGGk..T","...kSSSSSSSk...T","..kSSGGGGGSSk..T","..kSSGGGGGSSkSST","..kSSSGGGSSSk..T","...kSSSSSSSk...T","...kkk...kkk...T"],
+ princess:["......Y.Y.Y.....",".....YYYYYYY....",".....YRYYYRY....","....HHHHHHHHH...","...HHHFFFFFHHH..","...HHFFFFFFFHH..","...HHFKFFFKFHH..","...HHFKFFFKFHH..","...HHPFFFFFPHH..","...HHHFFRFFHHH..","...HH.FFFFF.HH..","...H.DDDDDDD.H..","....DDDYYYDDD...","...DDFCCWCCFDD..","....DFCCWCCFD...","....YYCCWCCYY...","...DDDDDDDDDDD..","..DDDWDDDDWDDDD.","..DDDDDDDDDDDDD.",".DDDWDDDDDWDDDDD",".WWWWWWWWWWWWWWW"],
+ boss:["..R..................R..","..RR................RR..","..RRR..............RRR..","...RRr............rRR...","...rRRr.kkkkkkkk.rRRr...","....rRRkSSSSSSSSkRRr....",".....rkSSSSSSSSSSkr.....",".....kSSSSSSSSSSSSk.....","....kSSEESSSSSSEESSk....","....kSSEEEESSEEEESSk....","....kSSSEYESSEYESSSk....","....kSSSSEESSEESSSSk....","..WWkSSSSSSSSSSSSSSkWW..",".WWWkSSWkWkWkWkWSSSkWWW.",".WLWkSSSkkkkkkkkSSSkWLW.",".WWWkSSSWkWkWkWSSSSkWWW.","WWLWkSSSSSSSSSSSSSSkWLWW","WWWkSSSSSSSSSSSSSSSSkWWW","WLWkSSsSSSSSSSSsSSSSkWLW","WWWkSSSSSsSSSSSSSSSSkWWW","W.WkSSSSSSSSSSsSSSSSkW.W","..WWkSSSSSSSSSSSSSSkWW..","..W.kkSSkkSSSSkkSSkk.W..","......kk..kkkk..kk......"]};
+Object.keys(LEG).forEach(k=>SPR['h'+k]=HBODY.concat(LEG[k]));
+const BASE={k:'#1d1530',K:'#17121f',W:'#ffffff',H:'#3a2a1c',F:'#ffd9b8',P:'#ff9d9d',M:'#c2554b',Y:'#ffc933',y:'#d99a00',R:'#e5322d',r:'#8c1620',N:'#33415c',B:'#1f2738',w:'#fff4d6',T:'#c9a66b',G:'#9aa4b8',C:'#3f7bff',D:'#ef6a9a',L:'#8fb0ff',E:'#ffe14d'};
+const PALS={slime:{S:'#7b62b8',s:'#5a4594',L:'#b9a6e6'},ghost:{S:'#f7f3e6',s:'#9fb4d9'},guard:{S:'#8a63c9',k:'#120a20'},princess:{},boss:{S:'#4b1530',s:'#7a2140',E:'#ffe14d',Y:'#e5322d',W:'#f7f3e6'},
+ good:{S:'#4fc79a',s:'#2c9a71',L:'#bff0dc',G:'#8fd9bb'},stun:{S:'#aeb6c6',s:'#8a93a6',L:'#dfe4ee',G:'#ccd2de'},hit:{S:'#ff8a6b',s:'#ff5a4a',W:'#ffd9cc'}};
+const PXC={};
+const dark=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
+function px(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');f((x,y,a,b,col)=>{g.fillStyle=col;g.fillRect(x,y,a,b)});return c}
+function sprite(n,pal,extra){const k=n+pal+(extra||'');if(!PXC[k]){const m=SPR[n],c=Object.assign({},BASE,PALS[n],PALS[pal]);if(extra){c.S=extra;c.s=dark(extra,.75)}PXC[k]=px(m[0].length,m.length,R=>m.forEach((l,y)=>[...l].forEach((q,x)=>{if(q!=='.')R(x,y,1,1,c[q])})))}return PXC[k]}
+/* x: 가운데, y: 발밑, u: 도트 크기 */
+function put(c,im,x,y,u,flip,sx,sy){c.save();c.translate(x,y);c.scale((flip?-1:1)*(sx||1),sy||1);c.imageSmoothingEnabled=false;c.drawImage(im,-im.width*u/2,-im.height*u,im.width*u,im.height*u);c.restore()}
+function hero(c,x,y,u,pose,flip){put(c,sprite('h'+pose,'',COLS[S.col]),x,y+(pose==='jump'?u*2:0),u,flip)}
+/* 월드별 타일(16×16 도트) */
+const rnd=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
+const BOOK=['#d9534f','#3f7bff','#f2a900','#18a775','#8b5cf6','#e07b39','#4aa3c7'];
+const THEME=[
+ {sky:['#6cc4ff','#c9ecff'],soil:'#b9793f',soil2:'#9c6230',top:'#4cc552',top2:'#2f9e3f',jet:'#4a3a78'},
+ {sky:['#6b4a34','#a97c55'],soil:'#a86a3c',soil2:'#8a5430',top:'#d9a05c',top2:'#b97f42',jet:'#4a3a78'},
+ {sky:['#2a1030','#7a2440'],soil:'#584a6e',soil2:'#463a5a',top:'#8f80a8',top2:'#6d5f88',jet:'#c22434'},
+ {sky:['#1c0c26','#5b1c3c'],soil:'#584a6e',soil2:'#463a5a',top:'#8f80a8',top2:'#6d5f88',jet:'#c22434'}];
+function tiles(st){
+ const id='T'+st;if(PXC[id])return PXC[id];const t=THEME[st],o={};
+ o.soil=px(16,16,R=>{R(0,0,16,16,t.soil);if(st===0){[[2,3],[9,6],[5,11],[13,13],[12,1]].forEach(a=>R(a[0],a[1],3,2,t.soil2))}else if(st===1){R(0,7,16,1,t.soil2);R(0,15,16,1,t.soil2);R(5,0,1,7,t.soil2);R(12,8,1,7,t.soil2)}else{R(0,7,16,1,t.soil2);R(0,15,16,1,t.soil2);R(7,0,1,7,t.soil2);R(1,8,1,7,t.soil2);R(12,8,1,7,t.soil2)}});
+ o.top=px(16,16,R=>{const g=R;g(0,0,16,16,t.soil);if(st===0)[[9,10],[3,12]].forEach(a=>g(a[0],a[1],3,2,t.soil2));else{g(0,15,16,1,t.soil2);g(7,8,1,7,t.soil2)}g(0,0,16,5,t.top);g(0,0,16,1,st===0?'#8be78a':'#fff4');if(st===0)[1,5,6,10,14].forEach(x=>g(x,5,1,2,t.top));g(0,4,16,1,t.top2)});
+ // 기둥: 초원은 연필, 도서관은 책장, 성은 돌
+ o.wall=px(16,16,R=>{if(st===0){R(0,0,16,16,'#ffc933');R(0,0,2,16,'#e0a200');R(5,0,1,16,'#e0a200');R(10,0,1,16,'#e0a200');R(14,0,2,16,'#c98a00');R(7,0,2,16,'#ffe07a')}else if(st===1){const r=rnd(77);R(0,0,16,16,'#5b3820');R(0,14,16,2,'#8a5430');let x=1;while(x<14){const w=2+Math.floor(r()*2),h=9+Math.floor(r()*4);R(x,14-h,w,h,BOOK[Math.floor(r()*7)]);R(x,14-h+2,w,1,'#fff8');x+=w}}else{R(0,0,16,16,t.soil);R(0,0,16,1,t.top);R(0,7,16,1,t.soil2);R(0,15,16,1,t.soil2);R(7,0,1,7,t.soil2);R(12,8,1,7,t.soil2)}});
+ o.wallTop=st===0?px(16,16,R=>{R(0,0,16,16,'#ffc933');R(0,8,2,8,'#e0a200');R(5,8,1,8,'#e0a200');R(10,8,1,8,'#e0a200');R(14,8,2,8,'#c98a00');R(0,0,16,6,'#ff8fa3');R(0,0,16,1,'#ffc2cd');R(0,5,16,4,'#c3cbd9');R(0,7,16,1,'#8a94a8')}):o.wall;
+ o.plat=px(16,8,R=>{if(st===0){R(0,0,16,3,t.top);R(0,0,16,1,'#8be78a');R(0,3,16,4,t.soil);R(0,6,16,1,t.soil2)}else if(st===1){R(0,0,16,7,'#3f7bff');R(0,2,16,3,'#fff8e7');R(0,3,16,1,'#d8ceb4');R(0,0,16,1,'#8fb0ff')}else{R(0,0,16,7,t.soil);R(0,0,16,2,t.top);R(7,2,1,4,t.soil2);R(0,6,16,1,t.soil2)}});
+ const box=(a,b,d,f)=>px(16,16,R=>{R(0,0,16,16,d);R(1,1,14,14,a);R(1,1,14,1,b);R(1,1,1,14,b);[[2,2],[13,2],[2,13],[13,13]].forEach(q=>R(q[0],q[1],1,1,d));f(R,d)});
+ const Q=['..####..','.##..##.','.....##.','....##..','...##...','........','...##...'];
+ o.q=box('#ffc21f','#ffe58a','#9a6200',(R,d)=>Q.forEach((l,y)=>[...l].forEach((ch,x)=>{if(ch==='#'){R(x+5,y+5,1,1,d);R(x+4,y+4,1,1,'#fff')}})));
+ o.hint=px(16,16,R=>{R(0,0,16,16,'#14204a');R(1,1,14,14,'#fff');R(2,2,12,12,'#1f3a93');R(6,3,4,1,'#ffd21f');R(5,4,6,4,'#ffd21f');R(6,8,4,2,'#ffd21f');R(6,4,1,3,'#fff6c2');R(6,10,4,1,'#fff');R(6,12,4,1,'#fff')});
+ o.used=box('#b8c0cf','#d8dee9','#7c879c',()=>{});
+ o.bat=px(16,16,R=>{R(0,0,16,16,'#5b3820');R(1,1,14,14,'#c98a4b');R(1,1,14,1,'#e8b67a');[[8,1],[7,3],[8,5],[6,7],[7,9],[9,10],[8,12]].forEach(a=>R(a[0],a[1],1,2,'#3b2212'));R(4,8,2,1,'#3b2212');R(10,5,2,1,'#3b2212')});
+ o.gate=px(32,44,R=>{const a=st>=2?'#3a2f4d':'#7c879c',b=st>=2?'#5a4c70':'#a9b3c6';R(0,4,32,40,a);for(let i=0;i<4;i++)R(i*9,0,5,5,a);for(let y=6;y<44;y+=6)for(let x=(y/6%2)*4;x<32;x+=9)R(x,y,7,4,b);R(6,12,20,32,'#3b2212');R(7,14,18,30,'#8a5430');for(let x=10;x<25;x+=5)R(x,14,1,30,'#5b3820');R(7,22,18,2,'#c3cbd9');R(7,34,18,2,'#c3cbd9');R(13,25,6,7,'#ffc21f');R(15,27,2,3,'#6b4500')});
+ return PXC[id]=o;
+}
+/* 배경(반복 무늬) */
+function backs(st){
+ const id='B'+st;if(PXC[id])return PXC[id];const r=rnd(41+st);let far,mid;
+ const hills=(R,h,a,col,hi)=>{for(let x=0;x<240;x+=4){const y=Math.round((h+a*Math.sin(x/240*6.283*2)+a*.6*Math.sin(x/240*6.283*3+1))/4)*4;R(x,120-y,4,y,col);R(x,120-y,4,3,hi)}};
+ if(st===0){
+  far=px(240,120,R=>{[[36,70,'#ff9f43'],[52,54,'#5b8bff'],[166,74,'#ff6b81']].forEach(a=>{const x=a[0],y=120-a[1];R(x,y,10,a[1],a[2]);R(x+3,y,3,a[1],'#fff5');R(x+1,y-4,8,4,'#ffe3bf');R(x+3,y-8,4,4,'#ffe3bf');R(x+4,y-10,2,2,'#333')});hills(R,34,9,'#a5dcb0','#c2ebc8')});
+  mid=px(240,120,R=>{hills(R,17,5,'#6fcf7c','#96e09c');for(let i=0;i<12;i++){const x=Math.floor(r()*234),y=108+Math.floor(r()*8);R(x,y,3,3,['#fff','#ffd35c','#ff9fb5'][i%3]);R(x+1,y+1,1,1,'#f2a900')}})}
+ else if(st===1){
+  far=px(240,160,R=>{R(0,0,240,160,'#7a5439');for(let y=0;y<160;y+=32){R(0,y+28,240,4,'#94683f');let x=2;while(x<236){const w=3+Math.floor(r()*4),h=13+Math.floor(r()*11);if(r()<.86){R(x,y+28-h,w,h,['#94605a','#5f739c','#a88a55','#5c8a74','#7e6a9a'][Math.floor(r()*5)]);R(x,y+31-h,w,1,'#ffffff40')}x+=w}}[0,120].forEach(x=>{R(x,0,6,160,'#94683f');R(x+5,0,1,160,'#6b4a30')})});
+  mid=px(240,120,R=>{[30,150].forEach((x,i)=>{R(x,70,46,4,'#5b3820');R(x+4,74,4,46,'#5b3820');R(x+38,74,4,46,'#5b3820');R(x+8,63,16,7,BOOK[i]);R(x+10,58,14,5,BOOK[i+3]);R(x+30,52,8,8,'#ffe58a');R(x+33,60,2,10,'#8a5430')})})}
+ else{
+  far=px(240,130,R=>{const c='#4a1c44',d='#3a1438';[[10,92,34],[70,64,30],[118,112,40],[190,78,36]].forEach(a=>{const y=130-a[1];R(a[0],y,a[2],a[1],c);for(let i=0;i<a[2];i+=8)R(a[0]+i,y-5,5,5,c);R(a[0]+a[2]-5,y,5,a[1],d);for(let q=y+12;q<118;q+=22)R(a[0]+a[2]/2-3,q,5,8,r()<.6?'#ffb347':'#2a0c28')});R(0,96,240,34,d);for(let x=0;x<240;x+=12)R(x,91,7,5,d)});
+  mid=px(240,120,R=>{for(let x=0;x<240;x+=60){R(x,84,10,36,'#2a0f2c');R(x-0,80,12,4,'#3a183c');R(x+3,73,5,7,'#ff7a3c');R(x+4,71,2,3,'#ffe14d')}})}
+ return PXC[id]=[far,mid];
+}
+
+/* ===================== 그리기 ===================== */
+const F='"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif',FE='"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';
+function pill(c,x,y,t,bg,fg,sz){c.font='800 '+(sz||13)+'px '+F;const w=c.measureText(t).width+14,h=(sz||13)+8;c.fillStyle=bg;rr(c,x-w/2,y-h,w,h,5);c.fill();c.fillStyle=fg;c.textAlign='center';c.fillText(t,x,y-h/2+(sz||13)*.36);c.textAlign='left'}
+function emoji(c,t,x,y,s){c.font=s+'px '+FE;c.fillStyle='#1c2433';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y);c.textAlign='left';c.textBaseline='alphabetic'}
+function drawWorld(){
+ if(!L)return;const c=ctx,vW=vw/sc,vH=vh/sc,H=ROWS*TS,now=performance.now()/1000,th=THEME[L.st],T=tiles(L.st),bg=backs(L.st);
+ cam.x=vW>=L.W?(L.W-vW)/2:Math.max(0,Math.min(L.W-vW,P.x-vW*.42));cam.y=vH>H?-(vH-H)*.5:H-vH;
+ const qx=quake>0?Math.sin(now*70)*7*quake:0;
+ c.setTransform(dpr*sc,0,0,dpr*sc,-(cam.x+qx)*dpr*sc,-cam.y*dpr*sc);c.imageSmoothingEnabled=false;
+ const x0=cam.x-10,y0=cam.y,wW=vW+20,gy=GY*TS;
+ // 하늘(층층이 색이 바뀌는 도트 느낌)
+ const ca=[1,3,5].map(i=>parseInt(th.sky[0].substr(i,2),16)),cb=[1,3,5].map(i=>parseInt(th.sky[1].substr(i,2),16)),N=9;
+ for(let i=0;i<N;i++){c.fillStyle='rgb('+ca.map((v,j)=>Math.round(v+(cb[j]-v)*i/(N-1))).join(',')+')';c.fillRect(x0,y0+(gy+20-y0)*i/N,wW,(gy+20-y0)/N+1)}
+ if(L.st>=2){c.fillStyle='#ffb3a0';const mx=x0+vW*.72;c.fillRect(mx,y0+70,50,30);c.fillRect(mx+10,y0+60,30,50)}
+ const layer=(im,u,f)=>{const w=im.width*u,h=im.height*u,off=x0*(1-f);for(let i=Math.floor((x0-off)/w);i*w+off<x0+wW;i++)c.drawImage(im,i*w+off,gy+4-h,w+.6,h)};
+ if(L.st===1){const im=bg[0],u=3,h=im.height*u;c.fillStyle='#5b3d29';c.fillRect(x0,y0,wW,Math.max(0,gy-h-y0+5))}
+ layer(bg[0],3,.25);
+ if(L.st===0)for(let i=Math.floor(x0*.15/240)-1;i<(x0*.15+wW)/240+1;i++){const bx=i*240+x0*.85+60,by=78+(((i*53)%80)+80)%80;c.fillStyle='#fff';[[0,15,100,20],[15,5,65,15],[30,-5,35,12]].forEach(a=>c.fillRect(bx+a[0],by+a[1],a[2],a[3]));c.fillStyle='#d6eefb';c.fillRect(bx,by+30,100,5);c.fillStyle='rgba(36,87,245,.35)';c.font='900 20px '+F;c.textAlign='center';c.fillText('ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'[((i%14)+14)%14],bx+50,by+24);c.textAlign='left'}
+ layer(bg[1],L.st===0?3:2.5,.5);
+ // 타일
+ const a=Math.max(0,Math.floor(x0/TS)),b=Math.min(L.w-1,Math.ceil((x0+wW)/TS)),lava=L.st>=2;
+ for(const e of[-1,1]){if(e<0?x0<0:x0+wW>L.W){c.fillStyle='#141c30';e<0?c.fillRect(x0,y0,-x0,vH):c.fillRect(L.W,y0,x0+wW-L.W,vH)}}
+ for(let x=a;x<=b;x++){const X=x*TS;
+  if(!L.g[11][x]){for(let r=0;r<(vH>H?Math.ceil((vH-H)/80)+4:4);r++){c.fillStyle=lava?['#ff5a3c','#d42a30','#a01828','#7a1020'][Math.min(3,r)]:['#3a2a55','#2d2045','#221836','#1a122b'][Math.min(3,r)];c.fillRect(X,gy+(lava?14:0)+r*20,TS+.5,r===3?999:20.5)}
+   if(lava)for(let k=0;k<4;k++){const w=Math.round(Math.sin(now*3+x*1.6+k)*1.6)*2.5;c.fillStyle='#ff8a4c';c.fillRect(X+k*10,gy+10+w,10.3,7)}}
+  for(let r=0;r<ROWS;r++){const t=L.g[r][x],Y=r*TS;if(!t||t>=5)continue;
+   if(t===1)c.drawImage(r===GY?T.top:T.soil,X,Y,TS+.5,TS+.5);
+   else if(t===2)c.drawImage(r===0||L.g[r-1][x]===2?T.wall:T.wallTop,X,Y,TS+.5,TS+.5);
+   else if(t===3)c.drawImage(T.plat,X,Y,TS+.5,20);
+   else{c.fillStyle='#2b2140';c.fillRect(X+2.5,Y,35,TS+.5);c.fillStyle='#43336a';c.fillRect(X+2.5,Y,5,TS+.5);c.fillStyle='rgba(200,175,255,'+(.4+.25*Math.sin(now*2+r))+')';c.font='900 22px '+F;c.textAlign='center';c.fillText('뷁됬햏읭뚫쀍꿻'[r%7],X+21,Y+28);c.textAlign='left'}}
+  if(L.g[12][x]===1)for(let y=H;y<y0+vH;y+=TS)c.drawImage(T.soil,X,y,TS+.5,TS+.5)}
+ L.moves.forEach(m=>{for(let i=0;i<3;i++)c.drawImage(T.plat,m.x+i*TS,m.y,TS+.5,20);c.fillStyle='#ffc933';c.fillRect(m.x,m.y+5,5,8);c.fillRect(m.x+m.w-5,m.y+5,5,8)});
+ L.jets.forEach(q=>{const h=jetH(q);c.fillStyle='#1d1530';c.fillRect(q.x-20,gy-5,40,8);if(h>0){c.fillStyle=th.jet;c.fillRect(q.x-12.5,gy-h,25,h);c.fillStyle='#ff8a7a';c.fillRect(q.x-7.5,gy-h,5,h);c.fillStyle=th.jet;c.fillRect(q.x-20,gy-h-(h>30?7:0),40,h>30?12:4)}});
+ L.coins.forEach(k=>{const w=[20,15,5,15][Math.floor(now*7+k.x/40)%4];c.fillStyle='#1c3a9e';c.fillRect(k.x-w/2-2.5,k.y-10,w+5,20);c.fillStyle='#4f86ff';c.fillRect(k.x-w/2,k.y-12.5,w,25);if(w===20){c.fillStyle='#fff';c.font='900 14px '+F;c.textAlign='center';c.fillText('ㄱ',k.x,k.y+5);c.textAlign='left'}});
+ if(!L.boss)for(let i=1;i<=L.n;i++){const x=(i*SW+2)*TS,on=(S.cp||0)>=x;c.fillStyle='#fff4d6';c.fillRect(x-2.5,gy-80,5,80);c.fillStyle='#8a94a8';c.fillRect(x-5,gy-85,10,7);c.fillStyle=on?'#18a775':'#c3cbd9';c.fillRect(x+2.5,gy-77,30,20);c.fillRect(x+32.5,gy-72,5,10);if(on){c.fillStyle='#fff';c.fillRect(x+12,gy-70,10,5)}}
+ L.blocks.forEach(k=>{const t=L.g[k.r][k.c],x=k.c*TS,y=k.r*TS-(k.bump>0?Math.sin(k.bump/.2*3.14)*10:0),live=t!==8;
+  if(live&&k.k!=='bat'){c.fillStyle='rgba(255,226,120,'+(.22+.14*Math.sin(now*4))+')';c.fillRect(x-7.5,y-2.5,55,45);c.fillRect(x-2.5,y-7.5,45,55)}
+  c.drawImage(t===5?T.q:t===6?T.hint:t===7?T.bat:T.used,x,y,TS,TS);
+  if(k.k==='q'){const p=findP(k.id);if(live){const lk=lockMsg(k.id);pill(c,x+20,y-10,(lk?'🔒 ':p.em+' ')+p.label,'rgba(20,28,48,.88)','#fff',13)}
+   if(!k.open&&k.id==='p4'&&!live)pill(c,k.bar*TS+20,gy-130,'← 사물함도 열어 주세요','#f2a900','#3a2500',14)}
+  else if(live&&k.k==='hint')pill(c,x+20,y-10,'💡 힌트 · '+NOTES[k.id][0],'#fff','#14204a',16)});
+ if(!L.boss){const x=(L.door+.5)*TS;c.drawImage(T.gate,x-60,gy-165,120,165);pill(c,x,gy-172,L.st===2?'👑 꼭대기로':'🔐 성문',L.st===2?'#8c1620':'#2457f5','#fff',14)}
+ if(L.boss)drawBoss(c,now);
+ // 몬스터
+ const mk=['slime','ghost','guard'][L.st];
+ L.mons.forEach(m=>{
+  if(m.st===2){if(m.t<.35)put(c,sprite(mk,''),m.x,m.y,2.5,m.dir<0,1.3,.25);return}
+  const g=mk==='ghost',y=m.y-(g?9+Math.round(Math.sin(now*3+m.a)*2)*2.5:0),hop=mk==='slime'?1+Math.sin(now*7+m.a)*.07:1;
+  c.fillStyle='rgba(0,0,0,.22)';c.fillRect(m.x-15,m.y-2.5,30,5);
+  put(c,sprite(mk,m.st===1?'good':m.stun>0?'stun':''),m.x,y,2.5,m.dir<0,2-hop,hop);
+  if(m.stun>0)for(let i=0;i<3;i++){const q=now*4+i*2.1;c.fillStyle='#ffd35c';c.fillRect(m.x+Math.cos(q)*20-3,y-42+Math.sin(q)*5,6,6)}
+ });
+ // 주인공
+ if(!(P.inv>0&&!ovMode&&Math.floor(now*12)%2)){const fl=P.dir==='l',d=fl?-1:1;c.fillStyle='rgba(0,0,0,.22)';if(P.on)c.fillRect(P.x-13,P.y-2.5,26,5);
+  hero(c,P.x,P.y,2.5,!P.on?'jump':P.mv?(Math.floor(P.t*9)%2?'a':'b'):'stand',fl);
+  if(P.atk>0){c.fillStyle='#ffe58a';for(let i=0;i<5;i++){const q=-1+i*.5;c.fillRect(P.x+d*(26+Math.cos(q)*10)-3,P.y-24+Math.sin(q)*22,6,6)}}
+  pill(c,P.x,P.y-52,S.team||'용사','rgba(36,87,245,.95)','#fff',11)}
+ L.mons.forEach(m=>{if(m.st!==2)pill(c,m.x,m.y-49,m.word,m.st===1?'#e3f6ee':'#fff',m.st===1?'#0e6a4a':'#1c2433',15)});
+ chalks.forEach(k=>{c.fillStyle='rgba(255,255,255,.5)';c.fillRect(k.x-k.d*22-8,k.y-1,16,3);c.fillStyle='#fff';c.fillRect(k.x-9,k.y-4,18,8);c.fillStyle='#ffb3c1';c.fillRect(k.x+(k.d>0?4:-9),k.y-4,5,8)});
+ shots.forEach(s=>{c.fillStyle='#1d1530';c.fillRect(s.x-20,s.y-12.5,40,25);c.fillRect(s.x-15,s.y-17.5,30,35);c.fillStyle='#fff';c.font='900 13px '+F;c.textAlign='center';c.fillText(s.w,s.x,s.y+5);c.textAlign='left'});
+ PRT.forEach(p=>{c.fillStyle=p.c;const z=p.t<.4?7.5:5;c.fillRect(p.x-z/2,p.y-z/2,z,z)});
+ FLO.forEach(f=>{c.globalAlpha=Math.max(0,1-f.t/1.7);pill(c,f.x,f.y-f.t*26,f.s,'rgba(255,255,255,.95)',f.c,15);c.globalAlpha=1});
+ const rem=remain();if(started&&rem<=300&&!S.end){c.setTransform(dpr,0,0,dpr,0,0);const k=(rem<=60?.3:.16)*(.6+.4*Math.sin(now*2.6)),R=Math.max(vw,vh),q=c.createRadialGradient(vw/2,vh/2,R*.35,vw/2,vh/2,R*.7);q.addColorStop(0,'rgba(229,72,77,0)');q.addColorStop(1,'rgba(229,72,77,'+k+')');c.fillStyle=q;c.fillRect(0,0,vw,vh)}
+}
+function drawBoss(c,now){
+ const x=CAGEX,gy=GY*TS,down=B.dead?Math.min(1,Math.max(0,(B.fall-.5)/1)):0,py=250+(gy-250)*down,open=S.freed;
+ // 별빛 아우라
+ for(let i=0;i<8;i++){const q=now*.8+i*.785,r=52+5*Math.sin(now*3+i);c.fillStyle=i%2?'#ffe14d':'#bfe3ff';const z=i%2?6:4;c.fillRect(x+Math.cos(q)*r-z/2,py-34+Math.sin(q)*r*.85-z/2,z,z)}
+ c.fillStyle='rgba(255,236,150,.22)';c.fillRect(x-37.5,py-65,75,65);c.fillRect(x-27.5,py-77.5,55,80);
+ put(c,sprite('princess',''),x,py,2.5,true,1,1);
+ if(!open){if(!B.dead){c.fillStyle='#8a94a8';for(let y=py-90;y>cam.y;y-=15){c.fillRect(x-2.5,y-10,5,10)}}
+  c.fillStyle='rgba(150,215,255,.28)';c.fillRect(x-37.5,py-75,75,77);c.fillStyle='rgba(255,255,255,.65)';c.fillRect(x-30,py-68,5,40);c.fillRect(x-22.5,py-68,5,22);
+  c.fillStyle='#c9e9ff';c.fillRect(x-40,py-77.5,5,80);c.fillRect(x+35,py-77.5,5,80);c.fillStyle='#5a4c70';c.fillRect(x-42.5,py-82.5,85,7.5);c.fillRect(x-42.5,py,85,7.5)}
+ pill(c,open?x-34:x,py-92,open?(S.team||'용사')+', 고마워요! 💙':B.dead?'글빛 공주':'도와주세요!','#fff','#b83e6d',14);
+ if(B.inkT<=0&&!B.dead){const k=INK[B.ink],ix=(k[0]+.5)*TS,iy=(k[1]+.3)*TS+Math.round(Math.sin(now*3)*2)*2;c.fillStyle='rgba(255,214,90,.5)';c.fillRect(ix-25,iy-17.5,50,35);c.fillRect(ix-17.5,iy-25,35,50);emoji(c,'🖌️',ix,iy,30);pill(c,ix,iy-32,'황금 붓','#f2a900','#3a2500',13)}
+ if(B.dead&&B.fall>1.2)return;
+ const s=B.dead?Math.max(.05,1-B.fall/1.2):1,bx=B.x+(B.hit>0?Math.sin(now*50)*6:0),br=1+Math.sin(now*3)*.02;
+ c.fillStyle='rgba(0,0,0,.3)';c.fillRect(bx-45*s,gy-3,90*s,6);
+ put(c,sprite('boss',B.hit>0&&Math.floor(now*14)%2?'hit':B.stun>0?'stun':''),bx,gy,5,P.x>B.x,s*(2-br),s*br);
+ if(B.stun>0)for(let i=0;i<4;i++){const q=now*4+i*1.57;c.fillStyle='#ffd35c';c.fillRect(bx+Math.cos(q)*44-4,gy-128+Math.sin(q)*9,8,8)}
+ if(!B.dead)pill(c,bx,gy-136,'오타 대왕 '+'🖤'.repeat(B.hp)+'🤍'.repeat(BMAX()-B.hp),'rgba(20,28,48,.9)','#fff',13);
+}
+
+/* ===================== 오버레이 ===================== */
+const ov=$('#ov'),ovc=$('#ovc');
+function showOv(mode,html){clearInterval(twT);if(!ovMode){$('#toast').style.display='none';$('#anc').style.display='none';ovT=performance.now()}ovMode=mode;ovc.innerHTML=html;ov.style.display='flex';ovc.scrollTop=0;keys.clear()}
+let twT=0,ovT=0;
+function closeOv(){clearInterval(twT);ovMode=null;ov.style.display='none';ovc.innerHTML='';U={};P.inv=Math.max(P.inv,1.2)}
+const PB='<button class="ibtn" data-act="pause" title="일시정지 (P)">⏸ 일시정지</button>';
+const isTouch=()=>document.body.classList.contains('touch');
+const fmlHtml=id=>'<span class="fml"><small>⚡ 3초 암기 공식</small>'+esc(FML[id])+'</span>';
+const noteRows=id=>'<dl class="nr">'+NOTES[id][1].map(r=>'<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+(r[2]?'<em>예) '+esc(r[2])+'</em>':'')+'</dd></div>').join('')+'</dl><p class="nt"><b>✅ 이렇게 확인해요</b>'+esc(NOTES[id][2])+'</p>';
+const noteCard=id=>'<div class="cardn"><b class="tt">'+esc(NOTES[id][0])+'</b>'+fmlHtml(id)+noteRows(id)+'</div>';
+function shakeOv(){ovc.classList.remove('shake');void ovc.offsetWidth;ovc.classList.add('shake')}
+function interact(){
+ if(ovMode||S.end||!started||S.paused)return;const o=near();if(!o)return;
+ if(o.k==='puz')tryOpen(o.id);else if(o.k==='castle'){S.castle=1;nextStage()}else if(o.k==='cage'){if(S.opened.length>2)startReview();else lockView(2)}else lockView(o.ri);
+}
+function showClue(o){
+ const first=!S.clues[o.id];
+ if(first){S.clues[o.id]=1;save();SND.find()}
+ showOv('clue','<div class="hero" style="text-align:center"><h2>💡 '+(first?'힌트를 얻었어요!':'다시 읽어 보기')+'</h2></div>'+noteCard(o.id)+'<p class="small" style="text-align:center">「'+esc(findP(o.id).label)+'」 미션에서 쓸 힌트예요. 이제 이 미션의 힌트가 공짜예요!</p><div class="row" style="justify-content:center"><button class="btn" data-act="close">닫기 (Esc)</button>'+PB+'</div>');
+}
+function notebook(){
+ let h='<div class="hd"><h2 style="margin:0">📒 단서 노트</h2><span style="margin-left:auto">'+PB+'</span><button class="ibtn" data-act="close">닫기</button></div>';
+ const nc=Object.keys(S.clues).length;
+ if(!nc)h+='<p class="sub" style="margin-top:12px">아직 찾은 단서가 없어요. 발판 위 파란 힌트 블록을 머리로 쳐 보세요!</p>';
+ SET.rooms.forEach(r=>{const f=r.puzzles.filter(p=>S.clues[p.id]);if(f.length){h+='<h3 style="margin:14px 0 4px;font-size:15px;color:var(--mut)">'+esc(r.name)+'</h3>';f.forEach(p=>{h+=noteCard(p.id)})}});
+ if(nc&&nc<TOTAL)h+='<p class="small">아직 찾지 못한 단서가 '+(TOTAL-nc)+'개 있어요.</p>';
+ showOv('note',h);
+}
+/* --- 암호 자물쇠 --- */
+function mixOf(r){ // 조각이 놓이는 순서(정답 순서와 다르게)
+ if(!S.mix[r.id]){let m;do{m=shuf(4)}while(m.every((v,i)=>v===i));S.mix[r.id]=m;save()}
+ return S.mix[r.id];
+}
+function tilesHtml(){
+ const r=SET.rooms[U.ri];
+ return '<p class="small" style="margin:10px 0 0">모은 조각 (눌러서 아래 칸에 놓기)</p><div class="chips">'+mixOf(r).map(k=>{const on=S.solved[r.puzzles[k].id],u=U.slots.indexOf(k)>=0;return '<button class="tile'+(on?'':' q')+(u?' used':'')+'" data-act="tile" data-k="'+k+'"'+(!on||u?' disabled':'')+'>'+(on?esc(r.code[k]):'?')+'</button>'}).join('')+'</div>'
+ +'<div class="chips" id="slots">'+U.slots.map((k,i)=>'<button class="slot'+(k!=null?' on':'')+'" data-act="slot" data-i="'+i+'" aria-label="'+(i+1)+'번째 칸">'+(k!=null?esc(r.code[k]):'')+'</button>').join('')+'</div>';
+}
+function setSlots(){ // 칸 배열을 입력 칸에도 반영
+ $('#lz').innerHTML=tilesHtml();const r=SET.rooms[U.ri];$('#code').value=U.slots.map(k=>k==null?'':r.code[k]).join('');
+}
+function lockView(ri){
+ if(!SET.rooms[ri].puzzles.every(p=>S.solved[p.id])){toast('조각 4개를 모두 모아야 열 수 있어요',1500);return}
+ const r=SET.rooms[ri],done=S.opened.indexOf(r.id)>=0;
+ if(S.coded[r.id]&&!done){U={ri,tries:[0,0],ok:[0,0],val:['','']};gateView();return}
+ U={ri,slots:[null,null,null,null]};
+ const n=r.puzzles.filter(p=>S.solved[p.id]).length;
+ showOv('lock','<div style="text-align:center"><div style="font-size:44px">🔐</div><h2>'+(ri===2?'유리 감옥':'성문')+' 자물쇠</h2><p class="sub">'+(done?'이미 열었어요!':'조각이 뒤섞여 있어요! 알맞은 순서를 추리해 네 글자 암호를 만드세요. ('+n+'/4)')+'</p>'
+ +(done?'<div class="chips">'+[...r.code].map(x=>'<span class="chip on" style="padding:0">'+esc(x)+'</span>').join('')+'</div>'
+ :'<div class="fb hint" style="display:inline-block"><b>🧩 암호의 뜻</b>'+esc(r.ch)+'</div><div id="lz">'+tilesHtml()+'</div><form class="dform" id="dform"><input id="code" autocomplete="off" maxlength="8" placeholder="직접 입력"><button class="btn" type="submit">열기</button></form><p class="small" style="margin-top:8px">조각을 놓거나 글자를 직접 입력하세요. 3번 연속 틀리면 먹물 번개가 떨어져 하트가 줄어요!</p>')
+ +'<div class="row" style="justify-content:center"><button class="btn ghost" data-act="close">닫기</button>'+PB+'</div></div>');
+ const i=$('#code');if(i&&!isTouch())setTimeout(()=>i.focus(),50);
+}
+function onDoor(v){
+ const ri=U.ri,r=SET.rooms[ri],val=v.normalize('NFC').replace(/\s+/g,'');
+ if(!val){toast('암호를 먼저 만들어 보세요',1200);return}
+ if(val===r.code){S.lf=0;S.coded[r.id]=1;save();SND.key();lockView(ri);return}
+ SND.bad();S.lf++;const n=S.lf;if(n>=3)S.lf=0;save();
+ if(n>=3)alarm(ri);else{shakeOv();toast('문이 꿈쩍도 안 해요… (연속 '+n+'/3)',1500)}
+}
+/* 최종 확인 문장: 규칙을 적용해야 열리는 두 번째 잠금 */
+function gateView(){
+ const g=GATE[U.ri];let bi=0,hs='';
+ const s=g.map(x=>{if(typeof x==='string')return esc(x);const i=bi++;
+  if(U.tries[i]&&!U.ok[i])hs+='<div class="fb bad"><b>❌ '+(i+1)+'번 빈칸</b>'+esc(x.root)+' 꼴을 다시 떠올려 보세요.'+choHint(x,U.tries[i])+'</div>';
+  if(U.ok[i])hs+='<div class="fb ok"><b>⭕ '+esc(U.val[i])+'</b>'+esc(x.why)+'</div>';
+  return '<span class="gb"><input class="gin'+(U.ok[i]?' ok':U.tries[i]?' no':'')+'" data-i="'+i+'" aria-label="'+(i+1)+'번 빈칸" maxlength="10" autocomplete="off" spellcheck="false" value="'+esc(U.val[i])+'"'+(U.ok[i]?' readonly':'')+'><small>'+(i+1)+'. '+esc(x.root)+'</small></span>'}).join('');
+ showOv('lock','<div style="text-align:center"><div style="font-size:44px">🔏</div><h2>암호 일치! 마지막 잠금장치</h2><p class="sub">이 마을에서 배운 규칙으로 두 빈칸을 바르게 써야 문이 열려요.</p></div><form id="gform"><div class="gate">'+s+'</div>'+hs+'<div class="row" style="justify-content:center"><button class="btn" type="submit">문 열기 🔓</button><button class="btn ghost" type="button" data-act="close">닫기</button>'+PB+'</div></form>');
+ const i=ovc.querySelector('.gin:not([readonly])');if(i&&!isTouch()){i.focus();i.select()}
+}
+function onGate(){
+ const ri=U.ri,r=SET.rooms[ri],bl=GATE[ri].filter(x=>typeof x!=='string');
+ ovc.querySelectorAll('.gin').forEach(e=>U.val[+e.dataset.i]=cleanAns(e.value));
+ if(U.val.some(v=>!v)){toast('빈칸을 모두 채워 보세요',1200);return}
+ let bad=0;const text=k=>{let i=0;return GATE[ri].map(x=>typeof x==='string'?x:(i++===k?'___':x.ans[0])).join('')};
+ bl.forEach((b,i)=>{if(U.ok[i])return;if(b.ans.indexOf(U.val[i])>=0)U.ok[i]=1;else{bad++;U.tries[i]++;S.wrong++;miss({id:'g'+(ri+1),title:'최종 확인 문장'},{q:text(i),why:b.why},i,b.ans[0])}});
+ if(bad){save();SND.bad();gateView();shakeOv();return}
+ S.opened.push(r.id);closeOv();save();if(ri<2)nextStage();else startReview();
+}
+/* --- 마지막 저주 해제 · 1분 스피드 복습전 --- */
+const RVMAX=10,RVSEC=60;
+function startReview(){
+ if(!S.rv){const ks=S.missed.map(m=>m.k).filter(k=>RV[k]);if(!ks.length){freeP();return}
+  const q=shuf(ks.length).map(i=>ks[i]).slice(0,RVMAX);S.rv={at:Date.now(),q,tot:q.length,st:'ready',end:0,hold:0,round:1,ord:null,pick:null}}
+ save();SND.alarm();$('#prompt').style.display='none';promptObj='x';revView();
+}
+function revView(){
+ const v=S.rv,n=v.q.length;let h='<div class="hd"><h2 style="margin:0">🔮 오타 대왕의 마지막 저주 해제!</h2><span style="margin-left:auto">'+PB+'</span></div>';
+ if(v.st==='ready'||v.st==='out')h+='<div style="text-align:center;padding:14px 0"><div style="font-size:52px">'+(v.st==='ready'?'🔮':'⏱️')+'</div><h2>'+(v.st==='ready'?'틀렸던 문제가 저주가 되어 공주를 묶고 있어요!':'1분이 지났어요! 이제 '+n+'문제만 남았어요')+'</h2><p class="sub">'+(v.st==='ready'?'살짝 바뀐 문제 '+n+'개를 1분 안에 다시 맞히면 저주가 풀려요. 틀린 문제는 맨 뒤로 가서 다시 나와요. 모험 시간은 멈춰 있으니 안심하세요.':'맞힌 문제는 그대로 통과예요. 남은 문제에 다시 도전해 보세요.')+'</p><div style="margin-top:14px"><button class="btn" data-act="rgo">'+(v.st==='ready'?'1분 스피드 복습 시작! ⚡':'다시 도전 ⚡')+'</button></div></div>';
+ else{const k=v.q[0],r=RV[k],o=r.slice(1),bad=v.st==='bad';if(!v.ord)v.ord=shuf(o.length);
+  h+='<div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="rvT" id="rvT">'+revLeft()+'초</span><span class="sub" style="margin-left:auto;font-weight:800">통과 '+(v.tot-n)+' / '+v.tot+'</span></div><div class="rvB"><i style="width:'+(v.tot-n)/v.tot*100+'%"></i></div><div class="q">'+blankify(r[0])+'</div>'
+  +'<div class="opts">'+v.ord.map((j,p)=>'<button class="opt'+(bad&&j===0?' good':'')+(bad&&j===v.pick?' bad':'')+'" data-act="rpick" data-k="'+j+'"'+(bad?' disabled':'')+'><i>'+(p+1)+'</i><span>'+esc(o[j])+'</span></button>').join('')+'</div>';
+  if(bad)h+='<div class="fb bad"><b>❌ 정답은 “'+esc(o[0])+'” · 시간은 잠시 멈췄어요</b>'+esc(S.missed.find(m=>m.k===k).why)+'</div><div class="row"><button class="btn sp" data-act="rnext">알겠어요, 계속 ▶</button></div>'}
+ showOv('rev',h);if(v.st==='bad'){shakeOv();ovc.querySelector('.row').scrollIntoView({block:'nearest'})}save();
+}
+const revLeft=()=>Math.max(0,Math.ceil((S.rv.end-(S.rv.hold||S.paused||Date.now()))/1000));
+function revTick(){const v=S.rv;if(!v||v.st!=='play')return;const s=revLeft(),e=$('#rvT');
+ if(s<=0){v.st='out';v.round++;v.ord=null;SND.lose();revView();return}
+ if(e&&e._s!==s){e._s=s;e.textContent=s+'초';e.className='rvT'+(s<=10?' crit':'');if(s<=10)SND.tick()}}
+function revGo(){const v=S.rv;v.st='play';v.hold=0;v.end=Date.now()+RVSEC*1000;v.ord=null;SND.ok();revView()}
+function revPick(k){const v=S.rv;if(v.st!=='play')return;
+ if(k===0){SND.ok();v.q.shift();v.ord=null;if(!v.q.length){freeP();return}toast('⭕ 통과!',500);revView()}
+ else{SND.bad();v.st='bad';v.pick=k;v.hold=Date.now();revView()}}
+function revNext(){const v=S.rv;v.end+=Date.now()-v.hold;v.hold=0;v.st='play';v.q.push(v.q.shift());v.ord=null;v.pick=null;revView()}
+/* --- 퍼즐 --- */
+function openPuzzle(id){
+ if(id==='p12'&&!S.prin&&!S.solved.p12)id='w1'; // 보스 퍼즐 전 원리 확인
+ const sv=S.prog[id];
+ U=Object.assign({pid:id,i:0,fb:null,hint:false,order:null,hist:[],bad:{},fixed:{},sel:null,hl:-1,tries:0,val:'',cold:false},sv?JSON.parse(JSON.stringify(sv)):{},{fin:!!S.solved[id]});
+ puzzle();
+}
+function keep(){if(U.fin)delete S.prog[U.pid];else{const c=JSON.parse(JSON.stringify(U));delete c.dt;delete c.skip;S.prog[U.pid]=c}save()}
+/* --- 예의 온도계(2·3번 방) --- */
+const hasTemp=id=>locate(id).ri>=1;
+function heat(d){if(!hasTemp(U.pid))return;const o=S.temp;S.temp=Math.max(0,Math.min(100,S.temp+d));U.dt={from:o,d}}
+function good(){heat(U.cold?1:2);U.cold=false}
+function chill(){heat(-6);U.cold=true}
+function tempCol(t){const s=[[36,87,245],[78,163,255],[32,178,150],[242,169,0],[229,72,77]],p=[0,35,50,70,100];let i=0;while(i<3&&t>p[i+1])i++;const k=(t-p[i])/(p[i+1]-p[i]);return 'rgb('+s[i].map((v,j)=>Math.round(v+(s[i+1][j]-v)*k)).join(',')+')'}
+const tempIcon=t=>t>=80?'🥰':t>=60?'😊':t>=40?'🙂':t>=20?'😐':'🥶';
+function thermoHtml(){
+ const f=U.dt?U.dt.from:S.temp;
+ return '<div class="thermo" role="img" aria-label="예의 온도계 '+S.temp+'도"><span class="tl">🌡️ 예의 온도계</span><span class="tb"><i style="width:'+f+'%;background:'+tempCol(f)+'"></i></span>'+(U.dt?'<span class="td '+(U.dt.d>0?'up':'dn')+'">'+(U.dt.d>0?'▲ +':'▼ −')+Math.abs(U.dt.d)+'℃</span>':'')+'<span class="tv" style="color:'+tempCol(S.temp)+'">'+S.temp+'℃</span><span>'+tempIcon(S.temp)+'</span></div>';
+}
+function animTemp(){const i=ovc.querySelector('.thermo .tb i');if(i){void i.offsetWidth;i.style.width=S.temp+'%';i.style.background=tempCol(S.temp)}}
+function head(p){
+ const dots=p.type==='quiz'?p.items:p.type==='talk'?p.turns:[];
+ return '<div class="hd"><button class="ibtn" data-act="close">← 닫기</button><h2 style="margin:0">'+p.em+' '+esc(p.title)+'</h2><div class="dots">'+PB+dots.map((_,i)=>'<span class="dot '+(i<U.i?'ok':i===U.i?'on':'')+'"></span>').join('')+'</div></div>';
+}
+function puzzle(){
+ const p=findP(U.pid);let body='';
+ const nid=cid(p),noteOn=!!S.clues[nid];
+ if(U.fin)body=clueCard(p);
+ else{
+  if(p.type==='quiz')body=quizBody(p);else if(p.type==='talk')body=talkBody(p);else body=letterBody(p);
+  if(noteOn)body='<div class="fb note">'+fmlHtml(nid)+'<details'+(U.nopen?' open':'')+'><summary>📒 힌트 자세히 보기</summary>'+noteRows(nid)+'</details></div>'+body;
+ }
+ showOv('puz',head(p)+(hasTemp(p.id)?thermoHtml():'')+(U.fin?'':'<p class="sub" style="margin:8px 2px 0">'+esc(p.intro)+'</p>')+body);
+ animTemp();U.dt=null;keep();if(!U.fin)typeFx(p);
+ const inp=$('#ans');if(inp&&!isTouch()){inp.focus({preventScroll:true});inp.select()}
+}
+/* 방송 타자기 · 카톡 말풍선 연출 */
+function typeFx(p){
+ if(!p.fx||U.typed)return;
+ const radio=p.fx==='radio',box=ovc.querySelector('.fxq'),els=[];if(!box){U.typed=true;return}
+ if(radio){const wk=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),ns=[];while(wk.nextNode())if(!wk.currentNode.parentElement.closest('.rtag'))ns.push(wk.currentNode);
+  ns.forEach(n=>{const f=document.createDocumentFragment();[...n.data].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;s.className='tw';els.push(s);f.appendChild(s)});n.replaceWith(f)});SND.static()}
+ else box.querySelectorAll('.bub').forEach(b=>{b.classList.add('tw');els.push(b)});
+ const lock=[...ovc.querySelectorAll('.opts,.fixq')];lock.forEach(e=>e.inert=true);
+ const tip=document.createElement('p');tip.className='skip';tip.textContent='화면을 누르거나 Enter를 누르면 바로 볼 수 있어요.';box.after(tip);
+ let i=0;const step1=()=>{if(S.paused)return;if(i<els.length){els[i++].classList.remove('tw');radio?(i%2&&SND.type()):SND.ding()}else done()};
+ const done=()=>{clearInterval(twT);U.skip=null;U.typed=true;els.forEach(e=>e.classList.remove('tw'));lock.forEach(e=>e.inert=false);tip.remove();keep()};
+ U.skip=done;twT=setInterval(step1,radio?55:750);
+}
+// 답을 고른 뒤: 피드백이 화면 밖에 있으면 보이게
+function react(bad){puzzle();const r=ovc.querySelector('.row');if(r)r.scrollIntoView({block:'nearest'});if(bad)shakeOv()}
+const blankify=q=>esc(q).replace(/___/g,'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+function optsHtml(o,order,bad,okIdx,locked){return '<div class="opts">'+order.map((k,pos)=>'<button class="opt'+(bad[k]?' bad':'')+(okIdx===k?' good':'')+'" data-act="pick" data-k="'+k+'"'+(bad[k]||locked?' disabled':'')+'><i>'+(pos+1)+'</i><span>'+esc(o[k])+'</span></button>').join('')+'</div>'}
+const gx=g=>g?'<span class="gx"><b>🎓 고등 문법 미리보기</b>'+esc(g)+'</span>':'';
+function fbHtml(it,wm){
+ let h='';
+ if(U.fb==='ok')h+='<div class="fb ok"><b>⭕ 정답!</b>'+esc(it.why)+gx(it.g)+'</div>';
+ if(U.fb==='bad')h+='<div class="fb bad"><b>❌ 아직이에요!</b>'+(wm?esc(wm):'다시 한번 생각해 볼까요?')+(it.type&&U.tries?choHint(it,U.tries):'')+'</div>';
+ if(U.hint&&U.fb!=='ok')h+='<div class="fb hint"><b>💡 힌트</b>'+esc(it.h)+'</div>';
+ return h;
+}
+function hintLabel(p){return S.clues[cid(p)]?'💡 힌트 보기 (단서를 얻어 무료!)':'💡 힌트 보기 (별점이 조금 깎여요)'}
+function actRow(p,isLast,hasHint){return '<div class="row">'+(hasHint?'<button class="btn ghost" data-act="hint">'+hintLabel(p)+'</button>':'')+(U.fb==='ok'?'<button class="btn sp" data-act="next">'+(isBossP(p.id)?'황금 붓 공격! ⚔️':isLast?'미션 완료 🔑':'다음 문제 ▶')+'</button>':'')+'</div>'}
+/* --- 직접 입력형 --- */
+const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];
+const cho=ch=>{const n=ch.charCodeAt(0)-44032;return n>=0&&n<11172?CHO[Math.floor(n/588)]:ch};
+function choHint(it,n){ // 틀릴수록 더 많이 알려 주기
+ const a=[...it.ans[0]];
+ if(n>=4)return '<br>정답을 보고 따라 써 보세요: <span class="cho" style="letter-spacing:0">'+esc(it.ans[0])+'</span>';
+ const s=n<=1?cho(a[0])+'○'.repeat(a.length-1):n===2?a.map(cho).join(''):a[0]+a.slice(1).map(cho).join('');
+ return '<br>'+(n<=1?'첫 글자 초성':n===2?'초성 힌트':'첫 글자 힌트')+': <span class="cho">'+esc(s)+'</span>';
+}
+const cleanAns=v=>v.normalize('NFC').trim().replace(/[.?!~]+$/,'').trim();
+function inputBody(p,it){
+ const ok=U.fb==='ok';
+ return '<div class="q">'+(ok?esc(it.q).replace('___','<span class="blank">'+esc(U.val)+'</span>'):blankify(it.q))+'</div><span class="root">✍️ 직접 쓰기 · '+esc(it.root)+'</span>'
+ +(ok?'':'<form class="iform" id="iform"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="빈칸에 들어갈 말" value="'+esc(U.val||'')+'"><button class="btn" type="submit">확인</button></form>')
+ +fbHtml(it,U.fb==='bad'?U.msg:'')+actRow(p,U.i===p.items.length-1,!ok&&!U.hint);
+}
+function onAnswer(v){
+ const p=findP(U.pid),it=p.items[U.i],a=cleanAns(v);if(U.fb==='ok')return;
+ if(!a){toast('빈칸에 들어갈 말을 써 보세요',1200);return}
+ U.val=a;
+ if(it.ans.indexOf(a)>=0){U.fb='ok';good();SND.ok();react(false);return}
+ U.fb='bad';U.tries++;U.msg=(it.no&&it.no[a]?it.no[a]+' ':'')+REACT[p.id][U.i];
+ S.wrong++;chill();miss(p,it,U.i,it.ans[0]);SND.bad();react(true);
+}
+function stage(p,it,inner){ // 문항 지문: 방송/휴대폰이면 연출용 틀을 씌움
+ if(p.fx==='radio')return '<div class="q radio fxq"><span class="rtag">📻 ON AIR · 치지직…</span>'+inner+'</div>';
+ if(p.fx==='phone'&&it.chat)return '<div class="phone fxq"><div class="pt">📱 국어 선생님과의 대화방</div>'+it.chat.map(x=>'<div class="bub '+x[0]+'">'+esc(x.slice(2))+'</div>').join('')+'</div><div class="q">'+(it.type?inner:esc(it.q.split('\n')[1]))+'</div>';
+ return '<div class="q">'+inner+'</div>';
+}
+/* --- 틀린 어절 찾아 고치기: 클릭 → 타이핑 --- */
+function fixBody(p,it){
+ const ok=U.fb==='ok',ws=it.q.split(' ');
+ const s='<span class="fixq">'+ws.map((w,i)=>{const b=i===it.bi;return '<span class="w'+(b&&ok?' fix':b&&U.found?' sel':'')+'"'+(U.found?'':' data-act="fpick" data-w="'+i+'"')+'>'+esc(b&&ok?U.val+(/[.?!]$/.test(w)?'.':''):w)+'</span>'}).join(' ')+'</span>';
+ return '<div style="margin-top:12px"><span class="root">🔎 틀린 어절 1개를 눌러 찾고, 직접 고쳐 쓰세요</span></div>'+stage(p,it,s)
+ +(U.found&&!ok?'<form class="iform" id="iform"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="바르게 고쳐 쓰기" value="'+esc(U.val||'')+'"><button class="btn" type="submit">확인</button></form>':'')
+ +fbHtml(it,U.fb==='bad'?U.msg:'')+actRow(p,U.i===p.items.length-1,!ok&&!U.hint);
+}
+function onFind(i){
+ const p=findP(U.pid),it=p.items[U.i];if(U.found)return;
+ if(i===it.bi){U.found=true;U.fb=null;SND.find();react(false);return}
+ const w=it.q.split(' ')[i].replace(/[.,?!]+$/,''),lc=w.charCodeAt(w.length-1)-44032;
+ U.fb='bad';U.msg='“'+w+'”'+(lc>=0&&lc%28?'은':'는')+' 맞게 쓴 말이에요. 다른 어절을 살펴보세요.';
+ S.wrong++;chill();miss(p,it,U.i,it.ans[0]);SND.bad();react(true);
+}
+function quizBody(p){const it=p.items[U.i];if(it.type==='fix')return fixBody(p,it);if(it.type==='input')return inputBody(p,it);if(!U.order)U.order=shuf(it.o.length);
+ return stage(p,it,blankify(it.q))+optsHtml(it.o,U.order,U.bad,U.fb==='ok'?it.a:-1,U.fb==='ok')+fbHtml(it,REACT[p.id][U.i])+actRow(p,U.i===p.items.length-1,U.fb!=='ok'&&!U.hint)}
+function talkBody(p){const t=p.turns[U.i];if(!U.order)U.order=shuf(t.o.length);
+ let h='<div class="chat">';U.hist.forEach(x=>{h+='<div class="who">국어 선생님</div><div class="bub n">'+esc(x.n)+'</div><div class="who m">나</div><div class="bub m">'+esc(x.m)+'</div>'});
+ h+='<div class="who">국어 선생님</div><div class="bub n">'+esc(t.npc)+'</div>';
+ if(U.fb==='bad'&&U.last!=null)h+='<div class="who m">나</div><div class="bub m">'+esc(t.o[U.last])+'</div><div class="who">국어 선생님</div><div class="bub n">'+esc(t.rx[U.last])+'</div>';
+ h+='</div>';
+ return h+'<div class="ctx" style="margin-top:12px">내가 할 말을 골라 보세요.</div>'+optsHtml(t.o,U.order,U.bad,U.fb==='ok'?t.a:-1,U.fb==='ok')+fbHtml(t,'선생님의 반응을 보고, 다른 말을 골라 보세요.')+actRow(p,U.i===p.turns.length-1,U.fb!=='ok'&&!U.hint)}
+function letterBody(p){
+ let h='<div class="letter">',ei=0;
+ p.parts.forEach(pt=>{
+  if(typeof pt==='string'){(pt.match(/\S+\s*|\s+/g)||[]).forEach(w=>{const pu=/^[.,?!]+\s*$/.test(w)||!w.trim();h+='<span class="w'+(pu?' p':'')+'"'+(pu?'':' data-act="wpick"')+'>'+esc(w.replace(/\s+$/,''))+'</span>'+(/\s$/.test(w)?' ':'')})}
+  else{const i=ei++,fx=U.fixed[i];h+='<span class="w'+(fx?' fix':'')+(U.sel===i?' sel':'')+(U.hl===i&&!fx?' hl':'')+'"'+(fx?'':' data-act="epick" data-e="'+i+'"')+'>'+esc(fx?pt.o[pt.a]:pt.e)+'</span>'}
+ });h+='</div>';
+ const errs=p.parts.filter(x=>typeof x!=='string'),left=errs.length-Object.keys(U.fixed).length;
+ h+='<p class="small" style="margin:8px 4px">남은 틀린 곳: <b>'+left+'</b>군데 · 틀렸다고 생각하는 낱말을 눌러 보세요.</p>';
+ if(U.sel!=null){const e=errs[U.sel];if(!U.order)U.order=shuf(e.o.length);
+  h+='<div class="fb note"><b>어떻게 고칠까요?</b></div>'+optsHtml(e.o,U.order,U.bad,-1,false);
+  if(U.fb==='bad')h+='<div class="fb bad"><b>❌ 아직이에요!</b>'+esc(REACT[p.id][U.sel])+'</div>'}
+ if(U.fb==='fixed'&&U.lastWhy)h+='<div class="fb ok"><b>⭕ 잘 고쳤어요!</b>'+esc(U.lastWhy)+gx(U.lastG)+'</div>';
+ h+='<div class="row">'+(left?'<button class="btn ghost" data-act="hint">'+(S.clues[p.id]?'💡 힌트 (무료!)':'💡 힌트 (별점이 조금 깎여요)')+'</button>':'<button class="btn sp" data-act="next">미션 완료 🔑</button>')+'</div>';
+ return h;
+}
+function clueCard(p){const L=locate(p.id);
+ return '<div class="clue"><p class="sub">철컥! 암호 조각을 찾았어요.</p><div class="syl">'+esc(L.r.code[L.i])+'</div><p class="sub" style="margin-top:10px">조각은 '+(L.ri===2?'성 꼭대기 유리 감옥':'마을 끝 성문')+'의 🔐 자물쇠에 쓰여요. 뒤섞여 있으니 순서를 추리해 보세요!</p>'+(p.id==='p4'?'<div class="fb hint" style="display:inline-flex;align-items:center;gap:10px;text-align:left"><span style="width:34px">'+DRV+'</span><span><b>녹슨 드라이버를 얻었어요!</b>왼쪽으로 돌아가 잠긴 사물함을 열 수 있어요.</span></div>':'')+'<div style="margin-top:12px"><button class="btn" data-act="close">모험 계속하기 ▶</button></div></div>'}
+function miss(p,it,idx,ans){const k=p.id+':'+idx;if(!S.missed.find(m=>m.k===k))S.missed.push({k,t:p.title,q:it.q.replace(/___/g,'□').replace(/\n/g,' '),a:ans,why:it.why,g:it.g})}
+function completePuz(p){
+ if(p.id==='w1'){S.prin=1;delete S.prog.w1;bossHit();return}
+ if(p.id==='p12'){S.solved.p12=true;delete S.prog.p12;bossHit();return}
+ S.solved[p.id]=true;U.fin=true;save();SND.key();puzzle()}
+function onPick(k){
+ const p=findP(U.pid);
+ if(p.type==='quiz'){const it=p.items[U.i];if(U.fb==='ok')return;
+  if(k===it.a){U.fb='ok';good();SND.ok()}else{U.fb='bad';U.bad[k]=true;S.wrong++;chill();miss(p,it,U.i,it.o[it.a]);SND.bad()}}
+ else if(p.type==='talk'){const t=p.turns[U.i];if(U.fb==='ok')return;
+  if(k===t.a){U.fb='ok';U.last=k;good();SND.ok()}else{U.fb='bad';U.bad[k]=true;U.last=k;S.wrong++;chill();miss(p,{q:t.npc.replace(/\n/g,' '),why:t.why,g:t.g},U.i,t.o[t.a]);SND.bad()}}
+ else{const errs=p.parts.filter(x=>typeof x!=='string'),e=errs[U.sel];
+  if(k===e.a){U.fixed[U.sel]=true;U.lastWhy=e.why;U.lastG=e.g;U.sel=null;U.fb='fixed';U.order=null;U.bad={};U.hl=-1;good();SND.ok()}
+  else{U.fb='bad';U.bad[k]=true;S.wrong++;chill();miss(p,{q:'편지 속 “'+e.e+'”',why:e.why,g:e.g},U.sel,e.o[e.a]);SND.bad()}}
+ react(U.fb==='bad');
+}
+function onNext(){
+ const p=findP(U.pid);
+ if(p.type==='letter'){completePuz(p);return}
+ const arr=p.type==='quiz'?p.items:p.turns;
+ if(p.type==='talk'){const t=p.turns[U.i];U.hist.push({n:t.npc,m:t.o[t.a]})}
+ if(U.i>=arr.length-1){completePuz(p);return}
+ U.i++;U.fb=null;U.hint=false;U.order=null;U.bad={};U.last=null;U.tries=0;U.val='';U.typed=false;U.found=false;U.msg='';U.cold=false;if(isBossP(p.id)){keep();bossHit();return}puzzle();
+}
+function onHint(){
+ const p=findP(U.pid),free=!!S.clues[cid(p)];
+ if(p.type==='letter'&&U.hl>=0&&!U.fixed[U.hl]){toast('노란색으로 깜박이는 곳을 눌러 보세요',1500);return}
+ if(!free){S.hints++}
+ SND.hint();
+ if(p.type==='letter'){const errs=p.parts.filter(x=>typeof x!=='string');U.hl=errs.findIndex((_,j)=>!U.fixed[j])}
+ else U.hint=true;
+ save();puzzle();
+}
+/* --- 동화 엔딩 --- */
+const heroN=()=>S.team?S.team+' 용사':'용사';
+const STORY=[
+ n=>['글빛 공주','“'+n+'님, 정말 고마워요! 바른 말을 하나하나 되찾아 주신 덕분에 유리 감옥이 열렸어요.”'],
+ n=>['','공주가 빛나는 책을 펼치자 먹물이 걷히고 아침이 밝았어요. 힘을 잃은 오타 대왕은 조그마해져서 고개를 푹 숙였답니다.','오타 대왕','“잘못했어요…. 이제부터 저도 맞춤법을 열심히 공부할게요!”'],
+ n=>['','왕국에는 사흘 밤낮으로 큰 잔치가 열렸어요. 공주는 '+n+'에게 ‘한글 지킴이’ 훈장을 걸어 주었고, 바른 말을 되찾은 몬스터들도 신나게 춤을 추었어요.','글빛 공주','“'+n+'님, 언제까지나 우리 왕국의 벗이 되어 주세요!”'],
+ n=>['','그리하여 '+n+'와 글빛 공주는 둘도 없는 벗이 되어, 바른 말 고운 말이 가득한 왕국에서 모두와 함께 오래오래 행복하게 살았답니다.']];
+let stI=0,stT=0,stR=0;
+function story(i){
+ stI=i;stT=performance.now();const a=STORY[i](heroN()),last=i===STORY.length-1;let h='';
+ for(let k=0;k<a.length;k+=2)h+='<p class="stx'+(a[k]?' say':'')+'">'+(a[k]?'<b>'+esc(a[k])+'</b>':'')+esc(a[k+1])+'</p>';
+ showOv('story','<canvas id="stc" width="640" height="320" role="img" aria-label="엔딩 장면 '+(i+1)+'"></canvas>'+h+'<div class="row"><button class="btn ghost" data-act="stskip">건너뛰기</button><span class="small" style="margin:auto">'+(i+1)+' / '+STORY.length+'</span><button class="btn" data-act="stnext">'+(last?'결과 보기 ▶':'다음 ▶')+'</button></div>');
+ [()=>SND.find(),()=>SND.open(),()=>{SND.fan();confetti()},()=>SND.chime()][i]();
+ cancelAnimationFrame(stR);const lp=()=>{const e=$('#stc');if(!e||ovMode!=='story')return;drawStory(e.getContext('2d'),stI,(performance.now()-stT)/1000);stR=requestAnimationFrame(lp)};lp();
+}
+function storyNext(){if(stI<STORY.length-1)story(stI+1);else storyEnd()}
+function storyEnd(){S.story=1;save();closeOv();renderEnd();confetti()}
+function drawStory(c,i,t){
+ const W=640,H=320,G=262;c.imageSmoothingEnabled=false;c.clearRect(0,0,W,H);
+ const mix=(a,b,k)=>'rgb('+[1,3,5].map(q=>Math.round(parseInt(a.substr(q,2),16)*(1-k)+parseInt(b.substr(q,2),16)*k)).join(',')+')';
+ const sky=(a,b)=>{for(let q=0;q<8;q++){c.fillStyle=mix(a,b,q/7);c.fillRect(0,q*36,W,q===7?80:37)}};
+ const lay=(im,u,al)=>{c.globalAlpha=al;for(let x=0;x<W;x+=im.width*u)c.drawImage(im,x,G+3-im.height*u,im.width*u,im.height*u);c.globalAlpha=1};
+ const ground=st=>{const T=tiles(st);for(let x=0;x<W;x+=40){c.drawImage(T.top,x,G,40.5,40.5);c.drawImage(T.soil,x,G+40,40.5,40.5)}};
+ const hop=(k,h)=>Math.abs(Math.sin(t*5+k))*h;
+ const heart=(x,y,z,col)=>{c.fillStyle=col;[[1,0,2,1],[4,0,2,1],[0,1,7,2],[1,3,5,1],[2,4,3,1],[3,5,1,1]].forEach(a=>c.fillRect(x+a[0]*z,y+a[1]*z,a[2]*z,a[3]*z))};
+ const glow=(x,y)=>{for(let q=0;q<10;q++){const a=t*.8+q*.63,r=66+6*Math.sin(t*3+q);c.fillStyle=q%2?'#ffe14d':'#bfe3ff';c.fillRect(x+Math.cos(a)*r-3,y+Math.sin(a)*r*.9-3,6,6)}};
+ const medal=(x,y)=>{c.fillStyle='#e5322d';c.fillRect(x-6,y-10,4,10);c.fillRect(x+2,y-10,4,10);c.fillStyle='#b97f00';c.fillRect(x-7,y,14,14);c.fillStyle='#ffd21f';c.fillRect(x-5,y+2,10,10)};
+ if(i===0){sky('#2a1030','#7a2440');lay(backs(3)[0],2.2,1);ground(3);
+  c.fillStyle='rgba(255,236,150,.2)';c.fillRect(350,130,120,G-130);c.fillRect(370,110,80,G-110);glow(410,G-50);
+  hero(c,250,G,5,'stand',false);put(c,sprite('princess',''),410,G-hop(0,5),5,true);
+  for(let q=0;q<14;q++){const y=G-((t*30+q*37)%150);c.fillStyle='#c9e9ff';c.fillRect(350+(q*47)%130,y,4,6)}
+  for(let q=0;q<3;q++){const k=(t*.5+q/3)%1;c.globalAlpha=1-k;heart(318+Math.sin(k*6+q)*12,150-k*80,3,'#ff7aa2');c.globalAlpha=1}}
+ else if(i===1){const k=Math.min(1,t/2.5);for(let q=0;q<8;q++){c.fillStyle=mix(q<4?'#2a1030':'#7a2440',mix2(q),k);c.fillRect(0,q*36,W,37)}
+  c.fillStyle='#ffe58a';const sy=230-k*170;c.fillRect(500,sy,60,40);c.fillRect(510,sy-10,40,60);
+  lay(backs(3)[0],2.2,1-k);lay(backs(0)[0],2.4,k);lay(backs(0)[1],2.4,k);if(k<1)ground(3);c.globalAlpha=k;ground(0);c.globalAlpha=1;
+  hero(c,150,G,4.5,'stand',false);put(c,sprite('princess',''),245,G,4.5,false);c.fillStyle='rgba(255,240,170,'+(.35+.15*Math.sin(t*4))+')';c.fillRect(215,G-60,60,45);
+  const s=5-3*k;put(c,sprite('boss',''),450,G,s,true,1,1-.04*Math.abs(Math.sin(t*2)));if(k>=1){c.fillStyle='#8fd0ff';c.fillRect(436,G-30+(t*20)%26,4,6);pill(c,450,G-62,'맞춤법 공부할게요!','#fff','#4b1530',15)}
+  for(let q=0;q<12;q++){const x=(q*61)%W,y=200-((t*60+q*31)%220);c.globalAlpha=Math.max(0,1-k*.8);c.fillStyle='#1d1530';c.fillRect(x,y,8,12);c.globalAlpha=1}}
+ else if(i===2){sky('#5aa9f5','#d6f0ff');lay(backs(0)[0],2.4,1);lay(backs(0)[1],2.4,1);ground(0);
+  for(let x=0;x<W;x+=32){const y=26+Math.sin(x/W*Math.PI*3)*12;c.fillStyle='#fff';c.fillRect(x,y-3,33,3);c.fillStyle=BOOK[(x/32)%7];c.fillRect(x+6,y,20,8);c.fillRect(x+10,y+8,12,6);c.fillRect(x+14,y+14,4,5)}
+  for(let q=0;q<4;q++){const k=(t*.7+q*.27)%1,x=90+q*150,y=95+(q%2)*30;c.globalAlpha=1-k;c.fillStyle=BOOK[q];for(let a=0;a<12;a++)c.fillRect(x+Math.cos(a*.524)*k*48-3,y+Math.sin(a*.524)*k*48-3,6,6);c.globalAlpha=1}
+  c.fillStyle='#e5322d';c.fillRect(220,G-14,200,14);c.fillStyle='#ffd21f';c.fillRect(220,G-14,200,4);
+  hero(c,275,G-14-hop(1,10),4.5,'stand',false);medal(275,G-52-hop(1,10));put(c,sprite('princess',''),365,G-14-hop(0,6),4.5,true);
+  put(c,sprite('slime','good'),60,G-hop(2,14),3.5);put(c,sprite('ghost','good'),130,G-8-hop(3,14),3.5);put(c,sprite('guard','good'),500,G-hop(4,14),3.5,true);put(c,sprite('boss',''),580,G-hop(5,12),2.6,true)}
+ else{sky('#f3e3c3','#e7cfa0');c.fillStyle='#7a4a2a';c.fillRect(70,24,500,274);c.fillStyle='#fffaf0';c.fillRect(82,32,234,256);c.fillRect(324,32,234,256);c.fillStyle='#e4d6b8';c.fillRect(306,32,10,256);c.fillRect(324,32,10,256);
+  c.save();c.beginPath();c.rect(96,48,200,190);c.clip();c.fillStyle='#bfe6ff';c.fillRect(96,48,200,190);['#e5484d','#f2a900','#ffe14d','#4cc552','#3f7bff','#8b5cf6'].forEach((q,k)=>{c.strokeStyle=q;c.lineWidth=7;c.beginPath();c.arc(196,226,118-k*7,Math.PI,0);c.stroke()});
+  c.fillStyle='#f7f3ff';c.fillRect(166,130,60,80);c.fillRect(150,112,20,98);c.fillRect(222,112,20,98);c.fillStyle='#5b8bff';c.fillRect(148,100,24,12);c.fillRect(154,90,12,10);c.fillRect(220,100,24,12);c.fillRect(226,90,12,10);c.fillStyle='#8a5430';c.fillRect(186,176,20,34);
+  c.fillStyle='#4cc552';c.fillRect(96,206,200,40);hero(c,160,234,2.5,'stand',false);put(c,sprite('princess',''),232,234,2.5,true);heart(188,150-hop(0,8),3,'#ff7aa2');c.restore();
+  c.fillStyle='#6b4a30';c.textAlign='center';c.font='900 22px '+F;c.fillText('글빛 왕국 이야기',196,268);
+  c.fillStyle='#d8ceb4';for(let q=0;q<5;q++)c.fillRect(352,70+q*24,[180,164,176,150,96][q],6);c.fillStyle='#2457f5';c.font='900 58px '+F;c.fillText('끝',442,246);c.textAlign='left';
+  for(let q=0;q<8;q++){const a=t+q*.785;c.fillStyle=q%2?'#ffd21f':'#8fb0ff';c.fillRect(442+Math.cos(a)*62-3,226+Math.sin(a)*38-3,6,6)}}
+}
+const mix2=q=>['#5aa9f5','#6cb5f7','#80c1f8','#94cdfa','#a8d8fb','#bbe2fc','#cbeafd','#d6f0ff'][q];
+/* --- 끝 --- */
+function endGame(win){
+ if(S.end)return;S.end=Date.now();S.win=win?1:0;started=false;save();
+ if(win)story(0);else{renderEnd();SND.lose()}
+}
+const TITLES=[ // 희귀한 순서
+ ['🏆','국어 신동',()=>S.wrong===0],
+ ['🛡️','무적의 용사',()=>S.caught===0],
+ ['🎩','예절 마스터',()=>!S.missed.some(m=>roomOf(m.k)===2)],
+ ['🔎','꼼꼼한 탐정단',()=>Object.keys(S.clues).length===TOTAL],
+ ['🔨','글자 몬스터 박사',()=>S.stomp>=8&&S.slip===0]];
+function titles(){if(!S.win)return [];const t=TITLES.filter(x=>x[2]()).map(x=>x[0]+' '+x[1]);return t.length?t:['🌟 공주를 구한 용사']}
+const leftTime=()=>S.win?fmt(remain()):fmt(0);
+const starN=()=>{const n=S.wrong+S.hints*2+S.ext*5;return n<=8?3:n<=18?2:1};
+function renderEnd(){
+ $('#tip').style.display='none';$('#prompt').style.display='none';
+ const win=S.win,nk=Object.keys(S.solved).length,stars=starN(),tt=titles(),list=S.missed;
+ let h='<div class="cap"><div style="font-size:52px;line-height:1.2">'+(win?'<canvas id="pcv" width="64" height="84" style="width:96px;height:126px;image-rendering:pixelated"></canvas>':'⏰')+'</div><h1>'+(win?'글빛 공주를 구했어요!':'시간이 다 됐어요…')+'</h1><p class="sub" style="margin:4px 0">'+esc(S.team||'용사')+' · '+esc(SET.title)+'</p>';
+ if(win)h+='<div class="stars">'+'★'.repeat(stars)+'<span style="color:#d6dde8">'+'★'.repeat(3-stars)+'</span></div><div class="badge">'+tt[0]+'</div>';
+ else h+='<p class="sub" style="font-weight:800;margin-top:8px">암호 조각 '+nk+'/'+TOTAL+'개까지 모았어요. 지금까지 한 만큼 이어서 할 수 있어요!</p><button class="btn" data-act="more">10분 더 도전하기 ▶</button><p class="small">별점이 조금 깎여요.</p>';
+ h+='<div class="tags">'+tt.slice(1).map(x=>'<span class="tag">'+x+'</span>').join('')+'<span class="tag">🌡️ 예의 온도 '+S.temp+'℃</span>'+(S.rv?'<span class="tag">🔮 저주 '+S.rv.tot+'개 해제</span>':'')+'<span class="tag">🔨 틀린 글자 '+S.stomp+'마리</span><span class="tag">🔵 구슬 '+S.coin+'개</span>'+'</div>';
+ h+='<div class="stats"><div class="stat"><b>'+leftTime()+'</b><span>남은 시간</span></div><div class="stat"><b>'+S.wrong+'</b><span>틀린 횟수</span></div><div class="stat"><b>'+S.hints+'</b><span>추가 힌트</span></div><div class="stat"><b>'+S.caught+'</b><span>부딪히거나 떨어짐</span></div></div>';
+ if(win)h+='<div class="row" style="justify-content:center;margin:12px 0"><button class="btn ghost" data-act="replay">🎬 엔딩 다시 보기</button></div>';
+ h+='<div class="pledge"><label for="pledge">✍️ 나의 다짐 한 줄</label><textarea id="pledge" rows="1" maxlength="60" placeholder="예) 내 행동에는 ‘-시-’를 붙이지 않겠습니다!">'+esc(S.pledge)+'</textarea></div></div>';
+ h+='<div class="hd" style="margin-top:20px"><h2 style="margin:0">📒 오답 노트 ('+list.length+')</h2><button class="btn" style="margin-left:auto;padding:9px 16px;font-size:14px" data-act="copy">📋 오답 요약 복사</button></div><div id="copyZ"></div><p class="sub" style="margin:6px 0">처음에 헷갈렸던 문제예요. 이유를 읽고, 친구에게 설명하듯 내 말로 말해 보세요.</p>'+(list.length?list.map(m=>'<div class="note"><b class="q2">'+esc(m.t)+' · '+esc(m.q)+'</b><span class="a">정답: '+esc(m.a)+'</span><br>'+esc(m.why)+gx(m.g)+'</div>').join(''):'<div class="note">'+(S.wrong?'기록된 오답이 없어요. 맞게 쓴 낱말을 틀렸다고 고른 적만 있어요.':'틀린 문제가 하나도 없어요! 대단해요 👏')+'</div>')+(S.words.length?'<h2 style="margin-top:20px">👾 몬스터 낱말 복습 ('+S.words.length+')</h2><div class="note">'+S.words.map(w=>'<div><b>'+esc(w[0])+'</b> → <span class="a">'+esc(w[1])+'</span> · '+esc(w[2])+'</div>').join('')+'</div>':'')+'<div class="row" style="justify-content:center"><button class="btn sec" data-act="again">처음부터 다시 하기</button></div>';
+ showOv('end',h);growPledge();const pc=$('#pcv');if(pc)put(pc.getContext('2d'),sprite('princess',''),32,84,4)
+}
+function growPledge(){const t=$('#pledge');if(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}}
+function summary(){
+ const tt=titles(),L=['[맞춤법·문법 대모험 결과]','이름: '+(S.team||'용사'),'결과: '+(S.win?'공주 구출 성공 '+'★'.repeat(starN()):'시간 초과 (암호 조각 '+Object.keys(S.solved).length+'/'+TOTAL+')'),'남은 시간: '+leftTime(),'칭호: '+(tt.length?tt[0]+(tt.length>1?' (+ '+tt.slice(1).join(', ')+')':''):'없음'),'예의 온도: '+S.temp+'℃','글자 몬스터: 틀린 표기 '+S.stomp+'마리 격파','','■ 오답 요약 ('+S.missed.length+'개)'];
+ if(!S.missed.length)L.push('기록된 오답 없음');
+ S.missed.forEach((m,i)=>L.push((i+1)+'. ['+m.t+'] '+m.q,'   → 정답: '+m.a));
+ if(S.words.length){L.push('','■ 몬스터 낱말 복습');S.words.forEach(w=>L.push('- '+w[0]+' → '+w[1]))}
+ if(S.pledge.trim())L.push('','■ 나의 다짐',S.pledge.trim());
+ return L.join('\n');
+}
+async function copySummary(){
+ const t=summary();let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:0;top:0;opacity:0;user-select:text';document.body.appendChild(a);a.select();
+  try{ok=document.execCommand('copy')}catch(e2){}a.remove()}
+ if(ok)toast('📋 복사했어요! 원하는 곳에 붙여 넣으세요',1800);
+ else{$('#copyZ').innerHTML='<textarea id="copyBox" readonly></textarea>';const b=$('#copyBox');b.value=t;b.focus();b.select();toast('아래 글을 직접 복사해 주세요',1800)}
+}
+/* ===================== 입력·시작 ===================== */
+document.addEventListener('keydown',e=>{
+ const tag=e.target&&e.target.tagName;
+ if(tag==='INPUT'||tag==='TEXTAREA'){if(e.code==='Escape'&&!e.isComposing&&started&&ovMode&&ovMode!=='rev')closeOv();return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(ovMode==='story'){if(!e.repeat&&['Enter','NumpadEnter','Space','ArrowRight'].includes(e.code)&&!(tag==='BUTTON'&&e.code!=='ArrowRight')){e.preventDefault();if(performance.now()-stT>500)storyNext()}return}
+ if(started&&e.code==='KeyP'){if(!e.repeat)setPause(!S.paused);return}
+ if(S.paused){if(e.code==='Escape')setPause(false);return}
+ if(e.code==='Escape'){if(ovMode&&ovMode!=='end'&&ovMode!=='rev')closeOv();return}
+ if(!started)return;
+ const go=e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space';
+ if(ovMode){
+  if(e.repeat)return;if(tag==='SUMMARY'&&go)return;
+  const d=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);
+  if(d&&(ovMode==='puz'||ovMode==='rev')){const b=ovc.querySelectorAll('.opt')[d[1]-1];if(b&&!b.disabled&&!b.closest('[inert]'))b.click();return}
+  if(go&&performance.now()-ovT<350){e.preventDefault();return} // 점프 키를 연타하다 창이 바로 닫히지 않게
+  if(go&&U.skip){e.preventDefault();U.skip();return}
+  if(go&&tag!=='BUTTON'){const b=ovMode==='rev'?ovc.querySelector('[data-act=rgo],[data-act=rnext]'):ovMode==='puz'?ovc.querySelector('[data-act=next]')||(U.fin&&ovc.querySelector('.clue [data-act=close]')):ovMode==='clue'?ovc.querySelector('[data-act=close]'):null;if(b){e.preventDefault();b.click()}}
+  return;
+ }
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Enter'].includes(e.code))e.preventDefault();
+ if(e.code==='KeyE'||e.code==='ArrowDown'||(go&&e.code!=='Space')){if(!e.repeat)interact();return}
+ if(e.code==='KeyN'){notebook();return}
+ if(e.code==='KeyQ'){if(!e.repeat)throwChalk();return}
+ keys.add(e.code);
+});
+document.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('blur',()=>keys.clear());
+ov.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(U.skip&&(!b||b.dataset.act==='hint'))U.skip();if(!b){return}const a=b.dataset.act;
+ if(a==='close'){closeOv()}
+ else if(a==='pick')onPick(+b.dataset.k);
+ else if(a==='next')onNext();
+ else if(a==='fpick')onFind(+b.dataset.w);
+ else if(a==='rgo')revGo();
+ else if(a==='rpick')revPick(+b.dataset.k);
+ else if(a==='rnext')revNext();
+ else if(a==='more'){S.end=0;S.ext++;S.stage=0;S.pen=0;S.t0=Date.now()-(DIFF[S.diff].lim-600)*1000;closeOv();startGame(true)}
+ else if(a==='pause')setPause(true);
+ else if(a==='copy')copySummary();
+ else if(a==='stnext')storyNext();
+ else if(a==='stskip')storyEnd();
+ else if(a==='replay')story(0);
+ else if(a==='tile'){const i=U.slots.indexOf(null);if(i>=0){U.slots[i]=+b.dataset.k;setSlots()}}
+ else if(a==='slot'){U.slots[+b.dataset.i]=null;setSlots()}
+ else if(a==='hint')onHint();
+ else if(a==='epick'){U.sel=+b.dataset.e;U.order=null;U.bad={};U.fb=null;U.hl=-1;puzzle()}
+ else if(a==='wpick'){S.wrong++;save();shakeOv();toast('이 부분은 맞게 쓴 거예요',1200)}
+ else if(a==='again'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='오답 노트가 지워져요. 한 번 더 누르면 새로 시작';b.style.color='#c8252b'}
+ else if(a==='again'){S=fresh();save();closeOv();startIntro()}
+});
+ov.addEventListener('toggle',e=>{if(e.target.closest('.fb.note'))U.nopen=e.target.open},true); // 펼친 상태를 기억
+ov.addEventListener('submit',e=>{if(e.target.id==='dform'){e.preventDefault();onDoor($('#code').value)}else if(e.target.id==='gform'){e.preventDefault();onGate()}else if(e.target.id==='iform'){e.preventDefault();onAnswer($('#ans').value)}});
+ov.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='code'&&U.slots.some(k=>k!=null)){U.slots=[null,null,null,null];$('#lz').innerHTML=tilesHtml()}
+ else if(t.id==='ans')U.val=t.value;
+ else if(t.id==='pledge'){if(t.value.includes('\n'))t.value=t.value.replace(/\n/g,' ');S.pledge=t.value;save();growPledge()}});
+$('#hP').addEventListener('click',()=>setPause(!S.paused));
+/* 창을 닫거나 다른 화면으로 가면 저절로 멈춤(다음 차시에 이어 하기) */
+const autoPause=()=>{setPause(true);if(started)save()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autoPause();else if(stale)location.reload()});
+window.addEventListener('storage',e=>{if(e.key===KEY&&document.hidden)stale=true}); // 숨은 탭은 저장을 멈추고, 돌아오면 새 기록을 불러옴
+window.addEventListener('pagehide',autoPause);
+$('#newBtn').addEventListener('click',()=>armed?newGame():newArm(true));
+$('#resBtn').addEventListener('click',()=>setPause(false));
+hud.addEventListener('click',()=>{if(document.activeElement)document.activeElement.blur()}); // 스페이스가 버튼을 다시 누르지 않게
+$('#prompt').addEventListener('click',interact);
+$('#hQ').addEventListener('click',throwChalk);
+$('#act').addEventListener('click',()=>{if(ovMode)return;interact()});
+$('#hN').addEventListener('click',()=>{if(!ovMode&&!S.paused)notebook()});
+$('#hM').addEventListener('click',()=>{muted=!muted;try{localStorage.setItem(KEY+'m',muted?'1':'0')}catch(e){}$('#hM').textContent=muted?'🔇':'🔊'});
+// 터치 조이스틱
+if(('ontouchstart' in window)||navigator.maxTouchPoints>0)document.body.classList.add('touch');
+(function(){const pad=$('#pad'),jb=$('#jump');let id=null;
+ const set=e=>{const r=pad.getBoundingClientRect(),l=e.clientX<r.left+r.width/2;keys[l?'add':'delete']('ArrowLeft');keys[l?'delete':'add']('ArrowRight');pad.className=l?'l':'r'};
+ pad.addEventListener('pointerdown',e=>{if(!started||ovMode||S.paused)return;id=e.pointerId;pad.setPointerCapture(id);set(e)});
+ pad.addEventListener('pointermove',e=>{if(e.pointerId===id)set(e)});
+ const up=e=>{if(e.pointerId===id){id=null;keys.delete('ArrowLeft');keys.delete('ArrowRight');pad.className=''}};
+ pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);
+ jb.addEventListener('pointerdown',e=>{if(started&&!ovMode&&!S.paused){jb.setPointerCapture(e.pointerId);keys.add('Jump')}});
+ ['pointerup','pointercancel'].forEach(n=>jb.addEventListener(n,()=>keys.delete('Jump')));
+ [pad,jb].forEach(x=>x.addEventListener('contextmenu',e=>e.preventDefault()))})();
+
+function startIntro(){
+ $('#intro').style.display='block';hud.style.display='none';$('#loc').style.display='none';started=false;
+ $('#iSub').textContent='빨간 펜 용사의 점프 모험';$('#iStory').textContent=SET.intro;
+ const sw=$('#sw');sw.innerHTML=COLS.map((c,i)=>'<button data-c="'+i+'" style="background:'+c+'" class="'+(i===S.col?'on':'')+'" aria-label="색 '+(i+1)+'"></button>').join('');
+ $('#dif').innerHTML=Object.keys(DIFF).map(k=>'<button data-d="'+k+'" class="'+(k===S.diff?'on':'')+'">'+k+'<small>'+DIFF[k].d+'</small></button>').join('');
+ $('#team').value=S.team;nameErr(false);preview();
+ let can=false;try{localStorage.setItem(KEY+'t','1');can=localStorage.getItem(KEY+'t')==='1';localStorage.removeItem(KEY+'t')}catch(e){}$('#noSave').hidden=can;
+}
+function preview(){const c=$('#pv').getContext('2d');c.clearRect(0,0,96,104);hero(c,48,98,5,'stand')}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.col=+b.dataset.c;[...$('#sw').children].forEach(x=>x.classList.toggle('on',x===b));preview()});
+$('#dif').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.diff=b.dataset.d;[...$('#dif').children].forEach(x=>x.classList.toggle('on',x===b))});
+function startGame(resume){
+ $('#intro').style.display='none';hud.style.display='flex';started=true;lastSec=-1;lastHud='';promptObj='x';
+ if(!resume){S.team=($('#team').value||'').trim().slice(0,10);S.scr='play';S.t0=Date.now();S.cp=0}
+ loadStage();spawn();showPause();hudText();$('#hT').textContent=fmt(remain());
+ $('#hM').textContent=muted?'🔇':'🔊';save();SND.ok();
+ if(!resume)toast(isTouch()?'왼쪽 버튼으로 달리고 오른쪽 버튼으로 점프!\n? 블록은 머리로, 틀린 글자 몬스터는 발로!':'← → 로 달리고 스페이스로 점프!\n? 블록은 머리로, 틀린 글자 몬스터는 발로!',3400);
+}
+function nameErr(v){$('#tErr').textContent=v?'이름을 써야 모험을 시작할 수 있어요!':'';$('#tErr').style.display=v?'block':'none';$('#team').classList.toggle('need',v)}
+$('#team').addEventListener('input',()=>nameErr(false));
+$('#team').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('#goBtn').click()}});
+$('#goBtn').addEventListener('click',()=>{if(!$('#team').value.trim()){nameErr(true);$('#team').scrollIntoView({block:'center'});$('#team').focus();SND.bad();return}S=Object.assign(fresh(),{col:S.col,diff:S.diff,team:S.team});startGame(false)});
+let last=performance.now(),svT=0;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(started&&!S.paused){step(dt);svT+=dt;if(svT>2){svT=0;save()}}
+ drawWorld();requestAnimationFrame(loop)}
+if(location.hash==='#dev')window.__E={story,DIFF,SET,P,RV,GATE,STG,INK,findP,openPuzzle,closeOv,endGame,step,movePlayer,moveWorld,loadStage,nextStage,near,keys,BADW,GOODW,spawn,bossHp,SPR,get L(){return L},get B(){return B},get chalks(){return chalks},get S(){return S},get U(){return U},get mode(){return ovMode}};
+if(S.scr==='play'&&S.t0&&!S.end&&!S.paused&&S.seen)S.paused=S.seen; // 기기가 갑자기 꺼졌어도 마지막 저장 시각에 멈춘 것으로 봄
+if(S.scr==='play'&&S.t0&&!S.end){startGame(true);if(S.rv&&!S.freed)revView()}else if(S.scr==='play'&&S.end){loadStage();S.win&&!S.story?story(0):renderEnd()}else{S=Object.assign(fresh(),{col:S.col,diff:S.diff,team:S.team});loadStage();startIntro()}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
