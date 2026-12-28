@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="description" content="맞춤법과 높임법을 익히며 글빛 공주를 구하는 중학생용 국어 게임">
 <meta name="theme-color" content="#2457f5">
-<meta property="og:title" content="맞춤법·문법 대모험 : 글빛 공주를 구출하라!">
+<meta property="og:title" content="맞춤법 대모험 : 글빛 공주를 구출하라!">
 <meta property="og:description" content="맞춤법과 높임법을 익히며 글빛 공주를 구하는 중학생용 국어 게임">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232457f5'/%3E%3Cpath fill='%23ffd21f' d='M3 4h2v2h2V3h2v3h2V4h2v8H3z'/%3E%3Cpath fill='%23e5322d' d='M7 8h2v2H7z'/%3E%3C/svg%3E">
-<title>맞춤법·문법 대모험 : 글빛 공주를 구출하라!</title>
+<title>맞춤법 대모험 : 글빛 공주를 구출하라!</title>
 <style>
 :root{--bg:#f5f7fc;--card:#fff;--ink:#1c2433;--mut:#6b7a90;--line:#e1e8f2;--blue:#2457f5;--blue2:#e8eefe;--ok:#18a775;--ok2:#e3f6ee;--bad:#e5484d;--bad2:#fdecec;--gold:#f2a900;--gold2:#fff4d6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -247,7 +247,7 @@ body.paused #hud{z-index:36}
 <div id="ov"><div id="ovc"></div></div>
 <div id="pause"><div class="pc"><div>⏸</div><h2>일시정지</h2><p class="sub" style="margin:4px 0 16px">시간과 몬스터가 모두 멈췄어요.</p><p id="pWho" style="margin:0 0 10px;font-weight:800"></p><button class="btn" id="resBtn">이어서 하기 ▶</button><br><button class="btn ghost" id="newBtn" style="margin-top:10px;font-size:14px">처음부터 새로 하기</button></div></div>
 <div id="intro"><div class="wrap">
- <div class="card hero"><h1>맞춤법·문법 대모험<br><span style="color:var(--blue)">글빛 공주를 구출하라!</span></h1><p class="sub" id="iSub"></p>
+ <div class="card hero"><h1>맞춤법 대모험<br><span style="color:var(--blue)">글빛 공주를 구출하라!</span></h1><p class="sub" id="iSub"></p>
  <div class="story" id="iStory"></div>
  <div class="rules">
   <div>🏃 <b>← →</b>로 달리고 <b>스페이스(↑)</b>로 점프해요. 길게 누르면 더 높이 뛰어요. <b>E</b>는 살펴보기예요. (모바일은 화면 버튼)</div>
@@ -266,19 +266,6 @@ body.paused #hud{z-index:36}
  <p style="margin:6px 0 2px;font-weight:800">난이도</p>
  <div class="dif" id="dif"></div>
  <div style="margin-top:14px"><button class="btn" id="goBtn">모험 시작! ▶</button></div>
- <details><summary>👩‍🏫 선생님 안내</summary><ul>
-  <li>중학생 수준에 맞춘 문제예요. 정답을 맞히면 ‘🎓 고등 문법 미리보기’에서 불규칙 활용, 부정문, 주체·객체·상대 높임, 인용 표현 같은 용어를 만나요. 용어를 몰라도 문제는 풀 수 있어요.</li>
-  <li>한 사람이 한 기기로 하는 개인 학습용 게임이에요. 속도 경쟁보다 해설을 읽고 넘어가도록 안내해 주세요.</li>
-  <li>기기를 여럿이 돌려 쓰면 앞사람의 게임이 이어서 열려요. ⏸ 화면의 ‘처음부터 새로 하기’를 누르고 시작하게 해 주세요.</li>
-  <li>제한 시간은 난이도와 상관없이 90분으로 넉넉하고, 문제를 틀리거나 부딪혀도 시간은 깎이지 않아요. 난이도에 따라 몬스터의 수와 빠르기, 대왕의 공격 속도가 달라져요. </li>
-  <li><b>두 차시로 나누어 쓰기를 권해요.</b> 1차시에는 마을 1~2(맞춤법·글말), 2차시에는 마을 3과 오타 대왕(높임법)을 하고 오답 노트를 함께 읽어 보세요. 창을 닫으면 시간이 저절로 멈춰요. 다음에 같은 기기, 같은 브라우저로 열어 ‘이어서 하기’를 누르면 돼요.</li>
-  <li>하트는 3개예요. 모두 잃으면 마지막 저장 깃발에서 하트를 가득 채우고 다시 시작해요. 푼 문제와 모은 구슬은 그대로라서 점프가 서툴러도 끝까지 갈 수 있어요. 처음에는 ‘쉬움’을 권해요.</li>
-  <li>도구가 필요한 미션이 두 곳 있어요. 마을 1의 ‘철제 사물함’은 다음 구간의 ‘시든 화분’을 풀어 드라이버를 얻은 뒤 돌아가서 열고, 마을 2의 ‘방송 스피커’는 바로 앞 금 간 책 블록에서 건전지를 찾아야 해요.</li>
-  <li>오타 대왕전은 원리 확인 문제와 교무실 상황극으로 이루어져요. 틀린 문제가 하나라도 있으면 공주를 구하기 직전에 변형 문제(최대 10개)로 ‘마지막 저주 해제’를 해요. 이때 모험 시간은 멈춰요.</li>
-  <li>설명이 필요하면 ⏸ 버튼(또는 P 키)을 누르세요. 문제를 푸는 중에도 시간이 멈춰요.</li>
-  <li>결과 화면의 ‘오답 요약 복사’로 패들렛·클래스룸에 바로 붙여 넣을 수 있어요. 새로고침해도 결과는 남아 있어요.</li>
-  <li>끝나면 ‘오답 노트’에 내가 틀린 문제와 이유가 모여요. 수업 마무리에 같이 읽어 보세요.</li>
-  <li>기록은 기기 안에만 저장되고, 이름이나 점수는 서버로 보내지지 않아요.</li></ul></details>
  </div></div></div>
 <script>
 (function(){'use strict';
@@ -511,7 +498,7 @@ const SCENE={
  p10:['☎️','울리는 전화기','먹물 성의 전화기가 울려요. 높임이 모자라도, 지나쳐도 뚝 끊어져요.'],
  p11:['📝','포스트잇 메모','메모에 이렇게 적혀 있어요. “말을 전할 때는 행동하는 사람이 바뀌는 순간을 조심할 것.”'],
  p12:['👑','오타 대왕의 환상','오타 대왕이 교무실 환상을 만들었어요! 담임 선생님 심부름으로 서류를 들고 온 상황이에요. 모두 정중해 보이지만 꼭 맞는 말로 답해야 환상이 깨져요.']};
-SET.title='맞춤법·문법 대모험 : 글빛 공주를 구출하라!';
+SET.title='맞춤법 대모험 : 글빛 공주를 구출하라!';
 SET.intro='온 세상의 글자를 엉망으로 만들려는 ‘오타 대왕’이 글빛 공주를 먹물 성 꼭대기 유리 감옥에 가두었어요! 빨간 펜을 든 학생 용사가 되어 세 개의 마을을 지나 공주를 구해 주세요.';
 /* 월드 이름에 암호가 드러나지 않게 함 */
 ['마을 1 · 맞춤법 초원','마을 2 · 말글 도서관','마을 3 · 높임말 먹물 성'].forEach((n,i)=>SET.rooms[i].name=n);
@@ -1295,7 +1282,7 @@ function renderEnd(){
 }
 function growPledge(){const t=$('#pledge');if(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}}
 function summary(){
- const tt=titles(),L=['[맞춤법·문법 대모험 결과]','이름: '+(S.team||'용사'),'결과: '+(S.win?'공주 구출 성공 '+'★'.repeat(starN()):'시간 초과 (암호 조각 '+Object.keys(S.solved).length+'/'+TOTAL+')'),'남은 시간: '+leftTime(),'칭호: '+(tt.length?tt[0]+(tt.length>1?' (+ '+tt.slice(1).join(', ')+')':''):'없음'),'예의 온도: '+S.temp+'℃','글자 몬스터: 틀린 표기 '+S.stomp+'마리 격파','','■ 오답 요약 ('+S.missed.length+'개)'];
+ const tt=titles(),L=['[맞춤법 대모험 결과]','이름: '+(S.team||'용사'),'결과: '+(S.win?'공주 구출 성공 '+'★'.repeat(starN()):'시간 초과 (암호 조각 '+Object.keys(S.solved).length+'/'+TOTAL+')'),'남은 시간: '+leftTime(),'칭호: '+(tt.length?tt[0]+(tt.length>1?' (+ '+tt.slice(1).join(', ')+')':''):'없음'),'예의 온도: '+S.temp+'℃','글자 몬스터: 틀린 표기 '+S.stomp+'마리 격파','','■ 오답 요약 ('+S.missed.length+'개)'];
  if(!S.missed.length)L.push('기록된 오답 없음');
  S.missed.forEach((m,i)=>L.push((i+1)+'. ['+m.t+'] '+m.q,'   → 정답: '+m.a));
  if(S.words.length){L.push('','■ 몬스터 낱말 복습');S.words.forEach(w=>L.push('- '+w[0]+' → '+w[1]))}
