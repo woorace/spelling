@@ -54,7 +54,7 @@ h2{font-size:20px;margin:0 0 6px}
 .btn.ghost{background:var(--bg);color:var(--mut);box-shadow:none}
 .ibtn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;color:var(--mut)}
 input.t{width:100%;max-width:300px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:17px;text-align:center;user-select:text}
-.send{margin:14px 0;padding:14px;border-radius:16px;background:var(--blue2);text-align:center}.send a{display:inline-block;text-decoration:none}.send p{margin:8px 0 0;font-size:14px;line-height:1.5;word-break:keep-all}.send:empty{display:none}
+.send{margin:14px 0;padding:14px;border-radius:16px;background:var(--blue2);text-align:center}.send a{display:inline-block;text-decoration:none}.send p{margin:8px 0 0;font-size:14px;line-height:1.5;word-break:keep-all}.send:empty{display:none}.safe{background:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px;text-align:left;font-size:15px;line-height:1.55;word-break:keep-all}.safe b{display:block;font-size:17px;margin-bottom:4px;color:#0e7a55}.safe span{display:block}
 #pause .pc{max-height:calc(100vh - 70px);overflow:auto;max-width:560px}.ph{margin:14px 0 0;text-align:left;font-size:14.5px;line-height:1.5;word-break:keep-all}.ph summary{cursor:pointer;font-weight:800;text-align:center}#pause .pc #pHelp,#pause .pc #pHelp div{font-size:14.5px;line-height:1.5}#pHelp div{padding:5px 0;border-bottom:1px solid #e6ebf4}
 .wd2{font-size:28px;margin:12px 0;word-break:keep-all}.wd2 s{color:#c8252b}.wd2 b{color:#0e7a55}
 .tile{position:relative}.tile small{position:absolute;left:5px;top:2px;font-size:11px;line-height:1.2;color:#8a5a00;opacity:.8}
@@ -299,6 +299,25 @@ body.paused #hud{z-index:36}
 @media (max-width:640px){#ovc{padding:16px;border-radius:18px}h1{font-size:23px}.q{font-size:18px}.letter{font-size:17px;padding:14px}.stats{grid-template-columns:1fr 1fr}.hp{font-size:13px;padding:5px 10px}.hp.tm{font-size:18px;min-width:90px}.chip{width:44px;height:56px}.dform input{width:140px}}
 @media(hover:none){.opt:hover:not(:disabled):not(.on){border-color:var(--line);background:#fff}.opt.ro:hover:not(:disabled){border-color:#9bd9c0}.opt.rx:hover:not(:disabled){border-color:#f3b4b6}}.letter{word-break:keep-all}
 .arg{text-align:center;position:sticky;bottom:-2px;background:linear-gradient(transparent,#fff 30%);padding-top:14px;z-index:1;box-shadow:0 26px 0 #fff}.arl{list-style:none;margin:4px 0 0;padding:0}.arl li{padding:5px 0;border-top:1px dashed rgba(0,0,0,.14)}.arl li:first-child{border:0}.arl li b{display:inline!important}.arl span{display:block;font-size:.92em}.rnx{text-align:center;font-weight:700;margin:8px 0;word-break:keep-all}
+.mgh{display:flex;align-items:center;gap:12px;font-size:18px}.mgh>span{flex:1;font-weight:800;color:var(--mut)}.mgh>span b{color:var(--blue);font-size:20px}.mg em{font-style:normal;background:var(--gold2);color:#8a5a00;border-radius:9px;padding:2px 9px;font-size:14px;font-weight:900}.mg em.hot{background:#ffe6dc;color:#c23b10;margin-left:6px}
+#mgC{display:block;width:100%;aspect-ratio:740/150;border-radius:14px;margin:8px 0 0;image-rendering:pixelated}
+#mgT{font-size:19px;margin:12px 0 10px;text-align:center;font-weight:700;word-break:keep-all}#mgT b{color:var(--blue)}#mgB{text-align:center}
+.mgs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px 8px}.mw{position:relative;font-family:inherit;font-size:25px;font-weight:800;color:var(--ink);line-height:1.3;padding:9px 13px;border:0;background:none;border-radius:13px}button.mw,.sy button{background:#fff;border:2.5px solid #cdd8ea;box-shadow:0 4px 0 #cdd8ea;cursor:pointer;transition:transform .1s}
+button.mw:hover:not(:disabled),.sy button:hover:not(:disabled),.tl:hover:not(:disabled){transform:translateY(-3px);border-color:var(--blue)}.mg button:active:not(:disabled){transform:translateY(2px)}
+.mw i,.sy i,.tl i{position:absolute;right:-6px;top:-9px;min-width:18px;height:18px;border-radius:9px;background:#5a677c;color:#fff;font:700 12px/18px sans-serif;text-align:center}
+.mw.no{background:var(--ok2);border-color:#9bd9c2;box-shadow:none;color:#0e6a4a;cursor:default}.mw.fd{opacity:.35}.mw.gl{background:#fff1b8;border-color:var(--gold)}.mg .cur{outline:4px solid var(--gold);outline-offset:2px}
+.sy{display:inline-flex;gap:6px;background:#eaf1ff;padding:8px 10px}.sy button{position:relative;font-weight:900;font-size:32px;line-height:1.2;font-family:inherit;color:var(--ink);padding:8px 12px;border-radius:12px;border-color:var(--blue)}.sy button.no{opacity:.4;box-shadow:none}
+.fx s{color:#c8252b;font-size:19px;margin-right:7px;text-decoration-thickness:3px}.fx b{color:#0e7a55}.fx{background:#e3f6ee}
+.mgq{font-size:24px;font-weight:800;line-height:1.5;word-break:keep-all}.mgq u{color:var(--blue);text-underline-offset:6px}.mgq .gd{color:#0e7a55}.mgq small{display:block;font-size:15.5px;color:var(--mut);font-weight:700}
+.cars{display:flex;justify-content:center;align-items:flex-end;gap:7px;margin:12px auto 0;padding:0 8px 12px;border-bottom:5px solid #5b6478;max-width:560px;min-height:62px}.loco{font-size:46px;line-height:1}.car{position:relative;min-width:54px;height:50px;padding:0 6px;border:3px solid #1d1530;border-radius:9px;background:#3f7bff;color:#fff;font-weight:900;font-size:28px;line-height:44px;font-family:inherit;text-align:center}button.car{cursor:pointer}.car.e{background:none;border-style:dashed;border-color:#a9b5c8;color:#a9b5c8}.car.x{background:#e5484d}
+.car:before,.car:after{content:"";position:absolute;bottom:-14px;width:13px;height:13px;border-radius:50%;background:#1d1530;border:3px solid #cfd6e4;box-sizing:border-box}.car:before{left:5px}.car:after{right:5px}.car.e:before,.car.e:after{display:none}
+.cars.go>*{animation:mgo .45s ease-in-out 2}.cars.stop>*{animation:mst .12s linear 4}@keyframes mgo{50%{transform:translate(-9px,-3px)}}@keyframes mst{25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+.tls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:15px}.tl{position:relative;min-width:64px;height:62px;font-weight:900;font-size:31px;line-height:1;font-family:inherit;color:#5a3a00;background:#ffe9a8;border:3px solid #d9a21b;border-radius:13px;box-shadow:0 5px 0 #d9a21b;cursor:pointer;transition:transform .1s}.tl:disabled{opacity:.25;box-shadow:none;cursor:default}
+.mg .fb b s{color:#c8252b}.mgr{margin:6px 0 0;font-weight:800}.mg .row{justify-content:center;flex-wrap:nowrap}.mg .btn:disabled{opacity:.4;cursor:default}.mg .btn kbd{margin-left:5px}
+.hand:after{content:"👆";position:absolute;left:50%;top:64%;font-size:34px;line-height:1;z-index:3;pointer-events:none;animation:hnd .8s ease-in-out infinite;margin-left:-14px}.btn.hand{position:relative}@keyframes hnd{50%{transform:translateY(9px)}}
+@media (max-width:640px){.mw{font-size:21px;padding:8px 10px}.mgq{font-size:20px}#mgT{font-size:17px}.sy button{font-size:28px;padding:7px 9px}.tl{min-width:54px;height:56px}.mg .btn{padding:12px 14px}}
+@media (max-height:500px) and (orientation:landscape){#ovc #mgC{height:64px;aspect-ratio:auto;object-fit:cover;object-position:50% 88%;margin-top:4px}.mgh{font-size:15px}.mgh .ibtn{padding:4px 10px}#mgT{font-size:15.5px;margin:6px 0 5px}.mw{font-size:19px;padding:5px 10px}.mgs{gap:7px}.sy{padding:5px 8px}.sy button{font-size:24px;padding:4px 10px}.mgq{font-size:18px;line-height:1.35}.mgq small{display:inline;margin-left:10px;font-size:13.5px}.cars{margin-top:4px;min-height:44px;padding-bottom:9px}.loco{font-size:32px}.car{height:36px;min-width:42px;font-size:21px;line-height:30px}.car:before,.car:after{bottom:-11px;width:10px;height:10px}.tls{margin-top:8px;gap:9px}.tl{height:44px;min-width:52px;font-size:24px}#ovc #mgC{height:56px;object-position:50% 80%}#ovc .mg-lt #mgC{object-position:50% 47%}.mg.dn .cars{display:none}.hand:after{top:46%;font-size:26px}.mg .fb{line-height:1.4}.mgr{margin:2px 0 0}}
+@media (min-width:700px) and (min-height:620px){.mg{min-height:500px;display:flex;flex-direction:column}#mgR{margin-top:auto;padding-top:14px;min-height:50px}}
 </style>
 </head>
 <body>
@@ -334,8 +353,9 @@ body.paused #hud{z-index:36}
  <p class="tgo">🎒 조작법은 <b>연습 마을</b>에서 직접 해 보며 익혀요!</p>
  <details class="rl"><summary>📖 게임 방법 자세히 보기</summary><div class="rules">
   <div>🏃 <b>← →</b>로 달리고 <b>스페이스(↑)</b>로 점프해요. 길게 누르면 더 높이 뛰어요. <b>E</b>는 살펴보기, 문 열기, <b>Esc</b>는 일시정지예요. (모바일은 화면 버튼)</div>
-  <div>🟨 <b>? 블록</b>을 머리로 치면 미션이 시작돼요. <b>글자 징검다리, 오타 사냥, 낱말 상자 밀기</b> 같은 게임도 있고, 문제를 푸는 미션도 있어요. <b>문제를 틀리면 문제가 하나 더 늘어나요.</b> 미션을 마치면 암호 조각을 얻어요! 파란 <b>힌트 블록</b>을 치면 미션에 쓸 힌트를 얻어요. 문제 창에서 힌트를 봐도 별점은 깎이지 않으니 마음껏 보세요!</div>
+  <div>🟨 <b>? 블록</b>을 머리로 치면 미션이 시작돼요. <b>글자 징검다리, 글빛 등불, 글자 기차, 낱말 상자 밀기</b> 같은 게임도 있고, 문제를 푸는 미션도 있어요. <b>문제를 틀리면 문제가 하나 더 늘어나요.</b> 미션을 마치면 암호 조각을 얻어요! 파란 <b>힌트 블록</b>을 치면 미션에 쓸 힌트를 얻어요. 문제 창에서 힌트를 봐도 별점은 깎이지 않으니 마음껏 보세요!</div>
   <div>👾 몬스터의 말을 잘 읽으세요! <b>틀린 표기는 밟고</b>, <b>바른 표기에는 다가가</b> 친구가 되세요. 몬스터를 모두 만나야 미션 블록이 열려요. 반대로 하면 <b>하트가 하나 줄고</b>, 그 낱말은 마을을 떠나기 전에 다시 나와요.</div>
+  <div>👾 글자 몬스터는 <b>먼저 공격하지 않아요.</b> 적힌 말을 천천히 읽고 판단하세요. 먹물은 중간 보스와 오타 대왕, 먹물 분수가 뿜어요.</div>
   <div>❤️ 몬스터의 말을 잘못 판단하거나 먹물에 맞으면 <b>하트</b>가 하나 줄어요. 구덩이에 떨어지면 깃발에서 다시 출발해요. 모두 잃으면 <b>마지막 저장 깃발</b>에서 다시 시작해요. 새 깃발에 닿으면 하트가 가득 차요. 푼 문제는 사라지지 않아요!</div>
   <div>🖍️ <b>Q</b>로 빨간 펜을 던지면 몬스터가 5초 동안 기절해요. 구슬 10개마다 빨간 펜이 하나 생겨요.</div>
   <div>👑 마을 끝에는 <b>중간 보스</b>와 <b>먹물 쓰나미</b>가 기다려요. 보스가 내보낸 작은 몬스터를 <b>빨간 펜</b>으로 물리친 뒤, <b>바른 말이 적힌 무기</b>를 잡아 공격하세요! 성 꼭대기에서는 빨간 펜이 <b>황금 펜</b>으로 변해요. 황금 펜을 잡고 문제를 맞혀 오타 대왕을 물리치세요! 틀리면 황금빛이 꺼져서 다시 잡아야 해요.</div>
@@ -728,7 +748,7 @@ function tutEnd(){
 function tutGo(gift){
  try{localStorage.setItem(KEY+'d','1')}catch(e){}
  if(ovMode)closeOv();S.tut=1;S.t0=Date.now();S.pen=0;S.cp=0;S.chalk=gift?5:3;S.hp=HPMAX;delete S.mix.t;loadStage();spawn();lastHud='';tutHud();save();SND.fan();
- toast('🚩 마을 1 · 맞춤법 초원\n몬스터를 모두 만나면 ? 블록이 열려요!',3000);
+ toast('🚩 마을 1 · 맞춤법 초원\n몬스터는 먼저 공격하지 않아요.\n적힌 말을 잘 읽고, 모두 만나면 ? 블록이 열려요!',4200);
 }
 function loadStage(){
  if(!S.tut&&S.scr==='play'){buildTut();return}
@@ -773,7 +793,7 @@ function save(){if(stale)return;S.seen=Date.now();try{localStorage.setItem(KEY,J
 let S=load()||fresh();
 /* ===================== 결과 보내기(이름 없이) =====================
    FORM: 구글 폼의 '미리 채워진 링크'에서 답변 앞부분까지. 비어 있으면 보내기 버튼이 나오지 않음 */
-const FORM=CK?'':'https://docs.google.com/forms/d/e/1FAIpQLSfcEGLt8hyeQ_sOrIDUk-Yf6TgUMVeOBciF7YZcV2j4ifdwmA/viewform?usp=pp_url&entry.1178229542=';
+const FORM=CK?'':'https://docs.google.com/forms/d/e/1FAIpQLSf2Yu7YRb29Suzk6lGmTWjtiZ5zKzBlfpLP4jI5IpMtMwHj7g/viewform?usp=pp_url&entry.565196189=';
 const first=(k,v)=>{if(!(k in S.first))S.first[k]=v}; // 문항마다 처음 고른 답만 기록(0은 정답)
 const reps=()=>{try{return +localStorage.getItem(KEY+'r')||0}catch(e){return 0}};
 const addRep=()=>{if(Object.keys(S.first).length)try{localStorage.setItem(KEY+'r',reps()+1)}catch(e){}};
@@ -785,7 +805,7 @@ function resultCode(){
 }
 const canSend=()=>FORM&&Object.keys(S.first).length>0;
 const mark=()=>Object.keys(S.first).length+Object.keys(S.mj).length+Object.keys(S.mr).length+(S.win?1000:0),isSent=()=>S.sent>0&&S.sent===mark();
-const sendHtml=()=>canSend()?'<div class="send"><a class="btn" data-send target="_blank" rel="noopener" href="'+esc(FORM+resultCode())+'">📮 선생님께 결과 보내기</a><p>'+(isSent()?'✅ 구글 폼에서 <b>제출</b>까지 눌렀나요? 아직이면 한 번 더 눌러 주세요.':(S.sent?'지난번에 보낸 뒤에 더 했어요. <b>한 번 더 보내 주세요!</b><br>':'')+'구글 폼이 열리면 <b>제출</b>만 누르면 돼요. 별명은 보내지 않고, 점수를 매기는 것도 아니에요.')+'</p></div>':'';
+const sendHtml=()=>canSend()?'<div class="send"><div class="safe"><b>😊 시험이나 평가가 아니에요!</b><span>🙈 이름과 별명은 보내지 않아요. 누가 보냈는지 선생님도 알 수 없어요.</span><span>📚 많은 친구가 어려워한 부분을 찾아 수업에서 다시 설명하는 데에만 써요.</span><span>🌱 많이 틀렸어도 괜찮아요. 그대로 보내 주면 수업에 큰 도움이 돼요.</span></div><a class="btn" data-send target="_blank" rel="noopener" href="'+esc(FORM+resultCode())+'">📮 어려웠던 부분 알려 주기</a><p>'+(isSent()?'✅ 구글 폼에서 <b>제출</b>까지 눌렀나요? 아직이면 한 번 더 눌러 주세요.':(S.sent?'지난번에 보낸 뒤에 더 했어요. <b>한 번 더 보내 주세요!</b><br>':'')+'구글 폼이 열리면 <b>제출</b>만 누르면 돼요. 칸에 있는 긴 글자는 이름이 아니라 푼 문제를 줄여 적은 기호예요.')+'</p></div>':'';
 document.addEventListener('click',e=>{if(!e.target.closest('[data-send]'))return;S.sent=mark();save();setTimeout(()=>document.querySelectorAll('.send').forEach(x=>x.outerHTML=sendHtml()),300)});
 let U={},ovMode=null;
 let muted=false;try{muted=localStorage.getItem(KEY+'m')==='1'}catch(e){}
@@ -880,7 +900,7 @@ function hudText(){
  $('#hQ').disabled=!S.chalk&&!P.wp&&!inkFree();$('#pen').innerHTML=P.wp?WPN[P.wp.k].e+'<small>'+P.wp.n+'</small><i>공격</i>'+KC('Q'):'🖍️<small>'+(inkFree()?'∞':S.chalk)+'</small><i>공격</i>'+KC('Q');$('#pen').classList.toggle('no',!S.chalk&&!P.wp&&!inkFree());$('#pen').classList.toggle('wp',!!P.wp||inkFree());$('#kQ').className=P.wp||inkFree()?'hot':'';$('#loc').style.display=L.tut||gl?'none':'block';$('#loc').textContent=st<3?SET.rooms[st].name+(mn?' · 👾 '+mn+'마리 남음':''):'마을 3 · 오타 대왕의 옥상';
 }
 function tickWorld(dt){
- RUN=L.ar&&L.ar.k==='rn'?300:RUN0;
+ RUN=RUN0;
  if(S.hp<=0){die();return}
  moveWorld(dt);
  const j=JUMPK(),jp=j&&!P.jh;P.jh=j;
@@ -903,9 +923,7 @@ function tickWorld(dt){
  const spd=DIFF[S.diff].sp*STAGE[S.stage].m;
  for(const m of L.mons){m.t+=dt;if(m.st===2)continue;
   if(m.stun>0)m.stun-=dt;else{m.x+=m.dir*spd*dt;if(m.x<m.a){m.x=m.a;m.dir=1}if(m.x>m.b){m.x=m.b;m.dir=-1}}
-  if(m.st===0&&!m.gate&&m.stun<=0&&S.diff!=='쉬움'&&L.mb?.st!==1){m.sh=(m.sh===undefined?1.6+Math.random()*1.5:m.sh)-dt;const dx=P.x-m.x; // 몬스터도 먹물을 쏨(쏘기 전에 부글거림)
-   if(m.sh<.5&&(Math.abs(dx)>380||Math.abs(dx)<90||Math.abs(P.y-m.y)>90))m.sh=.5;
-   if(m.sh<=0){m.sh=(3.9-L.st*.4)/DF();shots.push({x:m.x+Math.sign(dx)*20,y:m.y-20,vx:Math.sign(dx)*(165+L.st*20)*DF(),vy:0,w:'',t:4.6});SND.shot()}}
+  // 글자 몬스터는 먹물을 쏘지 않음: 바른 말만 안 쏘면 글자를 읽지 않아도 답이 드러남
   if(m.st===0&&m.gate&&!m.arm){if(m.t>.8&&Math.abs(P.x-m.x)>44)m.arm=1;continue} // 막 나타났을 때 겹쳐 있으면, 한 번 떨어진 뒤부터 판정
   if(Math.abs(P.x-m.x)>28||P.y<m.y-34||P.y-PH>m.y||m.st===1&&P.vy<=0)continue;
   if(P.vy>40&&P.y<m.y-8){ // 밟기
@@ -936,7 +954,7 @@ const monLeft=id=>{const b=L.blocks.find(k=>k.k==='q'&&k.id===id);return b&&!S.s
 const lockMsg=id=>monLeft(id).length?'👾 아직 만나지 않은 몬스터가 '+monLeft(id).length+'마리 있어요! ('+wayTo(monLeft(id))+')\n틀린 말은 밟고, 바른 말에는 다가가세요':'';
 function tryOpen(id){const m=lockMsg(id);if(m){toast(m,2600);SND.knock();return false}enterPuzzle(id);return true}
 /* 빨간 펜 던지기: 맞은 몬스터는 5초 동안 기절 */
-const inkFree=()=>!!(L&&(L.ar&&L.ar.k==='ht'||L.mb&&L.mb.st===1&&!P.wp)); // 오타 사냥과 중간 보스전에서는 빨간 펜을 마음껏 던짐
+const inkFree=()=>!!(L&&(L.mb&&L.mb.st===1&&!P.wp)); // 중간 보스전에서는 빨간 펜을 마음껏 던짐
 function throwChalk(){
  if(P.wp){swing();return}
  if(!started||ovMode||S.paused||S.end)return;
@@ -1185,7 +1203,7 @@ function restAt(b,dt,v){shots=[];L.hz=[];const d=L.box.bx-b.x;b.x+=Math.sign(d)*
 /* 졸개: 보스가 무기를 잃을 때마다 뱉어 냄. 느린 졸개는 밟거나 빨간 펜 한 번, 빠른 졸개(f)는 빨간 펜으로 기절시킨 뒤 밟기(또는 한 번 더 맞히기) */
 const MNW=[[0,1],[0,0,1],[1,1],[0,1,1]];
 function summon(b){
- const W=L.ax1-L.ax0,a=MNW[Math.min(b.wv||0,3)].slice(0,S.diff==='쉬움'?2:3);b.wv=(b.wv||0)+1;b.sm=1;shots=[];L.hz=[];L.arr=[];chalks=[];b.hx=P.x<L.ax0+W/2?L.ax1-56:L.ax0+56;
+ const W=L.ax1-L.ax0,a=(L.st?MNW[Math.min(b.wv||0,3)]:[0,0]).slice(0,S.diff==='쉬움'?2:3);b.wv=(b.wv||0)+1;b.sm=1;shots=[];L.hz=[];L.arr=[];chalks=[];b.hx=P.x<L.ax0+W/2?L.ax1-56:L.ax0+56;
  const o=b.hx>P.x?-1:1;L.mn=a.map((f,i)=>({f,x:b.x,y:b.y-40,x0:b.x,y0:b.y-40,x1:Math.max(L.ax0+40,Math.min(L.ax1-40,b.hx+o*(70+i*75))),t:-i*.25,fly:.7,stun:0,dir:o,dead:0}));
  announce('얘들아, 저 용사를 막아라!',MB[L.st].n);SND.shot();
 }
@@ -1219,7 +1237,7 @@ function tickMB(dt){
  const b=L.mb;if(!b)return;
  if(b.st===2){if(b.die<9){b.die+=dt;if(b.die>1.5&&!b.let){b.let=1;letter(MB[L.st].win,'🎉 '+MB[L.st].n+'을 물리쳤어요!')}}return}
  if(b.st===0){if(P.x>(L.n*SW+5.2)*TS){b.st=1;b.q=(S.ag[L.st]||[]).slice();for(let r=0;r<11;r++)L.g[r][L.n*SW+3]=4;announce(MB[L.st].say,MB[L.st].n);SND.alarm();
-   if((S.wpi||0)<2){S.wpi=2;save();showOv('clue','<div style="text-align:center"><h2>⚔️ 중간 보스 등장!</h2><p class="sub">아래 순서를 되풀이해서 보스를 물리치세요!</p></div><div class="how"><div><b class="hb1">👾</b><span>① <b>'+(isTouch()?'공격 단추':'Q 키')+'</b>로 빨간 펜을 던져<br>작은 몬스터 물리치기</span></div><div><b class="hb1">🎁</b><span>② 보스가 쉬는 동안<br><b class="gw">바른 말</b> 쪽 무기 잡기</span></div><div><b class="hb1">⚔️</b><span>③ 같은 '+(isTouch()?'단추':'키')+'로 보스 공격!<br>먹물은 뛰어서 피하기</span></div></div><p class="small" style="text-align:center"><b>주황색 몬스터</b>는 빨라서, 빨간 펜으로 기절시킨 뒤 밟거나 한 번 더 맞혀야 해요. 보스전에서는 빨간 펜을 마음껏 던져도 돼요.<br>틀린 말 쪽을 잡으면 하트가 하나 줄어요!</p><div class="row" style="justify-content:center"><button class="btn" data-act="close">싸우러 가기!</button></div>')}}
+   if((S.wpi||0)<(L.st?3:2)){S.wpi=L.st?3:2;save();showOv('clue','<div style="text-align:center"><h2>⚔️ 중간 보스 등장!</h2><p class="sub">아래 순서를 되풀이해서 보스를 물리치세요!</p></div><div class="how"><div><b class="hb1">👾</b><span>① <b>'+(isTouch()?'공격 단추':'Q 키')+'</b>로 빨간 펜을 던져<br>작은 몬스터 물리치기</span></div><div><b class="hb1">🎁</b><span>② 보스가 쉬는 동안<br><b class="gw">바른 말</b> 쪽 무기 잡기</span></div><div><b class="hb1">⚔️</b><span>③ 같은 '+(isTouch()?'단추':'키')+'로 보스 공격!<br>먹물은 뛰어서 피하기</span></div></div><p class="small" style="text-align:center">'+(L.st?'<b>주황색 몬스터</b>는 빨라서, 빨간 펜으로 기절시킨 뒤 밟거나 한 번 더 맞혀야 해요.':'작은 몬스터는 밟아도 사라져요.')+' 보스전에서는 빨간 펜을 마음껏 던져도 돼요.<br>틀린 말 쪽을 잡으면 하트가 하나 줄어요!</p><div class="row" style="justify-content:center"><button class="btn" data-act="close">싸우러 가기!</button></div>')}}
   return}
  b.t+=dt;if(b.hit>0)b.hit-=dt;if(b.stun>0)b.stun-=dt;
  if(P.acd>0)P.acd-=dt;
@@ -1270,55 +1288,168 @@ function tickWave(dt){
  if(P.x>w.x1){w.done=true;S.wv=1;S.cp=(L.n*SW+59)*TS;S.hp=HPMAX;SND.fan();confetti();toast('🌊 쓰나미를 벗어났어요!\n성 꼭대기가 바로 앞이에요',2400);save()}
 }
 /* ===================== 게임 미션: 문제 창 대신 몸으로 맞히기 =====================
-   br 글자 징검다리, rn 바른 말 받기, ht 오타 사냥, bk 빈칸 블록 치기, px 낱말 상자 밀기. w: [문장(br·bk만), 바른 말, 틀린 말, 까닭] */
-const ARN={br:['🌉','글자 징검다리'],rn:['📚','바른 말 받기'],ht:['🎯','오타 사냥'],bk:['🧱','빈칸 블록 치기'],px:['📦','낱말 상자 밀기']};
+   br 글자 징검다리, tr 글자 기차, lt 글빛 등불, bk 빈칸 블록 치기, px 낱말 상자 밀기. w: [문장(br·bk만), 바른 말, 틀린 말, 까닭] */
+const ARN={br:['🌉','글자 징검다리'],tr:['🚂','글자 기차'],lt:['🏮','글빛 등불'],bk:['🧱','빈칸 블록 치기'],px:['📦','낱말 상자 밀기']};
 const AR={
  p2:{k:'br',w:[["이 의자에 앉아도 ___?", "돼", "되", "‘앉아도 해?’가 자연스러우니 ‘돼’예요."], ["복도에서 뛰면 안 ___.", "돼요", "되요", "‘되어요’가 줄면 ‘돼요’예요. ‘되요’는 ‘어’가 빠진 표기예요."], ["준비물이 어떻게 ___ 물어보자.", "되는지", "돼는지", "‘하는지’를 넣어 자연스러우니 ‘되는지’예요."], ["중학생이 ___ 키가 훌쩍 컸어.", "돼서", "되서", "‘되어서’가 줄면 ‘돼서’예요."], ["키가 140cm는 ___ 탈 수 있어.", "돼야", "되야", "‘되어야’가 줄면 ‘돼야’예요."], ["지금 가도 ___ 서두르지 마.", "되니까", "돼니까", "‘하니까’를 넣어 자연스러우니 ‘되니까’예요."], ["그 일은 벌써 ___.", "해결됐어", "해결됬어", "‘되었어’가 줄면 ‘됐어’예요. ‘됬’은 쓰지 않는 글자예요."], ["여기서 사진 찍으면 안 ___?", "되나요", "돼나요", "‘하나요’를 넣어 자연스러우니 ‘되나요’예요."]]},
- p4:{k:'ht',w:[["", "금세 끝났어", "금새 끝났어", "‘금시에’가 줄어든 말이에요."], ["", "며칠 뒤", "몇일 뒤", "언제나 ‘며칠’로 적어요."], ["", "내 역할", "내 역활", "‘역할’만 바른 표기예요."], ["", "무난한 색", "문안한 색", "‘문안’은 웃어른께 안부를 여쭈는 일이에요."], ["", "어이없다", "어의없다", "‘어의’는 임금님을 치료하던 의사예요."], ["", "오랜만이야", "오랫만이야", "‘오래간만’이 줄어든 말이에요."], ["", "나 어떡해", "나 어떻해", "‘어떻게 해’가 줄면 ‘어떡해’예요."], ["", "웬일이야", "왠일이야", "‘왠’은 ‘왠지’에만 써요. 나머지는 모두 ‘웬’!"], ["", "왠지 불안해", "웬지 불안해", "‘왜인지’가 줄어든 말이라 ‘왠지’예요."], ["", "편의점에 들렀다", "편의점에 들렸다", "잠깐 거치는 것은 ‘들르다’예요. (들러, 들렀다)"], ["", "잠깐 들를게", "잠깐 들릴게", "잠깐 거치는 것은 ‘들르다’예요. (들를게, 들러)"], ["", "짐을 실어", "짐을 싣어", "‘싣다’는 모음을 만나면 ‘ㄷ’이 ‘ㄹ’로 바뀌어요."], ["", "깨달았다", "깨닳았다", "‘깨닫다’는 모음을 만나면 ‘ㄷ’이 ‘ㄹ’로 바뀌어요."], ["", "문을 잠갔다", "문을 잠궜다", "기본형이 ‘잠그다’라서 ‘잠가, 잠갔다’예요."], ["", "김치를 담갔다", "김치를 담궜다", "기본형이 ‘담그다’라서 ‘담가, 담갔다’예요."], ["", "시험을 치렀다", "시험을 치뤘다", "기본형이 ‘치르다’라서 ‘치러, 치렀다’예요."], ["", "하늘을 나는 새", "하늘을 날으는 새", "‘날다’에 ‘-는’이 붙으면 ‘ㄹ’이 사라져 ‘나는’이 돼요."], ["", "베개", "배게", "‘베다’에 ‘-개’가 붙은 말이에요."], ["", "웬만하면", "왠만하면", "‘왠’은 ‘왠지’에만 써요."], ["", "반장으로서", "반장으로써", "자격은 ‘로서’, 수단은 ‘로써’예요."], ["", "무릅쓰고", "무릎쓰고", "몸의 ‘무릎’과는 상관없는 말이에요."], ["", "굳이", "구지", "소리는 [구지]여도 ‘굳이’로 적어요."], ["", "어차피", "어짜피", "‘어차피’가 바른 표기예요."], ["", "눈곱", "눈꼽", "소리는 [눈꼽]이어도 ‘눈곱’으로 적어요."], ["", "가르쳐 줘", "가르켜 줘", "지식은 ‘가르치다’, 방향은 ‘가리키다’예요."],["", "최고의 하루", "최고에 하루", "뒤에 오는 ‘하루’를 꾸미니 ‘의’예요."], ["", "친구의 비밀", "친구에 비밀", "뒤에 오는 ‘비밀’을 꾸미니 ‘의’예요."], ["", "별의별 일", "별에별 일", "‘별의별’은 ‘보통과 다른 갖가지’라는 뜻을 가진 한 낱말이에요."], ["", "천만의 말씀", "천만에 말씀", "‘말씀’을 꾸미니 ‘의’예요. “천만에요!”라고 할 때는 ‘에’를 써요."], ["", "하루에 한 번", "하루의 한 번", "횟수를 세는 기준에는 ‘에’를 써요. (일주일에 두 번)"], ["", "옥에 티", "옥의 티", "‘옥에 있는 티’라는 뜻이라 ‘에’예요."]],pri:[[25,26,27,28,29,30],[0, 1, 2, 3], [4, 5, 6], [7, 8], [9, 10], [11, 12, 13, 14, 15, 16]]},
- p5:{k:'rn',w:[["", "일부러 그랬어", "일부로 그랬어", "‘일부러’가 바른 표기예요. ‘일부로’라는 부사는 없어요."], ["", "첫날의 설렘", "첫날의 설레임", "기본형이 ‘설레다’라서 ‘설렘’이에요."], ["", "설레는 마음", "설레이는 마음", "기본형이 ‘설레다’라서 ‘설레는’이에요."], ["", "내 바람이야", "내 바램이야", "‘바라다’에서 온 말이라 ‘바람’이에요. ‘바램’은 색이 바래는 것!"], ["", "잘되길 바라요", "잘되길 바래요", "기본형이 ‘바라다’라서 ‘바라요’예요."], ["", "카드로 결제", "카드로 결재", "돈을 치르는 일은 ‘결제’예요."], ["", "서류에 결재", "서류에 결제", "서류를 살펴보고 승인하는 일은 ‘결재’예요."], ["", "하려고", "할려고", "‘-려고’는 ‘하-’에 바로 붙여요."], ["", "먹으려고", "먹을려고", "받침이 있으면 ‘-으려고’가 붙어요."], ["", "타려고", "탈려고", "‘-려고’는 ‘타-’에 바로 붙여요."], ["", "전화할게", "전화할께", "소리는 [께]여도 ‘-ㄹ게’로 적어요."], ["", "도와줄게", "도와줄께", "소리는 [께]여도 ‘-ㄹ게’로 적어요."]],ex:[["친구를 웃기려고 일부러 넘어졌어.", "‘한 부분’을 뜻하는 ‘일부’와는 상관없는 말이에요. 마음먹고 한 일이면 언제나 ‘일부러’!"], ["소풍 전날에는 설렘 때문에 잠이 안 와.", "‘설레다 → 설렘’처럼 ‘-다’를 떼고 ‘ㅁ’을 붙여요. ‘설레이다’는 표준어가 아니에요."], ["설레는 마음으로 편지를 열었어.", "‘설레다’에서 ‘-다’를 떼고 바로 ‘-는’! 가운데에 ‘이’가 들어갈 자리가 없어요."], ["내 바람은 우리 반이 이기는 거야.", "‘바라다 → 바람’, ‘바래다 → 바램’! 소원은 ‘바라는’ 것이니 ‘바람’이에요."], ["이번 시험은 꼭 잘 보길 바라요.", "‘자라요’를 ‘자래요’라고 하지 않듯이, ‘바라요’도 ‘바래요’가 되지 않아요."], ["떡볶이값은 카드로 결제했어.", "가게에서 돈을 낼 때는 ‘결제’, 윗사람이 서류를 승인할 때는 ‘결재’예요."], ["교장 선생님께서 서류를 결재하셨어.", "윗사람이 서류를 승인할 때는 ‘결재’, 가게에서 돈을 낼 때는 ‘결제’예요."], ["지금 막 숙제하려고 했어!", "‘하다’에서 ‘-다’를 떼고 바로 ‘-려고’! ‘ㄹ’을 더 넣지 않아요."], ["나중에 먹으려고 남겨 뒀어.", "먹다 → 먹으려고, 읽다 → 읽으려고. ‘먹을려고’처럼 ‘ㄹ’을 더 넣지 않아요."], ["버스를 타려고 정류장까지 뛰었어.", "‘타다’에서 ‘-다’를 떼고 바로 ‘-려고’! 가려고, 사려고도 마찬가지예요."], ["집에 도착하면 전화할게.", "약속하는 ‘-ㄹ게’는 ‘ㄱ’, 묻는 ‘-ㄹ까?’는 ‘ㄲ’으로 적어요. (전화할게 / 전화할까?)"], ["무거우면 내가 도와줄게.", "약속하는 ‘-ㄹ게’는 ‘ㄱ’, 묻는 ‘-ㄹ까?’는 ‘ㄲ’으로 적어요. (도와줄게 / 도와줄까?)"]],pri:[[0], [1, 2], [3, 4], [5, 6], [7, 8, 9], [10, 11]]},
+ p4:{k:'lt',w:[["", "금세 끝났어", "금새 끝났어", "‘금시에’가 줄어든 말이에요."], ["", "며칠 뒤", "몇일 뒤", "언제나 ‘며칠’로 적어요."], ["", "내 역할", "내 역활", "‘역할’만 바른 표기예요."], ["", "무난한 색", "문안한 색", "‘문안’은 웃어른께 안부를 여쭈는 일이에요."], ["", "어이없다", "어의없다", "‘어의’는 임금님을 치료하던 의사예요."], ["", "오랜만이야", "오랫만이야", "‘오래간만’이 줄어든 말이에요."], ["", "나 어떡해", "나 어떻해", "‘어떻게 해’가 줄면 ‘어떡해’예요."], ["", "웬일이야", "왠일이야", "‘왠’은 ‘왠지’에만 써요. 나머지는 모두 ‘웬’!"], ["", "왠지 불안해", "웬지 불안해", "‘왜인지’가 줄어든 말이라 ‘왠지’예요."], ["", "편의점에 들렀다", "편의점에 들렸다", "잠깐 거치는 것은 ‘들르다’예요. (들러, 들렀다)"], ["", "잠깐 들를게", "잠깐 들릴게", "잠깐 거치는 것은 ‘들르다’예요. (들를게, 들러)"], ["", "짐을 실어", "짐을 싣어", "‘싣다’는 모음을 만나면 ‘ㄷ’이 ‘ㄹ’로 바뀌어요."], ["", "깨달았다", "깨닳았다", "‘깨닫다’는 모음을 만나면 ‘ㄷ’이 ‘ㄹ’로 바뀌어요."], ["", "문을 잠갔다", "문을 잠궜다", "기본형이 ‘잠그다’라서 ‘잠가, 잠갔다’예요."], ["", "김치를 담갔다", "김치를 담궜다", "기본형이 ‘담그다’라서 ‘담가, 담갔다’예요."], ["", "시험을 치렀다", "시험을 치뤘다", "기본형이 ‘치르다’라서 ‘치러, 치렀다’예요."], ["", "하늘을 나는 새", "하늘을 날으는 새", "‘날다’에 ‘-는’이 붙으면 ‘ㄹ’이 사라져 ‘나는’이 돼요."], ["", "베개", "배게", "‘베다’에 ‘-개’가 붙은 말이에요."], ["", "웬만하면", "왠만하면", "‘왠’은 ‘왠지’에만 써요."], ["", "반장으로서", "반장으로써", "자격은 ‘로서’, 수단은 ‘로써’예요."], ["", "무릅쓰고", "무릎쓰고", "몸의 ‘무릎’과는 상관없는 말이에요."], ["", "굳이", "구지", "소리는 [구지]여도 ‘굳이’로 적어요."], ["", "어차피", "어짜피", "‘어차피’가 바른 표기예요."], ["", "눈곱", "눈꼽", "소리는 [눈꼽]이어도 ‘눈곱’으로 적어요."], ["", "가르쳐 줘", "가르켜 줘", "지식은 ‘가르치다’, 방향은 ‘가리키다’예요."],["", "최고의 하루", "최고에 하루", "뒤에 오는 ‘하루’를 꾸미니 ‘의’예요."], ["", "친구의 비밀", "친구에 비밀", "뒤에 오는 ‘비밀’을 꾸미니 ‘의’예요."], ["", "별의별 일", "별에별 일", "‘별의별’은 ‘보통과 다른 갖가지’라는 뜻을 가진 한 낱말이에요."], ["", "천만의 말씀", "천만에 말씀", "‘말씀’을 꾸미니 ‘의’예요. “천만에요!”라고 할 때는 ‘에’를 써요."], ["", "하루에 한 번", "하루의 한 번", "횟수를 세는 기준에는 ‘에’를 써요. (일주일에 두 번)"], ["", "옥에 티", "옥의 티", "‘옥에 있는 티’라는 뜻이라 ‘에’예요."]],pri:[[25,26,27,28,29,30],[0, 1, 2, 3], [4, 5, 6], [7, 8], [9, 10], [11, 12, 13, 14, 15, 16]]},
+ p5:{k:'tr',w:[["", "일부러 그랬어", "일부로 그랬어", "‘일부러’가 바른 표기예요. ‘일부로’라는 부사는 없어요."], ["", "첫날의 설렘", "첫날의 설레임", "기본형이 ‘설레다’라서 ‘설렘’이에요."], ["", "설레는 마음", "설레이는 마음", "기본형이 ‘설레다’라서 ‘설레는’이에요."], ["", "내 바람이야", "내 바램이야", "‘바라다’에서 온 말이라 ‘바람’이에요. ‘바램’은 색이 바래는 것!"], ["", "잘되길 바라요", "잘되길 바래요", "기본형이 ‘바라다’라서 ‘바라요’예요."], ["", "카드로 결제", "카드로 결재", "돈을 치르는 일은 ‘결제’예요."], ["", "서류에 결재", "서류에 결제", "서류를 살펴보고 승인하는 일은 ‘결재’예요."], ["", "하려고", "할려고", "‘-려고’는 ‘하-’에 바로 붙여요."], ["", "먹으려고", "먹을려고", "받침이 있으면 ‘-으려고’가 붙어요."], ["", "타려고", "탈려고", "‘-려고’는 ‘타-’에 바로 붙여요."], ["", "전화할게", "전화할께", "소리는 [께]여도 ‘-ㄹ게’로 적어요."], ["", "도와줄게", "도와줄께", "소리는 [께]여도 ‘-ㄹ게’로 적어요."]],ex:[["친구를 웃기려고 일부러 넘어졌어.", "‘한 부분’을 뜻하는 ‘일부’와는 상관없는 말이에요. 마음먹고 한 일이면 언제나 ‘일부러’!"], ["소풍 전날에는 설렘 때문에 잠이 안 와.", "‘설레다 → 설렘’처럼 ‘-다’를 떼고 ‘ㅁ’을 붙여요. ‘설레이다’는 표준어가 아니에요."], ["설레는 마음으로 편지를 열었어.", "‘설레다’에서 ‘-다’를 떼고 바로 ‘-는’! 가운데에 ‘이’가 들어갈 자리가 없어요."], ["내 바람은 우리 반이 이기는 거야.", "‘바라다 → 바람’, ‘바래다 → 바램’! 소원은 ‘바라는’ 것이니 ‘바람’이에요."], ["이번 시험은 꼭 잘 보길 바라요.", "‘자라요’를 ‘자래요’라고 하지 않듯이, ‘바라요’도 ‘바래요’가 되지 않아요."], ["떡볶이값은 카드로 결제했어.", "가게에서 돈을 낼 때는 ‘결제’, 윗사람이 서류를 승인할 때는 ‘결재’예요."], ["교장 선생님께서 서류를 결재하셨어.", "윗사람이 서류를 승인할 때는 ‘결재’, 가게에서 돈을 낼 때는 ‘결제’예요."], ["지금 막 숙제하려고 했어!", "‘하다’에서 ‘-다’를 떼고 바로 ‘-려고’! ‘ㄹ’을 더 넣지 않아요."], ["나중에 먹으려고 남겨 뒀어.", "먹다 → 먹으려고, 읽다 → 읽으려고. ‘먹을려고’처럼 ‘ㄹ’을 더 넣지 않아요."], ["버스를 타려고 정류장까지 뛰었어.", "‘타다’에서 ‘-다’를 떼고 바로 ‘-려고’! 가려고, 사려고도 마찬가지예요."], ["집에 도착하면 전화할게.", "약속하는 ‘-ㄹ게’는 ‘ㄱ’, 묻는 ‘-ㄹ까?’는 ‘ㄲ’으로 적어요. (전화할게 / 전화할까?)"], ["무거우면 내가 도와줄게.", "약속하는 ‘-ㄹ게’는 ‘ㄱ’, 묻는 ‘-ㄹ까?’는 ‘ㄲ’으로 적어요. (도와줄게 / 도와줄까?)"]],pri:[[0], [1, 2], [3, 4], [5, 6], [7, 8, 9], [10, 11]]},
  p6:{k:'bk',w:[["민수가 그러는데 내일 비가 ___.", "온대", "온데", "남에게 들은 말이니 ‘-대’(-다고 해)예요."], ["어제 먹어 보니 정말 ___.", "맛있데", "맛있대", "내가 겪은 일이니 ‘-데’(-더라)예요."], ["뉴스에서 봤는데 올겨울은 ___.", "춥대", "춥데", "뉴스에서 들은 말이니 ‘-대’(-다고 해)예요."], ["바다에 가 보니 물이 참 ___.", "맑데", "맑대", "내가 직접 본 일이니 ‘-데’(-더라)예요."], ["___ 배든지 하나만 골라.", "사과든지", "사과던지", "고를 때는 ‘-든지’를 써요."], ["얼마나 ___ 배가 아팠어.", "웃었던지", "웃었든지", "지난 일을 떠올릴 때는 ‘-던지’를 써요."], ["네가 ___ 말든지 나는 갈래.", "가든지", "가던지", "어느 쪽이든 상관없을 때는 ‘-든지’를 써요."], ["어제 ___ 책 못 봤어?", "읽던", "읽든", "지난 일을 말할 때는 ‘-던’을 써요."]]},
  p10:{k:'px',w:[["", "5천 원입니다", "5천 원이십니다", "가격은 높이지 않아요."], ["", "교무실에 계세요", "교무실에 있으세요", "사람을 직접 높일 때는 ‘계시다’예요."], ["", "이쪽에 앉으세요", "이쪽에 앉으실게요", "‘-ㄹ게요’는 내가 하겠다고 약속하는 말이에요."], ["", "커피가 뜨거워요", "커피가 뜨거우세요", "커피는 높이지 않아요."], ["", "할머니께 드렸다", "할머니께 줬다", "받는 할머니를 높여 ‘드리다’를 써요."], ["", "할머니께 여쭤봐", "할머니께 물어봐", "윗사람에게 물을 때는 ‘여쭤보다’를 써요."], ["", "이건 품절입니다", "이건 품절이십니다", "상품은 높이지 않아요."], ["", "선생님 오셨어", "선생님 왔어", "친구에게 말할 때도 선생님은 높여요."], ["", "할머니 모시러 가", "할머니 데리러 가", "할머니를 높여 ‘모시다’를 써요."], ["", "말씀이 있으시겠습니다", "말씀이 계시겠습니다", "주어가 ‘말씀’이니 ‘있으시다’예요."], ["", "선생님 안 계신대", "선생님 없대", "친구에게 말해도 선생님은 높여요."], ["", "선생님 식사하러 가셨대", "선생님 식사하러 갔대", "친구에게 말해도 선생님은 높여요."]]}
 };
 const arQ=k=>{const z=/^(p\d+):z(\d+)$/.exec(k);if(!z)return null;const w=AR[z[1]].w[+z[2]];return[w[0]||'바르게 쓴 말은 무엇일까요?',w[1],w[2]]};
+/* ===================== 글빛 등불(p4)·글자 기차(p5): 한 번에 한 문장씩, 제한 시간 없이 =====================
+   lt: [문장(* 뒤가 틀린 낱말), 바르게 고친 낱말]  tr: [빈칸 문장, 뜻, 바른 말, 헷갈리는 글자들] — 번호는 AR의 낱말 번호와 같음 */
+const LTQ=[["숙제를 같이 했더니 *금새 끝났어.","금세"],["방학까지 이제 *몇일 안 남았어.","며칠"],["이번 연극에서 내 *역활은 마법사야.","역할은"],["*문안한 색이라 어디에나 잘 어울려.","무난한"],["너무 *어의없는 말이라 웃음이 났어.","어이없는"],["*오랫만에 사촌 동생을 만났어.","오랜만에"],["숙제를 집에 두고 왔어. 나 *어떻해?","어떡해?"],["네가 청소를 먼저 하다니 *왠일이야?","웬일이야?"],["오늘은 *웬지 좋은 일이 생길 것 같아.","왠지"],["집에 오는 길에 편의점에 *들렸어.","들렀어."],["이따가 너희 반에 잠깐 *들릴게.","들를게."],["무거운 짐은 차에 *싣어 두자.","실어"],["한참 뒤에야 내 잘못을 *깨닳았어.","깨달았어."],["나올 때 문을 꼭 *잠궜어?","잠갔어?"],["어제 엄마랑 김치를 *담궜어.","담갔어."],["드디어 기말고사를 모두 *치뤘어.","치렀어."],["하늘을 *날으는 새를 사진으로 찍었어.","나는"],["새로 산 *배게가 푹신해서 잘 잤어.","베개가"],["가까우니까 *왠만하면 걸어서 가자.","웬만하면"],["나는 *반장으로써 책임을 다할 거야.","반장으로서"],["추위를 *무릎쓰고 눈사람을 만들었어.","무릅쓰고"],["다 아는데 *구지 설명할 필요는 없어.","굳이"],["*어짜피 늦었으니 천천히 가자.","어차피"],["거울을 보니 *눈꼽이 끼어 있었어.","눈곱이"],["수학 문제 푸는 법 좀 *가르켜 줘.","가르쳐"],["생일 파티 덕분에 *최고에 하루를 보냈어.","최고의"],["우연히 *친구에 비밀을 알게 됐어.","친구의"],["시장에 가면 *별에별 물건이 다 있어.","별의별"],["내가 너를 싫어한다니, *천만에 말씀이야.","천만의"],["이 약은 *하루의 한 번만 먹으면 돼.","하루에"],["다 좋았는데 노래가 짧은 게 *옥의 티야.","옥에"]];
+const TRQ=[["친구를 웃기려고 ___ 넘어졌어.","마음먹고, 알면서도",["일","부","러"],["로"]],["소풍 전날에는 ___ 때문에 잠이 안 와.","들떠서 두근거리는 마음",["설","렘"],["레","임"]],["___ 마음으로 편지를 열었어.","들떠서 두근거리는",["설","레","는"],["이"]],["내 ___은 우리 반이 이기는 거야.","이루어지기를 원하는 일",["바","람"],["램"]],["이번 시험은 꼭 잘 보길 ___.","그렇게 되기를 원해요",["바","라","요"],["래"]],["떡볶이값은 카드로 ___했어.","물건값을 치르는 일",["결","제"],["재"]],["교장 선생님께서 서류를 ___하셨어.","윗사람이 살펴보고 승인하는 일",["결","재"],["제"]],["지금 막 숙제___ 했어!","‘하다’에 ‘막 그럴 참’이라는 뜻을 더한 말",["하","려","고"],["할"]],["나중에 ___ 남겨 뒀어.","‘먹다’에 ‘그럴 생각으로’라는 뜻을 더한 말",["먹","으","려","고"],["을"]],["버스를 ___ 정류장까지 뛰었어.","‘타다’에 ‘그럴 생각으로’라는 뜻을 더한 말",["타","려","고"],["탈"]],["집에 도착하면 ___.","전화하겠다고 약속하는 말",["전","화","할","게"],["께"]],["무거우면 내가 ___.","도와주겠다고 약속하는 말",["도","와","줄","게"],["께"]]];
+const MGP={lt:{s:["나는 어제 책을 *읽었읍니다.","읽었습니다."],w:'소리가 [씀니다]여도 ‘-습니다’로 적어요.'},tr:{s:["이 사과는 정말 ___.","맛이 좋다",["맛","있","다"],[]],w:'이렇게 글자 칸을 차례로 이으면 돼요!'}};
+let MG=null,mgS={};
+const bare=w=>w.replace(/[.,?!]+$/,'');
+function mgStart(id){
+ const a=AR[id];let M=mgS[id];
+ if(!M||M.sid!==S.sid){const need=6+arLv(),d=deckOf(a,need);M=mgS[id]={sid:S.sid,id,k:a.k,need,n:0,done:[],bad:[],lamp:Array(need).fill(0),q:shuf(need).map((j,s)=>({i:d[j],s})),st:0,ts:[],hx:0,t:0};if(!(S.mgp||(S.mgp={}))[a.k])M.q.unshift({i:-1,s:0});mgLoad(M)}
+ closeOv();MG=M;U={mini:id};SND.fan();
+ showOv('mini','<div class="mg mg-'+a.k+'"><div class="mgh"><b>'+ARN[a.k].join(' ')+'</b><span id="mgN"></span><button class="ibtn" data-act="close">나가기</button></div><canvas id="mgC" width="1480" height="300"></canvas><p id="mgT"></p><div id="mgB"></div><div id="mgF"></div><div class="row" id="mgR"></div></div>');
+ mgView();let last=performance.now();const cv=$('#mgC');(function lp(now){if(ovMode!=='mini'||MG!==M||!cv.isConnected)return;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!S.paused)mgDraw(cv,M,dt);if(MG===M&&ovMode==='mini')requestAnimationFrame(lp)})(last);
+}
+/* 다음 문장 준비 */
+function mgLoad(M){
+ const q=M.q[0],i=q.i,pr=i<0;Object.assign(M,{step:1,miss:0,no:[],fb:'',c:-1,hint:0,b:[],at:performance.now()});
+ if(M.k==='lt'){const s=pr?MGP.lt.s:LTQ[i],W=s[0].split(' ');M.wi=W.findIndex(w=>w[0]==='*');M.W=W.map(w=>w.replace('*',''));M.fix=s[1];const x=[...bare(M.W[M.wi])],y=[...bare(M.fix)];M.sy=x;M.ok=x.length===y.length?x.map((ch,j)=>ch!==y[j]?j:-1).filter(j=>j>=0):[0,1]}
+ else{const s=pr?MGP.tr.s:TRQ[i];M.s=s;const all=s[2].concat(s[3]);M.tl=(pr?all.map((_,j)=>j):shuf(all.length)).map(j=>({ch:all[j],bad:j>=s[2].length}))}
+}
+const mgWhy=M=>{const i=M.q[0].i;return i<0?MGP[M.k].w:AR[M.id].w[i][3]};
+function mgMiss(M){ // 처음 틀렸을 때만 기록하고, 이 문장은 맨 뒤에 다시 냄
+ SND.bad();M.st=0;const i=M.q[0].i;if(i<0||M.miss)return;M.miss=1;const w=AR[M.id].w[i],k=M.id+':z'+i;first(k,1);S.slip++;if(!M.bad.includes(i))M.bad.push(i);M.lamp[M.q[0].s]=-1;
+ if(!S.missed.find(m=>m.k===k))S.missed.push({k,t:findP(M.id).title,q:'‘'+w[2]+'’ 바르게 고치기',a:w[1],why:w[3],g:''});save();
+}
+function mgDone(M){
+ const q=M.q[0];M.step=3;M.at=performance.now();M.t0=M.t;
+ if(q.i<0){SND.key();return}
+ if(M.miss){return}
+ first(M.id+':z'+q.i,0);M.n++;M.st++;M.lamp[q.s]=1;(M.wd||(M.wd={}))[q.s]=q.i;M.done.push(q.i);gain(M.st>=3?2:1);if(hasTemp(M.id))S.temp=Math.min(100,S.temp+1);SND.key();if(M.st>=3)setTimeout(()=>SND.ding(),160);save();
+}
+function mgNext(M){
+ if(performance.now()-M.at<600)return;const q=M.q.shift();if(q.i<0)S.mgp[M.k]=1;else if(M.miss)M.q.push(q);
+ if(!M.q.length){M.end=2;M.step=4;SND.fan();confetti();mgView();return}
+ mgLoad(M);SND.type();mgView();
+}
+function mgPick(j){
+ const M=MG;if(!M||M.end||S.paused)return;
+ if(M.k==='lt'){
+  if(M.step===1){if(!(j>=0&&j<M.W.length)||M.no.includes(j))return;
+   if(j===M.wi){M.step=2;M.no=[];M.fb='';M.c=-1;SND.find()}
+   else{M.no.push(j);mgMiss(M);const w=bare(M.W[j]);M.fb='<div class="fb bad">‘'+esc(w)+'’'+eun(w)+' 바르게 쓴 말이에요. '+(M.no.length>1?'<b style="display:inline">노란 낱말</b>을 눌러 보세요.':'다른 낱말을 살펴보세요.')+'</div>'}
+  }
+  else if(M.step===2){if(!(j>=0&&j<M.sy.length)||M.no.includes(j))return;
+   if(M.ok.includes(j)||M.no.length){if(!M.ok.includes(j)){M.no.push(j);mgMiss(M)}mgDone(M)}
+   else{M.no.push(j);mgMiss(M);M.fb='<div class="fb bad">‘'+esc(M.sy[j])+'’'+eun(M.sy[j])+' 맞는 글자예요. 한 번 더 찾아보세요.</div>'}}}
+ else if(M.step===1){if(!(j>=0&&j<M.tl.length)||M.b.includes(j))return;M.b.push(j);M.fb='';SND.bump()}
+ mgView();
+}
+function mgBack(j){const M=MG;if(!M||M.k!=='tr'||M.step!==1||!M.b.length)return;M.b.splice(j===undefined?M.b.length-1:j,1);M.fb='';SND.type();mgView()}
+function mgGo(){
+ const M=MG;if(!M||M.k!=='tr'||M.step!==1||!M.b.length)return;const s=M.b.map(j=>M.tl[j].ch).join(''),ok=M.s[2].join('');M.mk=s;
+ if(s===ok)mgDone(M);else if(M.b.some(j=>M.tl[j].bad)){mgMiss(M);mgDone(M)}
+ else{SND.bad();M.fb='<div class="fb hint">글자가 빠졌거나 순서가 달라요. 다시 이어 보세요.</div>'}
+ mgView();
+}
+function mgHint(){const M=MG;if(!M||M.step>2||M.hint)return;M.hint=1;SND.find();
+ if(M.k==='lt'){if(M.step===1){const o=M.W.map((_,j)=>j).filter(j=>j!==M.wi&&!M.no.includes(j));M.fd=shuf(o.length).map(j=>o[j]).slice(0,Math.ceil(o.length/2))}}
+ else{const i=M.q[0].i;M.fb='<div class="fb hint">💡 '+esc(i<0?'왼쪽 글자부터 차례로 누르세요.':FML.p5)+'</div>'}
+ mgView()}
+function mgView(){
+ const M=MG,q=M.q[0]||{i:0},pr=q.i<0,kb=!isTouch()||hasKb,T=$('#mgT'),B=$('#mgB'),F=$('#mgF'),R=$('#mgR'),nb=j=>kb?'<i>'+(j+1)+'</i>':'';if(!B)return;
+ $('#mgN').innerHTML=pr?'<em>연습</em>':'<b>'+M.n+'</b> / '+M.need+(M.st>=2?' <em class="hot">🔥 '+M.st+'연속</em>':'');
+ if(M.end){T.innerHTML=M.k==='lt'?'🎆 <b>거리가 환해졌어요!</b>':'🚂 <b>칙칙폭폭! 기차가 출발해요!</b>';B.innerHTML=F.innerHTML=R.innerHTML='';return}
+ const dn=M.step===3;B.parentNode.classList.toggle('dn',dn);const hand=pr?' hand':'';let h='';
+ if(M.k==='lt'){
+  T.innerHTML=(pr&&!dn?'<em>연습</em> ':'')+(dn?(M.miss?'📌 이렇게 고쳐요':'🏮 등불이 켜졌어요!'):M.step===1?'① <b>틀리게 쓴 낱말</b>을 하나 찾아 누르세요':'② 이제 <b>틀린 글자</b>를 콕 짚어 보세요');
+  h='<div class="mgs">'+M.W.map((w,j)=>{const x=j===M.wi;
+   if(x&&dn)return'<span class="mw fx"><s>'+esc(bare(w))+'</s><b>'+esc(M.fix)+'</b></span>';
+   if(x&&M.step===2)return'<span class="mw sy">'+M.sy.map((c,k)=>'<button data-act="mg" data-j="'+k+'" class="'+(M.no.includes(k)?'no':M.c===k?'cur':'')+(M.ok[0]===k?hand:'')+'"'+(M.no.includes(k)?' disabled':'')+'>'+esc(c)+nb(k)+'</button>').join('')+'</span>';
+   if(M.step>1)return'<span class="mw">'+esc(w)+'</span>';
+   const no=M.no.includes(j),fd=M.hint&&M.fd&&M.fd.includes(j);return'<button class="mw'+(no?' no':fd?' fd':x&&M.no.length>1?' gl':'')+(M.c===j?' cur':'')+(x?hand:'')+'" data-act="mg" data-j="'+j+'"'+(no?' disabled':'')+'>'+(no?'✓ ':'')+esc(w)+nb(j)+'</button>'}).join('')+'</div>'}
+ else{const s=M.s,p=s[0].split('___'),ok=s[2].join('');
+  T.innerHTML=(pr&&!dn?'<em>연습</em> ':'')+(dn?(M.miss?'📌 이렇게 써요':'🚃 새 칸이 이어졌어요!'):'글자를 <b>차례로</b> 눌러 빈칸에 들어갈 낱말을 만드세요');
+  const nx=pr?M.b.length:-1,seq=pr&&M.b.every((j,k)=>j===k);
+  h='<div class="mgq">'+esc(p[0])+(dn?'<b class="gd">'+esc(ok)+'</b>':'<u>'+(M.b.map(j=>esc(M.tl[j].ch)).join('')||'&nbsp;?&nbsp;')+'</u>')+esc(p[1])+(dn?'':'<small>뜻: '+esc(s[1])+'</small>')+'</div>';
+  h+='<div class="cars'+(dn&&!M.miss?' go':'')+(dn&&M.miss?' stop':'')+'"><span class="loco">🚂</span>'+(dn?[...(M.miss?M.mk:ok)].map((c,k)=>'<span class="car'+(M.miss&&M.tl[M.b[k]].bad?' x':'')+'">'+esc(c)+'</span>').join(''):M.b.map((j,k)=>'<button class="car" data-act="mgb" data-j="'+k+'" title="떼기">'+esc(M.tl[j].ch)+'</button>').join('')||'<span class="car e">?</span>')+'</div>';
+  if(!dn)h+='<div class="tls">'+M.tl.map((t,j)=>{const u=M.b.includes(j);return'<button class="tl'+(M.c===j?' cur':'')+(seq&&j===nx?hand:'')+'" data-act="mg" data-j="'+j+'"'+(u?' disabled':'')+'>'+esc(t.ch)+nb(j)+'</button>'}).join('')+'</div>'}
+ B.innerHTML=h;
+ if(dn){const i=q.i,w=i<0?null:AR[M.id].w[i],a=M.k==='tr'&&!pr?AR.p5.ex[i][1]:'';
+  F.innerHTML='<div class="fb '+(M.miss?'hint':'ok')+'">'+(M.k==='tr'&&M.miss?'<b><s>'+esc(M.mk)+'</s> → '+esc(M.s[2].join(''))+'</b>':M.k==='lt'?'<b><s>'+esc(bare(M.W[M.wi]))+'</s> → '+esc(bare(M.fix))+'</b>':'')+esc(mgWhy(M))+(a?'<br>💡 '+esc(a):'')+(M.miss&&!pr?'<p class="mgr">🔁 이 문장은 마지막에 한 번 더 나와요.</p>':'')+'</div>';
+  R.innerHTML='<button class="btn'+hand+'" data-act="mgn">'+(pr?'진짜로 시작하기 ▶':'다음 ▶')+(kb?' <kbd>Enter</kbd>':'')+'</button>'}
+ else{F.innerHTML=M.fb;R.innerHTML=(pr||M.k==='lt'&&M.step===2?'':'<button class="btn ghost" data-act="mgh"'+(M.hint?' disabled':'')+'>💡 힌트'+(kb?' <kbd>H</kbd>':'')+'</button>')+(M.k==='tr'?'<button class="btn ghost" data-act="mgb"'+(M.b.length?'':' disabled')+'>⌫ 떼기</button><button class="btn'+(pr&&M.b.length===M.tl.length?hand:'')+'" data-act="mgg"'+(M.b.length?'':' disabled')+'>출발! 🚂'+(kb?' <kbd>Enter</kbd>':'')+'</button>':'')}
+ const f=R.querySelector('[data-act=mgn]');if(f&&ovc.scrollHeight>ovc.clientHeight+4)f.scrollIntoView({block:'end'});else if(!dn)ovc.scrollTop=0;
+}
+function mgKey(e){
+ const M=MG,c=e.code,d=/^(?:Digit|Numpad)([1-9])$/.exec(c),go=c==='Enter'||c==='NumpadEnter'||c==='Space';if(!M||S.paused||e.repeat){if(go)e.preventDefault();return}
+ if(go||/^Arrow|Backspace/.test(c))e.preventDefault();if(performance.now()-ovT<350||M.end)return;
+ if(M.step===3){if(go)mgNext(M);return}
+ if(d){mgPick(d[1]-1);return}if(c==='KeyH'){const b=ovc.querySelector('[data-act=mgh]');if(b&&!b.disabled)mgHint();return}if(c==='Backspace'){mgBack();return}
+ const n=M.k==='tr'?M.tl.length:M.step===1?M.W.length:M.sy.length;
+ if(c==='ArrowRight'||c==='ArrowLeft'){M.c=M.c<0?(c==='ArrowRight'?0:n-1):(M.c+(c==='ArrowRight'?1:n-1))%n;mgView();return}
+ if(go){if(M.c>=0&&!(M.k==='tr'&&M.b.includes(M.c))){const j=M.c;if(M.k==='tr')M.c=-1;mgPick(j)}else if(M.k==='tr')mgGo()}
+}
+/* 그림: 등불이 켜지는 밤거리 / 낱말이 실리는 기차 */
+function mgDraw(cv,M,dt){
+ const c=cv.getContext('2d'),W=740,H=150,G=128,t=M.t+=dt,r=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)};c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false;const cur=M.q[0],sl=cur?cur.s:M.need-1;
+ if(M.k==='lt'){
+  const b=M.n/M.need,mix=(p,q)=>'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*b)).join(',')+')',X=i=>62+i*(W-124)/(M.need-1);
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,mix([14,12,34],[38,44,104]));g.addColorStop(1,mix([32,26,58],[150,98,130]));c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(let i=0;i<34;i++)if(Math.sin(t*2+i*1.7)>-.5)r((i*97)%W,(i*37)%64,2,2,i/34<b+.25?'#fff4c2':'#6a6796');
+  for(let i=0;i<9;i++){const w=86,x=i*84-10,h=44+(i*29)%30;r(x,G-h,w-8,h,mix([26,22,46],[74,54,92]));for(let k=0;k<5;k++)r(x+k*8,G-h-5-k*4,w-8-k*16,5,mix([20,16,36],[96,50,72]));const on=Math.floor(i*M.need/9);for(let k=0;k<3;k++)r(x+12+k*22,G-h+14,11,13,M.lamp[Math.min(M.need-1,on)]>0?'#ffd35c':'#15122a')}
+  r(0,G,W,H-G,mix([24,20,38],[86,66,90]));for(let x=0;x<W;x+=24)r(x,G+(x/24%2?8:3),14,2,mix([36,30,54],[112,88,110]));
+  M.lamp.forEach((v,i)=>{const x=X(i),on=v>0;if(on){const R=46+Math.sin(t*3+i)*3,q=c.createRadialGradient(x,G-58,2,x,G-58,R);q.addColorStop(0,'rgba(255,226,130,.85)');q.addColorStop(1,'rgba(255,200,90,0)');c.fillStyle=q;c.fillRect(x-60,G-118,120,120)}
+   r(x-2,G-46,4,46,'#0d0b1c');r(x-10,G-3,20,3,'#0d0b1c');r(x-13,G-74,26,28,'#0d0b1c');r(x-10,G-71,20,22,on?'#ffe27a':'#2b2746');r(x-8,G-79,16,5,'#0d0b1c');if(on)r(x-4,G-65,8,10,'#fff');
+   if(v<0)for(let k=0;k<3;k++)r(x-3+Math.sin(t*2+k)*5,G-84-((t*12+k*9)%26),4,4,'rgba(170,165,200,.55)');if(i===sl&&!M.end){const y=G-100+Math.sin(t*5)*3;r(x-7,y,14,4,'#fff');r(x-4,y+4,8,4,'#fff');r(x-1.5,y+8,3,3,'#fff')}});
+  const tx=M.end?W-40:X(sl)-30;if(!M.hx)M.hx=tx;const d=tx-M.hx;M.hx+=Math.sign(d)*Math.min(Math.abs(d),240*dt);const mv=Math.abs(d)>3;hero(c,M.hx,G+1,2.2,mv?(Math.floor(t*9)%2?'a':'b'):M.step===3&&!M.miss&&t-M.t0<.5?'jump':'stand',d<-3);
+  if(M.end)for(let k=0;k<4;k++){const q=(t*.9+k*.27)%1,x=110+k*175,y=40+(k%2)*16;for(let i=0;i<12;i++){const a=i*.524;c.globalAlpha=1-q;r(x+Math.cos(a)*q*44,y+Math.sin(a)*q*34,4,4,['#ffd35c','#ff8fb0','#8fd0ff','#a9f0c0'][k])}c.globalAlpha=1}}
+ else{
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7ccaff');g.addColorStop(1,'#dff4ff');c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(let i=0;i<4;i++){const x=(i*230+t*7)%(W+120)-90,y=14+(i%2)*18;r(x,y,64,10,'#fff');r(x+12,y-7,34,8,'#fff')}
+  for(let i=0;i<12;i++){const h=18+(i*23)%26;r(i*66-10,G-14-h,70,h+16,i%2?'#a5dcae':'#8fd09b')}
+  r(0,G-6,W,H-G+6,'#8a6a4a');for(let x=0;x<W;x+=18)r(x,G+2,10,5,'#5d4430');r(0,G,W,3,'#5b6478');
+  const cw=(W-108)/M.need,off=M.end?-Math.pow(Math.max(0,2-M.end),2)*260:0,pf=(x,y)=>{for(let k=0;k<4;k++){const q=(t*.8+k*.25)%1;c.globalAlpha=1-q;r(x+q*34,y-q*30,8+q*9,8+q*9,'#fff')}c.globalAlpha=1},wh=(x)=>{r(x-7,G-12,14,12,'#1d1530');r(x-3,G-8,6,4,'#cfd6e4')};
+  c.save();c.translate(off,Math.sin(t*9)>.6?-1:0);pf(26,G-78);r(16,G-70,14,20,'#1d1530');r(12,G-74,22,6,'#1d1530');r(8,G-52,60,38,'#1d1530');r(11,G-49,54,32,'#e5484d');r(58,G-78,38,64,'#1d1530');r(61,G-75,32,58,'#c8252b');r(68,G-68,20,20,'#bfe6ff');r(2,G-22,12,8,'#f2a900');wh(24);wh(48);wh(80);
+  hero(c,78,G-46,1.25,'stand',true);r(61,G-48,32,30,'#c8252b');
+  const col=['#3f7bff','#18a775','#f2a900','#8b5cf6'],gd=t-(M.t0||0);
+  M.lamp.forEach((v,i)=>{let x=102+i*cw;if(v>0){const w=cur&&i===sl&&M.step===3&&!M.miss?Math.max(0,1-gd*1.6):0;x+=w*w*420;r(x-6,G-20,8,4,'#1d1530');r(x,G-54,cw-6,42,'#1d1530');r(x+3,G-51,cw-12,36,col[i%4]);r(x+3,G-51,cw-12,6,'rgba(255,255,255,.35)');wh(x+16);wh(x+cw-22);const n=M.wd[i],T=TRQ[n]?TRQ[n][2].join(''):'';c.fillStyle='#fff';c.textAlign='center';c.font='900 '+Math.min(21,(cw-14)/Math.max(2,T.length))+'px '+F;c.fillText(T,x+(cw-6)/2,G-24);c.textAlign='left'}
+   else if(!M.end){c.setLineDash([5,4]);c.lineWidth=2;c.strokeStyle=v<0?'#e5484d':i===sl?'#1d1530':'rgba(29,21,48,.35)';c.strokeRect(x+2,G-50,cw-10,40);c.setLineDash([]);if(i===sl){const y=G-70+Math.sin(t*5)*3;r(x+cw/2-10,y,14,4,'#1d1530');r(x+cw/2-7,y+4,8,4,'#1d1530')}}});c.restore()}
+ if(M.end&&(M.end-=dt)<=0){delete mgS[M.id];MG=null;closeOv();arWin(M)}
+}
 const arLv=()=>({'쉬움':0,'보통':1,'어려움':2})[S.diff];
 function arCard(id){
  const a=AR[id],N=ARN[a.k],t=isTouch(),bx=(e,x)=>'<div><b class="hb1">'+e+'</b><span>'+x+'</span></div>';
- const how=a.k==='br'?[['👀','빈칸이 있는<br>문장 읽기'],['🪨','<b class="gw">알맞은 말</b>이 적힌<br>돌 밟기'],['↕️','위쪽 돌은 뛰어서,<br>아래쪽 돌은 걸어서']]:a.k==='bk'?[['👀','빈칸이 있는<br>문장 읽기'],['🧱','<b class="gw">알맞은 말</b> 블록을 쳐서<br>괴물에게 날리기'],['💧','먹물 방울은 피하거나<br>블록 밑에 숨기']]:a.k==='px'?[['📦','낱말 상자가<br>떨어져요'],['⭕','<b class="gw">바른 말</b>은<br>오른쪽으로 밀기'],['❌','<b>틀린 말</b>은<br>왼쪽으로 밀기']]:a.k==='rn'?[['📚','하늘에서 낱말이<br>떨어져요'],['⭕','<b class="gw">바른 말</b>은<br>몸으로 받기'],['❌','<b>틀린 말</b>은<br>피하기']]:[['👻','낱말 몬스터가<br>양쪽에서 와요'],['🖍️','<b>틀린 말</b>만 <b>'+(t?'공격 단추':'Q 키')+'</b>로<br>맞히기'],['💚','<b class="gw">바른 말</b>은<br>그냥 두기']];
+ const how=a.k==='br'?[['👀','빈칸이 있는<br>문장 읽기'],['🪨','<b class="gw">알맞은 말</b>이 적힌<br>돌 밟기'],['💥','<b>한 번이라도 틀리면</b><br>처음부터 다시!']]:a.k==='bk'?[['👀','빈칸이 있는<br>문장 읽기'],['🧱','<b class="gw">알맞은 말</b> 블록을 쳐서<br>괴물에게 날리기'],['💧','먹물 방울은 피하거나<br>블록 밑에 숨기']]:a.k==='px'?[['📦','낱말 상자가<br>떨어져요'],['⭕','<b class="gw">바른 말</b>은<br>오른쪽으로 밀기'],['❌','<b>틀린 말</b>은<br>왼쪽으로 밀기']]:a.k==='tr'?[['👀','빈칸이 있는<br>문장 읽기'],['🔤','글자를 차례로 눌러<br><b class="gw">바른 말</b> 만들기'],['🚂','맞히면 기차가<br>한 칸씩 길어져요']]:[['👀','문장에서 <b>틀린 낱말</b><br>찾아 누르기'],['👆','그 낱말에서<br><b>틀린 글자</b> 짚기'],['🏮','맞히면 어두운 거리에<br>등불이 켜져요']];
  U={aid:id};SND.find();
- showOv('arena','<div style="text-align:center"><p class="sub" style="margin:0">'+esc(NOTES[id][0])+'</p><h2 style="margin:2px 0 0">'+N[0]+' '+N[1]+'</h2></div><div class="how">'+how.map(h=>bx(...h)).join('')+'</div><div class="fb note" style="text-align:center">'+fmlHtml(id)+'</div><p class="small" style="text-align:center">'+(a.k==='ht'?'빨간 펜은 마음껏 던져도 돼요. 바른 말을 맞히거나 틀린 말과 부딪히면':a.k==='px'?'상자는 뛰어넘을 수 있어요. 반대쪽으로 밀거나 시간이 다 되면':a.k==='bk'?'먹물 방울에 맞으면 먹물이 더 빨리 차올라요. 틀린 블록을 치거나 먹물이 다 차오르면':'틀린 말을 고르면')+' 하트가 하나 줄어요!</p><div class="row" style="justify-content:center"><button class="btn ghost" data-act="close">나중에</button><button class="btn" data-act="ago">시작! ▶</button></div>');
+ showOv('arena','<div style="text-align:center"><p class="sub" style="margin:0">'+esc(NOTES[id][0])+'</p><h2 style="margin:2px 0 0">'+N[0]+' '+N[1]+'</h2></div><div class="how">'+how.map(h=>bx(...h)).join('')+'</div><div class="fb note" style="text-align:center">'+fmlHtml(id)+'</div><p class="small" style="text-align:center">'+(a.k==='lt'||a.k==='tr'?'시간 제한도 없고 하트도 줄지 않아요. 틀린 문장은 마지막에 한 번 더 나와요.':a.k==='px'?'상자는 뛰어넘을 수 있어요. 반대쪽으로 밀거나 시간이 다 되면':a.k==='bk'?'먹물 방울에 맞으면 먹물이 더 빨리 차올라요. 틀린 블록을 치거나 먹물이 다 차오르면':a.k==='br'?'위쪽 돌은 뛰어서, 아래쪽 돌은 걸어서 밟아요. 틀린 돌을 밟으면 <b>징검다리가 모두 무너져요!</b>':'틀린 말을 고르면')+(['br','lt','tr'].includes(a.k)?'':' 하트가 하나 줄어요!')+'</p><div class="row" style="justify-content:center"><button class="btn ghost" data-act="close">나중에</button><button class="btn" data-act="ago">시작! ▶</button></div>');
 }
 /* 이번 판에 맞힐 낱말: pri의 묶음마다 하나씩은 꼭 넣고 나머지는 무작위 */
 function deckOf(a,n){if(!a.pri)return null;const m=a.pri.map(g=>g[Math.floor(Math.random()*g.length)]);return m.concat(shuf(a.w.length).filter(i=>!m.includes(i)).slice(0,n-m.length))}
-function arStart(id){
+function arStart(id,kp){
  const a=AR[id],lv=arLv(),need=a.k==='br'||a.k==='bk'?5+lv:6+lv,w=a.k==='br'?need*9+10:30,g=Array.from({length:ROWS},()=>new Uint8Array(w)),st=curSt();closeOv();
  const A={id,k:a.k,need,n:0,done:[],re:[],bad:[],it:[],t:1.2,run:0,last:-1,end:0,cp:90,cd:0,sts:[],bx:null,q:null,sq:shuf(a.w.length),deck:deckOf(a,need),fx:0};
  const plat=(c,r,n)=>{for(let i=0;i<n;i++)g[r][c+i]=3};
- if(a.k==='br'){plat(0,8,5);shuf(a.w.length).slice(0,need).forEach((i,j)=>{const c=6+j*9;A.sts.push({i,c,up:Math.random()<.5?1:0,ok:0,no:0,t:0});plat(c,6,4);plat(c,10,4);plat(c+5,8,j===need-1?5:3)});
+ if(kp)A.bad=kp.bad;
+ if(a.k==='br'){plat(0,8,5);const pk=shuf(a.w.length).slice(0,need);if(kp&&!pk.includes(kp.i))pk[Math.floor(Math.random()*need)]=kp.i;pk.forEach((i,j)=>{const c=6+j*9;A.sts.push({i,c,up:Math.random()<.5?1:0,ok:0,no:0,t:0});plat(c,6,4);plat(c,10,4);plat(c+5,8,j===need-1?5:3)});
   if(A.sts.every(s=>s.up===A.sts[0].up))A.sts[1].up^=1}
- else{for(let c=0;c<w;c++)g[11][c]=g[12][c]=1;if(a.k==='ht'){plat(6,8,4);plat(13,8,4);plat(20,8,4)}}
+ else{for(let c=0;c<w;c++)g[11][c]=g[12][c]=1;}
  L={st,boss:false,ar:A,n:0,w,W:w*TS,g,T:0,coins:[],mons:[],moves:[],jets:[],blocks:[],hz:[],box:null,arr:[],wt:1,ax0:0,ax1:w*TS,door:-9};shots=[];chalks=[];PRT=[];FLO=[];
  S.hp=HPMAX;wpOff();Object.assign(P,{x:a.k==='br'?90:L.W/2,y:a.k==='br'?8*TS:GY*TS,vx:0,vy:0,on:true,ride:null,inv:1,dir:'r',coy:0,jb:0});camY=null;keys.clear();SND.fan();
 }
-/* 바른 말 받기: 틀린 말을 받으면 멈추고 까닭·예문·구별법을 보여 줌 */
-function rnCard(i){const a=AR[L.ar.id],w=a.w[i],x=a.ex[i];
- showOv('word','<div style="text-align:center"><h2>앗, 틀린 말을 받았어요! <span style="color:#e5484d">💔 −1</span></h2><p class="wd2"><s>'+esc(w[2])+'</s> → <b>'+esc(w[1])+'</b></p></div><div class="fb hint"><b>❓ 왜 그럴까요?</b>'+esc(w[3])+'</div><div class="fb ok"><b>💡 구별하는 방법</b>'+esc(x[1])+'</div><p class="rnx">✏️ 이렇게 써요: “'+esc(x[0])+'”</p><div class="row" style="justify-content:center"><button class="btn" data-act="close">알겠어요</button></div>')}
 /* 미션이 끝난 뒤 낱말마다 까닭을 다시 보여 줌 */
 const arRow=(a,i,no)=>{const w=a.w[i],x=no&&a.ex&&a.ex[i];return'<li>'+(no?'<s>'+esc(w[2])+'</s> → ':'')+'<b>'+esc(w[1])+'</b><span>'+esc(w[3])+(x?'<br>💡 '+esc(x[1]):'')+'</span></li>'};
 function arMiss(i){
- const A=L.ar,w=AR[A.id].w[i],k=A.id+':z'+i;first(k,1);S.slip++;S.hp--;S.caught++;P.inv=1.3;SND.bad();quake=.2;if(!A.bad.includes(i))A.bad.push(i);if(!A.re.includes(i))A.re.push(i);
+ const A=L.ar,w=AR[A.id].w[i],k=A.id+':z'+i;first(k,1);S.slip++;if(A.k!=='br'){S.hp--;S.caught++}P.inv=1.3;SND.bad();quake=.2;if(!A.bad.includes(i))A.bad.push(i);if(!A.re.includes(i))A.re.push(i);
  if(!S.missed.find(m=>m.k===k))S.missed.push({k,t:findP(A.id).title,q:w[0]?w[0].replace('___','□'):'‘'+w[2]+'’ 바르게 고치기',a:w[1],why:w[3],g:''});
- float(P.x,P.y-66,'💔 −1','#e5484d');if(A.k==='rn')rnCard(i);else tip('❌ '+w[2]+' → ⭕ '+w[1],w[3],0);save();
+ if(A.k==='br'){$('#tip').style.display='none';float(P.x,P.y-66,'❌ 우르르…!','#e5484d');save();return}
+ float(P.x,P.y-66,'💔 −1','#e5484d');tip('❌ '+w[2]+' → ⭕ '+w[1],w[3],0);save();
 }
 function arHit(i,x,y,flip){
  const A=L.ar,w=AR[A.id].w[i];first(A.id+':z'+i,0);A.n++;A.done.push(i);A.re=A.re.filter(q=>q!==i);gain(1);if(hasTemp(A.id))S.temp=Math.min(100,S.temp+1);
- burst(x,y,['#ffd35c','#fff','#8fb0ff'],14);A.k==='rn'?tip('⭕ '+w[1]+' (❌ '+w[2]+')',w[3]+'\n✏️ '+AR[A.id].ex[i][0],1,5000):tip(A.k==='ht'||flip?'⭕ '+w[2]+' → '+w[1]:'⭕ '+w[1],w[3],1);if(A.n>=A.need&&A.k!=='br'&&A.k!=='bk'){A.end=.9;A.it=[];SND.fan()}else SND.key();
-}
-/* 다음 낱말: 틀렸던 낱말을 먼저, 찾아야 할 말과 아닌 말을 섞어서 */
-function arNext(){
- const A=L.ar,ws=AR[A.id].w,goal=A.run>=2||Math.random()<.55,on=A.it.map(q=>q.i).concat(A.last);
- let c=shuf(ws.length).filter(i=>!on.includes(i));if(goal){const d=c.filter(i=>!A.done.includes(i)),k=A.deck?d.filter(i=>A.deck.includes(i)):[];if(k.length)c=k;else if(d.length)c=d}
- const r=c.find(i=>A.re.includes(i)),i=r!==undefined&&Math.random()<.6?r:c[0];A.last=i;A.run=goal?0:A.run+1;
- const ok=A.k==='rn'?goal:!goal;return{i,ok,s:ws[i][ok?1:2]};
+ burst(x,y,['#ffd35c','#fff','#8fb0ff'],14);tip(flip?'⭕ '+w[2]+' → '+w[1]:'⭕ '+w[1],w[3],1);if(A.n>=A.need&&A.k!=='br'&&A.k!=='bk'){A.end=.9;A.it=[];SND.fan()}else SND.key();
 }
 const inkT=()=>[18,15,12][arLv()],boxT=()=>[14,11.5,9.5][arLv()],BCX=15*TS,BGO=232,BHW=33;
 /* 빈칸 블록 치기 */
@@ -1374,51 +1505,42 @@ function tickArena(dt){
  const A=L.ar,lv=arLv();if(P.acd>0)P.acd-=dt;
  if(A.end>0){if((A.end-=dt)<=0)arWin();return}
  if(A.k==='br'){
+  if(A.fall){ // 틀린 돌을 밟음: 밟은 곳부터 양쪽으로 모든 돌과 발판이 무너짐
+   A.fall+=dt;quake=Math.max(quake,.15);
+   for(let c=0;c<L.w;c++)if(A.fall>.35+Math.abs(c-A.fc)*.012)[6,8,10].forEach(r=>{if(!L.g[r][c])return;L.g[r][c]=0;if(c%2&&Math.abs(c*TS-P.x)<700)burst((c+.5)*TS,r*TS+8,['#6b52a0','#2b2140','#cfc6ea'],4)});
+   if(A.fall>.35&&!A.bm){A.bm=1;SND.boom()}return}
   if(P.on&&P.y===8*TS){ // 지금 선 발판 번호 j: 첫 발판 -1, j번째 돌 다음 발판 j
    const at=j=>j<0?90:(j*9+12.5)*TS,j=Math.max(-1,Math.min(A.need-1,Math.floor((P.x/TS-10)/9))),u=A.sts.findIndex(s=>!s.ok);
    if(u>=0&&u<=j){A.cp=at(u-1);Object.assign(P,{x:A.cp,vx:0,inv:1});SND.bad();toast('건너뛴 문장이 있어요!\n알맞은 말이 적힌 돌을 밟고 지나가세요.',2400);return}
    A.cp=Math.max(A.cp,at(j))}
   for(const s of A.sts){
-   if(s.t>0&&(s.t-=dt)<=0){const r=s.up?10:6;for(let k=0;k<4;k++){L.g[r][s.c+k]=0;burst((s.c+k+.5)*TS,r*TS+8,['#6b52a0','#2b2140','#cfc6ea'],5)}SND.boom()}
    if(s.ok||!P.on||P.x<s.c*TS-PW||P.x>(s.c+4)*TS+PW)continue;const up=P.y===6*TS?1:P.y===10*TS?0:-1;if(up<0)continue;
-   if(up===s.up){s.ok=1;arHit(s.i,P.x,P.y-20)}else if(!s.no){s.no=1;s.t=.5;arMiss(s.i);if(S.hp<=0)return}}
+   if(up===s.up){s.ok=1;arHit(s.i,P.x,P.y-20)}else if(!s.no){s.no=1;s.t=.35;A.fall=.001;A.fc=s.c+2;A.fi=s.i;arMiss(s.i);return}}
   if(P.on&&P.y===8*TS&&A.n>=A.need&&P.x>(A.sts[A.need-1].c+5)*TS){A.end=.7;SND.fan();confetti()}
   return}
  if(A.k==='bk'){tickBk(dt);return}if(A.k==='px'){tickPx(dt);return}
- if((A.t-=dt)<=0){const q=arNext();
-  if(A.k==='rn'){A.t=[1.5,1.3,1.1][lv];const y=Math.max(-20,cam.y-10),v=[78,98,118][lv],at=L.T+(405-y)/v,g=A.gl&&A.gl.at>L.T?A.gl:{x:P.x,at:L.T},far=q.ok?Math.min(300,(at-g.at)*RUN*.55):310,from=q.ok?g.x:P.x;let x,n=0;
-   do{x=Math.max(70,Math.min(L.W-70,from+(Math.random()*2-1)*far))}while((Math.abs(x-(A.lx||-999))<130||!q.ok&&Math.abs(x-g.x)<170)&&n++<30);A.lx=x;if(q.ok)A.gl={x,at};A.it.push(Object.assign(q,{x,y,v}))}
-  else{A.t=[2.1,1.7,1.35][lv];const d=Math.random()<.5?1:-1,vW=vw/sc,l=Math.max(-40,cam.x-50),r=Math.min(L.W+40,cam.x+vW+50),y=Math.random()<.55?432:318,same=A.it.some(o=>o.d===d&&o.y===y&&Math.abs(o.x-(d>0?l:r))<230);
-   A.it.push(Object.assign(q,{x:d>0?l:r,y:same?750-y:y,d,v:[75,98,120][lv]}))}}
- for(const o of A.it){
-  if(A.k==='rn'){o.y+=o.v*dt;const h=Math.min(70,o.s.length*8+12);
-   if(o.y>GY*TS-16){o.x0=1;burst(o.x,GY*TS-8,['#cfc6ea','#fff'],5);continue}
-   if(Math.abs(P.x-o.x)<h+4&&P.y>o.y-14&&P.y-PH<o.y+14){if(o.ok){o.x0=1;arHit(o.i,o.x,o.y)}else if(P.inv<=0){o.x0=1;arMiss(o.i)}if(A.end||S.hp<=0||ovMode)return}}
-  else{o.x+=o.d*o.v*dt;if(o.d>0?o.x>Math.min(L.W+60,P.x+900):o.x<Math.max(-60,P.x-900)){o.x0=1;continue}
-   const c=chalks.find(c=>c.t<9&&Math.abs(c.x-o.x)<30&&Math.abs(c.y-(o.y-18))<34);
-   if(c){c.t=9;o.x0=1;burst(c.x,c.y,['#e5383b','#ffb3b5'],8);if(o.ok)arMiss(o.i);else{S.stomp++;arHit(o.i,o.x,o.y-20)}if(A.end||S.hp<=0)return;continue}
-   if(Math.abs(P.x-o.x)<27&&P.y>o.y-36&&P.y-PH<o.y){if(o.ok){o.x0=1;gain(1);SND.find();float(o.x,o.y-50,'💚 바른 말!','#0e6a4a')}else if(P.inv<=0){o.x0=1;hurt('틀린 말과 부딪혔어요!');if(!A.it.length)return}}}
- }
- A.it=A.it.filter(o=>!o.x0);
 }
-function arFall(){const A=L.ar;SND.caught();Object.assign(P,{x:A.cp,y:8*TS,vx:0,vy:0,on:true,ride:null,inv:1,coy:0,jb:0});camY=null}
+/* 징검다리가 무너져 떨어짐: 새 징검다리를 놓고, 까닭을 읽은 뒤 처음부터 다시 */
+function brCard(){const A=L.ar,i=A.fi,w=AR[A.id].w[i],n=A.n;arStart(A.id,{bad:A.bad,i});SND.caught();
+ showOv('word','<div style="text-align:center"><h2>우르르! 징검다리가 무너졌어요!</h2><p class="wd2"><s>'+esc(w[2])+'</s> → <b>'+esc(w[1])+'</b></p></div><div class="fb hint"><b>❓ 왜 그럴까요?</b>'+esc(w[3])+'</div><div class="fb ok"><b>💡 구별하는 방법</b>그 자리에 ‘하’와 ‘해’를 넣어 보세요. ‘하’가 어울리면 ‘되’, ‘해’가 어울리면 ‘돼’예요.</div><p class="rnx">✏️ 이렇게 써요: “'+esc(w[0].replace('___',w[1]))+'”</p><p class="small" style="text-align:center">'+(n?n+'문제까지 맞혔어요! ':'')+'모든 문제를 한 번에 맞혀야 건널 수 있어요.</p><div class="row" style="justify-content:center"><button class="btn" data-act="close">처음부터 다시 건너기 ▶</button></div>')}
+function arFall(){const A=L.ar;if(A.fall){brCard();return}SND.caught();Object.assign(P,{x:A.cp,y:8*TS,vx:0,vy:0,on:true,ride:null,inv:1,coy:0,jb:0});camY=null}
 function arDie(){
  const A=L.ar;S.hp=HPMAX;P.inv=2;A.bx=null;if(A.q)A.q.t=0;A.dr=[];if(A.k!=='br'&&A.k!=='bk'){const k=Math.floor(A.n/2);A.done=A.done.slice(A.n-k);A.n=k;A.it=[];A.t=1.5}
  toast(A.k==='br'||A.k==='bk'?'💔 하트를 모두 잃었어요!\n하트를 다시 채웠으니 천천히 읽고 가 보세요':'💔 하트를 모두 잃었어요!\n모은 낱말이 절반으로 줄었어요. 다시 도전!',2400);save();
 }
 /* 성공: 마을로 돌아가면 블록이 열리고 글자 벽이 사라짐 */
-function arWin(){
- const A=L.ar,id=A.id,ws=AR[id].w;loadStage();S.solved[id]=true;delete S.prog[id];S.hp=HPMAX;const b=L.blocks.find(q=>q.id===id&&q.k==='q');
+function arWin(M){
+ const A=M||L.ar,id=A.id,ws=AR[id].w;loadStage();S.solved[id]=true;delete S.prog[id];S.hp=HPMAX;const b=L.blocks.find(q=>q.id===id&&q.k==='q');
  Object.assign(P,{x:(b.c+.5)*TS,y:GY*TS,vx:0,vy:0,on:true,ride:null});camY=null;save();SND.key();
  const row=no=>'<ul class="arl">'+(no?A.bad:[...new Set(A.done)].filter(i=>!A.bad.includes(i))).map(i=>arRow(AR[id],i,no)).join('')+'</ul></div>',cc=clueCard(findP(id)),at=cc.lastIndexOf('<div style="margin-top:12px"><button');
- showOv('clue',(A.bad.length?'<div class="fb hint"><b>📒 헷갈렸던 말</b>'+row(1):'')+cc.slice(0,at)+'</div>'+(A.bad.length?'':'<p class="sub" style="text-align:center;font-weight:800">✨ 한 번도 틀리지 않았어요!</p>')+(A.k==='rn'?'<div class="fb ok" style="margin-top:10px"><b>📚 이번에 받은 바른 말</b>'+row(0):'')+'<div class="arg"><button class="btn" data-act="close">모험 계속하기 ▶</button></div>');
+ showOv('clue',(A.bad.length?'<div class="fb hint"><b>📒 헷갈렸던 말</b>'+row(1):'')+cc.slice(0,at)+'</div>'+(A.bad.length?'':'<p class="sub" style="text-align:center;font-weight:800">✨ 한 번도 틀리지 않았어요!</p>')+(M&&A.done.some(i=>!A.bad.includes(i))?'<div class="fb ok" style="margin-top:10px"><b>'+(A.k==='lt'?'🏮 이번에 바르게 고친 말':'🚂 이번에 만든 바른 말')+'</b>'+row(0):'')+'<div class="arg"><button class="btn" data-act="close">모험 계속하기 ▶</button></div>');
 }
 function arGoal(){
- const A=L.ar,N=ARN[A.k],c=N[0]+' <b>'+A.n+'/'+A.need+'</b> · ';if(A.end>0)return N[0]+' <b>성공!</b>';
+ const A=L.ar,N=ARN[A.k],c=N[0]+' <b>'+A.n+'/'+A.need+'</b> · ';if(A.end>0)return N[0]+' <b>성공!</b>';if(A.fall)return N[0]+' <b>징검다리가 무너져요!</b>';
  if(A.k==='br'&&phone()){const s=A.sts.find(s=>!s.ok);if(s)return c+esc(AR[A.id].w[s.i][0]).replace('___','<b>( ? )</b>')}
  if(A.k==='bk'&&phone()&&A.q)return c+esc(AR[A.id].w[A.q.i][0]).replace('___','<b>( ? )</b>');
  if(A.k==='bk')return c+'<b>알맞은 말</b> 블록을 쳐서 괴물을 맞히세요!';if(A.k==='px')return c+'<b>⭕ 바른 말</b>은 오른쪽, <b>❌ 틀린 말</b>은 왼쪽!';
- return c+(A.k==='br'?'<b>알맞은 말</b>이 적힌 돌을 밟으세요!':A.k==='rn'?'<b>바른 말</b>만 받고, 틀린 말은 피하세요!':'<b>틀린 말</b>만 맞히세요! · <b>'+(isTouch()?'공격 단추':'Q 키')+'</b>');
+ return c+(A.k==='br'?'<b>알맞은 말</b>이 적힌 돌을 밟으세요!':'');
 }
 const INKM=['......aaaa......','....aabbbbaa....','...abbbbbbbba...','..abcbbbbbbbba..','..abcbbbbbbbba..','.abbwwbbbbwwbba.','.abbwkbbbbkwbba.','.abbbbbbbbbbbba.','abbbbkkkkkkbbbba','abbbbkrrrrkbbbba','abbbbbkkkkbbbbba','abbabbbaabbbabba','.aa.abba.abba.a.','.....aa...aa....'],INKC={a:'#120c22',b:'#4a3678',c:'#a994e0',w:'#fff',k:'#120c22',r:'#e5484d'};
 function blk(c,x,y,t,bg,fg){c.fillStyle='#1d1530';c.fillRect(x-60,y-20,120,40);c.fillStyle=bg;c.fillRect(x-57,y-17,114,34);c.fillStyle=fg;c.fillRect(x-53,y-14,106,26);c.fillStyle='#1c2433';c.font='800 '+Math.min(22,19*PF)+'px '+F;c.textAlign='center';c.fillText(t,x,y+6);c.textAlign='left'}
@@ -1448,12 +1570,10 @@ function drawPx(c,now){
 function drawAr(c,now){
  const A=L.ar,ws=AR[A.id].w;
  if(A.k==='br'){const cur=A.sts.find(s=>!s.ok);
-  A.sts.forEach(s=>{const w=ws[s.i],x=(s.c+2)*TS;[1,0].forEach(up=>{const g=up===s.up,y=(up?6:10)*TS+36,no=!g&&s.no;pill(c,x,y,(no?'❌ ':g&&s.ok?'⭕ ':'')+(g?w[1]:w[2]),no?'#fdecec':g&&s.ok?'#e3f6ee':'#fff',no?'#c8252b':g&&s.ok?'#0e6a4a':'#1c2433',19);if(!g&&s.t>0){c.fillStyle='rgba(229,72,77,'+(.4+.4*Math.sin(now*40))+')';c.fillRect(s.c*TS,(up?6:10)*TS,4*TS,8)}});
-   if(s===cur&&!phone())pill(c,Math.max(cam.x+165*PF,(s.c-1)*TS),4.7*TS+Math.round(Math.sin(now*3))*2,w[0].replace('___','( ? )'),'#1c2f7a','#fff',19)});
-  const f=(A.sts[A.need-1].c+8)*TS;c.fillStyle='#fff4d6';c.fillRect(f,8*TS-80,5,80);c.fillStyle='#f2a900';c.fillRect(f+5,8*TS-78,34,22);c.fillStyle='#fff';c.fillRect(f+15,8*TS-71,14,6)}
+  A.sts.forEach(s=>{const w=ws[s.i],x=(s.c+2)*TS;[1,0].forEach(up=>{if(A.fall&&!L.g[up?6:10][s.c+2])return;const g=up===s.up,y=(up?6:10)*TS+36,no=!g&&s.no;pill(c,x,y,(no?'❌ ':g&&s.ok?'⭕ ':'')+(g?w[1]:w[2]),no?'#fdecec':g&&s.ok?'#e3f6ee':'#fff',no?'#c8252b':g&&s.ok?'#0e6a4a':'#1c2433',19);if(!g&&s.no){c.fillStyle='rgba(229,72,77,'+(.4+.4*Math.sin(now*40))+')';c.fillRect(s.c*TS,(up?6:10)*TS,4*TS,8)}});
+   if(s===cur&&!A.fall&&!phone())pill(c,Math.max(cam.x+165*PF,(s.c-1)*TS),4.7*TS+Math.round(Math.sin(now*3))*2,w[0].replace('___','( ? )'),'#1c2f7a','#fff',19)});
+  if(A.fall)return;const f=(A.sts[A.need-1].c+8)*TS;c.fillStyle='#fff4d6';c.fillRect(f,8*TS-80,5,80);c.fillStyle='#f2a900';c.fillRect(f+5,8*TS-78,34,22);c.fillStyle='#fff';c.fillRect(f+15,8*TS-71,14,6)}
  else if(A.k==='bk')drawBk(c,now);else if(A.k==='px')drawPx(c,now);
- else if(A.k==='rn')A.it.forEach(o=>{c.font='800 '+18*PF+'px '+F;const w=Math.max(56,c.measureText(o.s).width+26),x=o.x-w/2,h=34*PF,y=o.y-h/2;c.fillStyle='rgba(0,0,0,.18)';c.fillRect(o.x-w/2,GY*TS-3,w,5);c.fillStyle='#1d1530';c.fillRect(x-3,y-3,w+6,h+6);c.fillStyle='#fff8df';c.fillRect(x,y,w,h);c.fillStyle='#8a5430';c.fillRect(x,y,7,h);c.fillStyle='#e6d9ae';c.fillRect(x+7,y+h-5,w-7,5);c.fillStyle='#1c2433';c.textAlign='center';c.fillText(o.s,o.x+3,o.y+6*PF);c.textAlign='left'});
- else{const mk=['slime','ghost','guard'][L.st];A.it.forEach(o=>{const y=o.y+Math.sin(now*5+o.i)*3;put(c,sprite(mk,''),o.x,y,2.5,o.d<0,1,1);pill(c,o.x,y-42,o.s,'#fff','#1c2433',17)})}
 }
 /* 싸움·달리기 동안 해야 할 일을 화면 위에 늘 보여 줌 */
 const wpGoal=o=>P.wp?WPN[P.wp.k].e+' <b>'+WPN[P.wp.k].n+'</b>'+WPN[P.wp.k].by+' '+o+(o==='방패'?'를':'를')+' 공격하세요! · <b>'+(isTouch()?'공격 단추':'Q 키')+'</b>':L.box?'🎁 공격이 멈췄어요! 천천히 읽고 <b>바른 말</b> 쪽 무기를 잡으세요':(L.mn||[]).length?'👾 작은 몬스터를 물리치세요! · <b>'+(isTouch()?'공격 단추':'Q 키')+'</b>로 빨간 펜 던지기':'⚠️ 공격을 피하세요! 곧 무기가 나타나요';
@@ -1686,7 +1806,6 @@ function drawWorld(){
   const g=mk==='ghost',y=m.y-(g?9+Math.round(Math.sin(now*3+m.a)*2)*2.5:0),hop=mk==='slime'?1+Math.sin(now*7+m.a)*.07:1;
   c.fillStyle='rgba(0,0,0,.22)';c.fillRect(m.x-15,m.y-2.5,30,5);
   put(c,sprite(mk,m.st===1?'good':m.stun>0?'stun':''),m.x,y,2.5,m.dir<0,2-hop,hop);
-  if(m.st===0&&m.sh<.5&&m.sh>0&&Math.abs(P.x-m.x)<=380&&Math.abs(P.x-m.x)>=90)pill(c,m.x+Math.sign(P.x-m.x)*30,m.y-10,'!','#e5484d','#fff',13);
   if(m.stun>0)for(let i=0;i<3;i++){const q=now*4+i*2.1;c.fillStyle='#ffd35c';c.fillRect(m.x+Math.cos(q)*20-3,y-42+Math.sin(q)*5,6,6)}
  });
  // 주인공
@@ -2229,6 +2348,7 @@ document.addEventListener('keydown',e=>{
  /* Esc: 창이 열려 있으면 창 닫기, 아니면 일시정지 */
  if(e.code==='Escape'){if(e.repeat||!started)return;e.preventDefault();if(ovMode==='end'||ovMode==='story'||ovMode==='tutend')return;if(ovMode&&ovMode!=='rev')closeOv();else setPause(true);return}
  if(!started)return;
+ if(ovMode==='mini'){mgKey(e);return}
  const go=e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space';
  if(ovMode){
   if(e.repeat)return;if(tag==='SUMMARY'&&go)return;
@@ -2261,7 +2381,12 @@ ov.addEventListener('click',e=>{
  else if(a==='fpick')onFind(+b.dataset.w);
  else if(a==='warm')warmPick(+b.dataset.k);
  else if(a==='wgo')openPuzzle(U.wid);
- else if(a==='ago')arStart(U.aid);
+ else if(a==='ago')AR[U.aid].k==='lt'||AR[U.aid].k==='tr'?mgStart(U.aid):arStart(U.aid);
+ else if(a==='mg')mgPick(+b.dataset.j);
+ else if(a==='mgb')mgBack(b.dataset.j===undefined?undefined:+b.dataset.j);
+ else if(a==='mgg')mgGo();
+ else if(a==='mgh')mgHint();
+ else if(a==='mgn')mgNext(MG);
  else if(a==='sadn')sadNext();
  else if(a==='rgo')revGo();
  else if(a==='rpick')revPick(+b.dataset.k);
@@ -2278,7 +2403,7 @@ ov.addEventListener('click',e=>{
  else if(a==='hint')onHint();
  else if(a==='epick'){U.sel=+b.dataset.e;U.order=null;U.bad={};U.fb=null;U.hl=-1;puzzle()}
  else if(a==='wpick'){S.wrong++;save();shakeOv();toast('이 부분은 맞게 쓴 거예요',1200)}
- else if(a==='again'&&!b.dataset.sure){b.dataset.sure=1;b.textContent=(canSend()&&!isSent()?'아직 결과를 보내지 않았고, ':'')+'오답 노트가 지워져요. 한 번 더 누르면 새로 시작';b.style.color='#c8252b'}
+ else if(a==='again'&&!b.dataset.sure){b.dataset.sure=1;b.textContent=(canSend()&&!isSent()?'아직 선생님께 알려 주지 않았고, ':'')+'오답 노트가 지워져요. 한 번 더 누르면 새로 시작';b.style.color='#c8252b'}
  else if(a==='again'){addRep();S=fresh();save();closeOv();startIntro()}
 });
 ov.addEventListener('toggle',e=>{if(e.target.closest('.fb.note'))U.nopen=e.target.open},true); // 펼친 상태를 기억
@@ -2358,7 +2483,7 @@ let last=performance.now(),svT=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
  if(started&&!S.paused){step(dt);svT+=dt;if(svT>2){svT=0;save()}}
  drawWorld()}
-if(/^#dev/.test(location.hash))window.__E={AR,arCard,arStart,arWin,WARM,enterPuzzle,wordOf,tutGo,again,leftIn,WHY,resultCode,story,DIFF,SET,RV,STG,get shots(){return shots},WPN,throwChalk,P,USE,MB,WVD,cine,cineEnd,cineNext,near,itemOf,rvQ,RW,LET,get CN(){return CN},INK,findP,openPuzzle,closeOv,endGame,step,movePlayer,moveWorld,loadStage,nextStage,keys,BADW,GOODW,spawn,bossHp,SPR,get L(){return L},get B(){return B},get chalks(){return chalks},get S(){return S},get U(){return U},get mode(){return ovMode}};
+if(/^#dev/.test(location.hash))window.__E={mgStart,mgPick,mgGo,mgNext,LTQ,TRQ,get MG(){return MG},AR,arCard,arStart,arWin,WARM,enterPuzzle,wordOf,tutGo,again,leftIn,WHY,resultCode,story,DIFF,SET,RV,STG,get shots(){return shots},WPN,throwChalk,P,USE,MB,WVD,cine,cineEnd,cineNext,near,itemOf,rvQ,RW,LET,get CN(){return CN},INK,findP,openPuzzle,closeOv,endGame,step,movePlayer,moveWorld,loadStage,nextStage,keys,BADW,GOODW,spawn,bossHp,SPR,get L(){return L},get B(){return B},get chalks(){return chalks},get S(){return S},get U(){return U},get mode(){return ovMode}};
 /* ===================== 선생님 점검 화면: 주소 끝에 #check 를 붙이면 열림 (학생 기록과 따로 저장, 결과는 보내지 않음) ===================== */
 addEventListener('hashchange',()=>{if(CK!==/^#check/.test(location.hash))location.reload()});
 if(CK){
